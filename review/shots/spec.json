@@ -1,0 +1,11 @@
+[
+  { "file": "01-prototype.png", "page": "docs.html?as=content", "selector": ".dc-tools", "steps": [{ "eval": "[...document.querySelectorAll('#dc tbody tr')].find(t => t.textContent.includes('MAN-0388')).click()" }, { "wait": 900 }] },
+  { "file": "01-ds.png", "page": "design-system/project/components/Button/preview.html", "selector": ".sm-row" },
+  { "file": "02-prototype.png", "page": "docs.html?as=approver", "selector": ".sp-nb" },
+  { "file": "02-ds.png", "page": "design-system/project/components/CountBadge/preview.html", "selector": ".sm-btn.sm-outline" },
+  { "file": "03-prototype.png", "page": "docs.html?as=quality", "selector": ".sp-ptitle h1" },
+  { "file": "04-prototype.png", "page": "docs.html?as=quality", "selector": ".dc-rn" },
+  { "file": "04-ds.png", "page": "design-system/project/components/Tag/preview.html", "selector": ".sm-tag.plain" },
+  { "file": "05-prototype.png", "page": "docs.html?as=content", "selector": "#dcF-owner", "steps": [{ "click": "#dcF-owner" }, { "wait": 300 }, { "eval": "[...document.querySelectorAll('#dcFm input')].find(x => x.value === 'Jack Kirby').click()" }, { "wait": 300 }, { "eval": "document.body.click()" }, { "wait": 300 }] },
+  { "file": "05-ds.png", "page": "design-system/project/components/Dropdown/preview.html", "selector": ".sm-dd" }
+]

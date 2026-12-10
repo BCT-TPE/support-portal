@@ -1,0 +1,87 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-04T07:55:25Z"
+  },
+  "title": "Support Portal 設計系統（沿用 Service Management）",
+  "namespace": "SM",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Logos",
+    "Illustrations"
+  ],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "m",
+      "order": [
+        "logo.svg"
+      ],
+      "files": {
+        "logo.svg": {
+          "name": "logo.svg",
+          "blob": "1d66043a63828e19b773047f6c4c03ed",
+          "size": 6019,
+          "type": "image/svg+xml"
+        }
+      }
+    },
+    "Illustrations": {
+      "name": "Illustrations",
+      "tile": "l",
+      "order": [
+        "frame.svg",
+        "wheel.webp",
+        "saddle.webp",
+        "stem.webp",
+        "handlebar.webp"
+      ],
+      "files": {
+        "frame.svg": {
+          "name": "frame.svg",
+          "blob": "74de5b7ab140efc88b7e5dbf99ac4172",
+          "size": 66008,
+          "type": "image/svg+xml"
+        },
+        "wheel.webp": {
+          "name": "wheel.webp",
+          "blob": "a026a98873aa22969b79abe60866e8f0",
+          "size": 21864,
+          "type": "image/webp"
+        },
+        "saddle.webp": {
+          "name": "saddle.webp",
+          "blob": "dd1d9918f6997fae185987b517d29bee",
+          "size": 21404,
+          "type": "image/webp"
+        },
+        "stem.webp": {
+          "name": "stem.webp",
+          "blob": "3cae4a2e5e530b439727d6e542069b85",
+          "size": 16894,
+          "type": "image/webp"
+        },
+        "handlebar.webp": {
+          "name": "handlebar.webp",
+          "blob": "ecf6ee25f6332e1397fdd7605ab86ac8",
+          "size": 12136,
+          "type": "image/webp"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Candace",
+    "at": "2026-12-10T19:00:00Z",
+    "via": "Claude Code",
+    "note": "從 Service Management V32 複製（含 QIR）；README 最前面是「Support Portal 補充」：Documents 規則，加上 Claims 的 Handled by 來自負責人、Dealer 建單不選 Store、Return overdue 位置。"
+  }
+}

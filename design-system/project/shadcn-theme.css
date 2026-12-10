@@ -1,0 +1,121 @@
+/* Service Management × shadcn/ui (Base UI) — theme variables.
+   Load after tokens.css. shadcn components read the variables below, so they pick up this
+   system's colours, radius, shadows and font without editing each component.
+   Light theme only: there is no .dark block on purpose. */
+@import "tailwindcss";
+@import "./tokens.css";
+
+:root {
+  /* shadcn name            this system's token */
+  --background: var(--page);
+  --foreground: var(--ink-body);
+  --card: var(--surface);
+  --card-foreground: var(--ink-body);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink-body);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--ink-body);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-muted);          /* hover of menu rows and ghost buttons */
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand);
+  --radius: 12px;                          /* shadcn's base radius; the steps are fixed below */
+}
+
+@theme inline {
+  /* shadcn colour utilities */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Colours shadcn has no slot for. Use as bg-selected, text-ink, bg-ok-bg, … */
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-body: var(--ink-body);
+  --color-ink-faint: var(--ink-faint);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-hover: var(--surface-hover);
+  --color-selected: var(--surface-selected);
+  --color-active: var(--surface-active);
+  --color-disabled: var(--surface-disabled);
+  --color-disabled-foreground: var(--ink-disabled);
+  --color-line-card: var(--line-card);
+  --color-line-divider: var(--line-divider);
+  --color-line-row: var(--line-row);
+  --color-line-ring: var(--line-ring);
+  --color-line-hover: var(--line-hover);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-text: var(--brand-text);
+  --color-brand-line: var(--brand-line);
+  --color-ok: var(--ok);
+  --color-ok-text: var(--ok-text);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-line: var(--ok-line);
+  --color-warn: var(--warn);
+  --color-warn-text: var(--warn-text);
+  --color-warn-bg: var(--warn-bg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-line: var(--danger-line);
+  --color-scrim: var(--scrim);
+  --color-danger-hover: var(--danger-hover);
+  --color-warn-line: var(--warn-line);
+  --color-overlay-light: var(--overlay-light);
+  --color-overlay-light-hover: var(--overlay-light-hover);
+  --color-overlay-dark: var(--overlay-dark);
+
+  /* Radius: fixed steps instead of shadcn's calc() from --radius.
+     rounded-sm 6 = buttons and options, rounded-md 8 = inputs and controls,
+     rounded-lg / rounded-xl 12 = cards, dialogs. rounded-xs 4 = source tags, checkboxes.
+     Phone bottom sheets use var(--radius-sheet) 16. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+
+  /* Shadows: shadow-card, shadow-menu, shadow-dialog, shadow-focus, shadow-segment, shadow-bar, shadow-focus-danger, shadow-focus-warn */
+  --shadow-card: 0 10px 36px rgba(30, 70, 120, 0.07);
+  --shadow-menu: 0 12px 32px rgba(23, 50, 80, 0.14);
+  --shadow-dialog: 0 20px 60px rgba(16, 24, 42, 0.25);
+  --shadow-focus: 0 0 0 3px rgba(0, 94, 184, 0.12);
+  --shadow-segment: 0 1px 2px rgba(23, 50, 80, 0.12);
+  --shadow-bar: 0 -6px 20px rgba(30, 70, 120, 0.06);
+  --shadow-focus-danger: 0 0 0 3px rgba(178, 57, 50, 0.12);
+  --shadow-focus-warn: 0 0 0 3px rgba(183, 121, 31, 0.14);
+
+  --font-sans: Manrope, "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body { background: var(--page); color: var(--ink-body); font-family: var(--font-sans); font-size: var(--text-md); line-height: 1.5; }
+  h1, h2, h3, h4 { color: var(--ink); }
+  /* One focus style for every control: brand border and a soft 3px ring. Replaces shadcn's ring-ring/50. */
+  :where(input, textarea, select, button, [role="combobox"], [role="switch"], [role="tab"], a):focus-visible {
+    outline: 0; border-color: var(--brand); box-shadow: var(--shadow-focus);
+  }
+  /* Disabled is a flat grey, not shadcn's 50% opacity. */
+  :where(button, input, textarea, select):disabled { opacity: 1; background: var(--surface-disabled); color: var(--ink-disabled); border-color: var(--surface-disabled); cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+}

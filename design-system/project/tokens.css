@@ -1,0 +1,94 @@
+/* Service Management — generated from tokens.json */
+:root {
+  --page: #f2f6fb;
+  --page-wash: #fefeff;
+  --surface: #ffffff;
+  --surface-muted: #f4f6f9;
+  --surface-soft: #f8fafc;
+  --surface-hover: #fafbfd;
+  --surface-selected: #f6f9fd;
+  --surface-active: #e7eef9;
+  --surface-icon-hover: #e9eef5;
+  --surface-disabled: #e3e8ef;
+  --ink: #10182a;
+  --ink-strong: #172033;
+  --ink-body: #344258;
+  --ink-muted: #56657a;
+  --ink-faint: #8490a1;
+  --ink-disabled: #6b7788;
+  --ink-icon-muted: #8a9bb0;
+  --line: #e1e6ef;
+  --line-card: #e4eaf2;
+  --line-divider: #e9edf4;
+  --line-row: #eef1f5;
+  --line-ring: #c9d3df;
+  --line-hover: #aeb9c8;
+  --line-search: #d5deea;
+  --dot: #c3d0de;
+  --brand: #005eb8;
+  --brand-hover: #004f9c;
+  --brand-text: #00488f;
+  --brand-line: #b9cdea;
+  --brand-line-soft: #c9d9f0;
+  --unread: #3a6fd8;
+  --ok: #488269;
+  --ok-text: #236644;
+  --ok-bg: #eaf6ef;
+  --ok-line: #bbddc9;
+  --ok-bg-soft: #f5fbf7;
+  --warn: #b7791f;
+  --warn-text: #6e4a06;
+  --warn-bg: #fff6df;
+  --danger: #b23932;
+  --danger-bg: #fbeeed;
+  --danger-line: #e8c4c1;
+  --danger-hover: #8f1d13;
+  --warn-line: #ecd79f;
+  --overlay-light: #ffffff80;
+  --overlay-light-hover: #ffffff29;
+  --overlay-dark: #16233bd1;
+  --phase-verification: var(--brand);
+  --phase-followup: var(--ink-muted);
+  --phase-closed: var(--ok);
+  --scrim: #10182a73;
+  --space-3: 12px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-sheet: 16px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+  --shadow-card: 0 10px 36px rgba(30,70,120,0.07);
+  --shadow-menu: 0 12px 32px rgba(23,50,80,0.14);
+  --shadow-dialog: 0 20px 60px rgba(16,24,42,0.25);
+  --shadow-focus: 0 0 0 3px rgba(0,94,184,0.12);
+  --shadow-hairline: 0 0 0 1px #e4eaf2;
+  --shadow-segment: 0 1px 2px rgba(23,50,80,0.12);
+  --shadow-bar: 0 -6px 20px rgba(30,70,120,0.06);
+  --shadow-focus-danger: 0 0 0 3px rgba(178,57,50,0.12);
+  --shadow-focus-warn: 0 0 0 3px rgba(183,121,31,0.14);
+  --font-sans: Manrope, "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, monospace;
+  /* type scale (2026-11-16): only these sizes. No half sizes. */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+  --text-display: 48px;
+}
+.page-title { font-family: var(--font-sans); font-size: var(--text-2xl); line-height: 1.3; font-weight: 500 }
+.dialog-title { font-family: var(--font-sans); font-size: var(--text-xl); line-height: 1.3; font-weight: 600 }
+.done-title { font-family: var(--font-sans); font-size: var(--text-2xl); line-height: 1.3; font-weight: 500 }
+.section-title { font-family: var(--font-sans); font-size: var(--text-lg); line-height: 1.4; font-weight: 600 }
+.panel-title { font-family: var(--font-sans); font-size: var(--text-lg); line-height: 1.35; font-weight: 600 }
+.body { font-family: var(--font-sans); font-size: var(--text-md); line-height: 1.5; font-weight: 400 }
+.ui { font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.45; font-weight: 400 }
+.label { font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.4; font-weight: 600 }
+.caption { font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.4; font-weight: 400 }
+.small { font-family: var(--font-sans); font-size: var(--text-xs); line-height: 1.4; font-weight: 400 }
+.eyebrow { font-family: var(--font-sans); font-size: var(--text-xs); line-height: 1.3; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase }
+.stat { font-family: var(--font-sans); font-size: var(--text-display); line-height: 1; font-weight: 300 }
+.mono-id { font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.4; font-weight: 400 }

@@ -1,0 +1,104 @@
+[
+  {
+    "case": "ds-rule",
+    "component": "主要按鈕",
+    "property": "一頁幾個主要按鈕",
+    "prototype": "Content owner 打開文件面板時，工具列的 Upload document 和面板底部的 Edit 或 Upload new revision 都是藍色主要按鈕，畫面上同時有兩個",
+    "where": [
+      "docs.html:1548",
+      "docs.html:1651"
+    ],
+    "rule": "design-system/project/components/Button/README.md:5「一頁只有一個 `pri` 主要按鈕，放最重要的動作」",
+    "ask": "面板打開時，要把工具列的 Upload document 改成白底次要按鈕，還是維持兩個藍色？",
+    "shots": {
+      "prototype": {
+        "file": "shots/01-prototype.png",
+        "caption": "docs.html 用 Content owner 打開 MAN-0388：工具列的 Upload document（面板底部另有藍色 Upload new revision）"
+      },
+      "ds": {
+        "file": "shots/01-ds.png",
+        "caption": "Button 規格：一列只有一個藍色主要按鈕"
+      }
+    }
+  },
+  {
+    "case": "ds-rule",
+    "component": "待處理按鈕（Needs your review／Returned to you）",
+    "property": "外框和文字顏色",
+    "prototype": "白底、灰色外框 rgb(225,230,239)、深色字，數字是藍底白字",
+    "where": [
+      "pages.css:23"
+    ],
+    "rule": "design-system/project/components/CountBadge/README.md:8「放數字的按鈕（Conversation、鈴鐺）樣式不因有沒有未讀而換：一律白底、`brand` 外框和圖示，未讀只多一個數字」",
+    "ask": "要照 Conversation 按鈕改成藍色外框，還是維持灰框（它跟搜尋框、Owner 同一排，灰框比較安靜）？",
+    "shots": {
+      "prototype": {
+        "file": "shots/02-prototype.png",
+        "caption": "docs.html 用 Approver 進入：Needs your review 按鈕"
+      },
+      "ds": {
+        "file": "shots/02-ds.png",
+        "caption": "CountBadge 規格的 Conversation 按鈕：藍色外框"
+      }
+    }
+  },
+  {
+    "case": "ds-rule",
+    "component": "頁面標題後的數量（Documents 22）",
+    "property": "字級和高度",
+    "prototype": "13px（text-sm）、高 26px",
+    "where": [
+      "pages.css:17"
+    ],
+    "rule": "design-system/project/README.md:10「數量放在標題後面，全站同一種灰色圓底數字」；Service Management 的標題數量（ticket.html .tk-gn）是 12px（text-xs）、高 20px",
+    "ask": "頁面標題 28px，比卡片標題大很多。要改成和 Service Management 一樣的 12px／20px，還是維持 13px／26px 並寫進設計系統當作頁面標題的例外？",
+    "shots": {
+      "prototype": {
+        "file": "shots/03-prototype.png",
+        "caption": "docs.html 用 Quality 進入：頁面標題和數量。設計系統沒有頁面標題數量的規格頁"
+      }
+    }
+  },
+  {
+    "case": "ds-rule",
+    "component": "Revision 欄的 New／Updated 標籤",
+    "property": "高度",
+    "prototype": "19px 高（行高 17px 加上下框線）",
+    "where": [
+      "docs.html:1174"
+    ],
+    "rule": "design-system/project/components/Tag/README.md:5「18px 高、`radius-pill`、12px 字、字重 600」；白底細框 `plain` 的來源 tag 圓角改 4px",
+    "ask": "可以把高度改成 18px（行高 16px）嗎？圓角 4px、12px、600 已經和 plain 來源 tag 一樣。",
+    "shots": {
+      "prototype": {
+        "file": "shots/04-prototype.png",
+        "caption": "docs.html 用 Quality 進入：GD-0118 的 Updated 標籤"
+      },
+      "ds": {
+        "file": "shots/04-ds.png",
+        "caption": "Tag 規格的白底細框 plain"
+      }
+    }
+  },
+  {
+    "case": "ds-rule",
+    "component": "Owner 下拉（多選）",
+    "property": "清除方式",
+    "prototype": "選了人之後，按鈕只顯示名字或「2 owners」，旁邊沒有 ✕，要打開選單選 All owners 才能清掉",
+    "where": [
+      "docs.html:1665"
+    ],
+    "rule": "design-system/project/components/Dropdown/README.md:18「多選：… 按鈕顯示選中的名稱，兩個以上寫 `2 phases`，旁邊 ✕ 清除」",
+    "ask": "要在 Owner 按鈕選了人之後加 ✕ 清除嗎？",
+    "shots": {
+      "prototype": {
+        "file": "shots/05-prototype.png",
+        "caption": "docs.html 用 Content owner 進入，Owner 選 Jack Kirby 後的按鈕"
+      },
+      "ds": {
+        "file": "shots/05-ds.png",
+        "caption": "Dropdown 規格"
+      }
+    }
+  }
+]

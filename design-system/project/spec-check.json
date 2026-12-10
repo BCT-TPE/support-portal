@@ -1,0 +1,308 @@
+{
+ "about": "Component sizes the design system writes down, for the prototype audit (audit-polish.cjs reads this file). Each rule says which elements, what they should measure, and where the rule is written. When a component README changes, change its rule here in the same edit. 2026-11-19. neverDisabled and bannedText (2026-11-24): main buttons that must never be disabled, and copy or behaviour that has been retired; the audit flags them on every state it opens. 12/07: a rule may add \"ds\" (selector on the DS spec page) and \"dsPage\" (defaults to the preview.html next to \"from\"); check-ds.cjs measures the DS itself against the same numbers, so README and bundle.css cannot drift apart.",
+ "rules": [
+  {
+   "name": "Button",
+   "from": "components/Button/README.md",
+   "sel": ".btn",
+   "not": ".tools .btn, .tool-acts .btn, .tk-nextrow .btn",
+   "expect": {
+    "height": 40,
+    "radius": 6,
+    "size": 14,
+    "weight": 500
+   },
+   "ds": ".sm-btn:not(.icon):not(.link)"
+  },
+  {
+   "name": "Button, toolbar next to the 36px search box",
+   "from": "components/Button/README.md",
+   "sel": ".tools .btn, .tool-acts .btn",
+   "expect": {
+    "height": 36,
+    "radius": 6,
+    "size": 14,
+    "weight": 500
+   }
+  },
+  {
+   "name": "Button, search in the Create Claim dialog",
+   "from": "components/Button/README.md",
+   "sel": "#go",
+   "expect": {
+    "height": 44,
+    "radius": 6
+   }
+  },
+  {
+   "name": "Tag",
+   "from": "components/Tag/README.md",
+   "sel": ".pp-tag, .rv-tag, .tk-tag",
+   "not": ".tk-tab .pp-tag, .pp-btab .pp-tag, .tk-ih-t .pp-sub .pp-tag.warn",
+   "expect": {
+    "height": 18,
+    "radius": "pill",
+    "size": 12,
+    "weight": 600
+   },
+   "ds": ".sm-tag"
+  },
+  {
+   "name": "Open claim chip (item title)",
+   "from": "components/Tag/README.md",
+   "sel": ".tk-ih-t .pp-sub .pp-tag.warn",
+   "expect": {
+    "height": 22,
+    "size": 13,
+    "weight": 500
+   },
+   "why": "品項標題上的 Open claim 是白底細框加警示圖示的 chip，帶單號，刻意和一般 Tag 不同（2026-11-26 記為例外）"
+  },
+  {
+   "name": "Dropdown button",
+   "from": "components/Dropdown/README.md",
+   "sel": ".dd-btn",
+   "not": ".pp-prob-btn",
+   "expect": {
+    "height": 36,
+    "radius": 6,
+    "size": 14
+   }
+  },
+  {
+   "name": "Store button (Create Claim)",
+   "from": "components/Dropdown/README.md",
+   "sel": ".st-hd",
+   "expect": {
+    "height": 36,
+    "radius": 6,
+    "size": 13
+   },
+   "ds": ".sm-store"
+  },
+  {
+   "name": "Text field and form dropdown",
+   "from": "components/TextField/README.md",
+   "sel": "input.pp-in, .pp-prob-btn",
+   "not": ".dd-menu input, .oc-search input, #oc-q",
+   "expect": {
+    "height": 38,
+    "radius": 8,
+    "size": 14
+   },
+   "ds": "input.sm-input"
+  },
+  {
+   "name": "Multi-line text field",
+   "from": "components/TextField/README.md",
+   "sel": "textarea.pp-in, textarea.rv-in",
+   "expect": {
+    "height": 88,
+    "radius": 8,
+    "size": 14
+   }
+  },
+  {
+   "name": "Search box",
+   "from": "components/TextField/README.md",
+   "sel": ".search input, .pp-search input",
+   "expect": {
+    "height": 36,
+    "radius": 6,
+    "size": 14
+   }
+  },
+  {
+   "name": "FilterChip",
+   "from": "components/FilterChip/README.md",
+   "sel": ".chip-f",
+   "not": ".pp-filters .chip-f",
+   "expect": {
+    "height": 30,
+    "radius": "pill"
+   }
+  },
+  {
+   "name": "FilterChip next to the 36px search box",
+   "from": "components/FilterChip/README.md",
+   "sel": ".pp-filters .chip-f",
+   "expect": {
+    "height": 36,
+    "radius": "pill"
+   }
+  },
+  {
+   "name": "Segmented option",
+   "from": "components/Segmented/README.md",
+   "sel": ".tk-items .pp-seg button, .tk-dec button, .pf-seg button",
+   "expect": {
+    "height": 38
+   },
+   "ds": ".sm-seg button"
+  },
+  {
+   "name": "CountBadge",
+   "from": "components/CountBadge/README.md",
+   "sel": ".mi-n",
+   "expect": {
+    "size": 12,
+    "weight": 700
+   }
+  },
+  {
+   "name": "Checkbox",
+   "from": "components/Toggle/README.md",
+   "sel": "input[type=checkbox]",
+   "not": "#rv-confirm, .ph-opt input",
+   "expect": {
+    "width": 16
+   }
+  },
+  {
+   "name": "Dialog title",
+   "from": "components/Dialog/README.md",
+   "sel": "[aria-modal=true] h2",
+   "not": ".pp-leave h2",
+   "expect": {
+    "size": 20
+   }
+  },
+  {
+   "name": "Small confirm dialog title",
+   "from": "components/Dialog/README.md",
+   "sel": ".pp-leave h2",
+   "expect": {
+    "size": 16
+   }
+  },
+  {
+   "name": "Tooltip",
+   "from": "components/Tooltip/README.md",
+   "hover": "[data-tip]",
+   "sel": ".t-tip",
+   "expect": {
+    "bg": "var(--ink)",
+    "size": 13,
+    "radius": 6,
+    "maxWidth": 320
+   },
+   "ds": ".sm-tip"
+  },
+  {
+   "name": "Start Claim (Create Claim dialog footer)",
+   "from": "components/Button/README.md",
+   "sel": ".cr-foot .cr-btn",
+   "expect": {
+    "height": 40
+   }
+  },
+  {
+   "name": "Accept / Reject decision buttons",
+   "from": "components/Segmented/README.md",
+   "sel": ".tk-dec button",
+   "expect": {
+    "height": 38,
+    "size": 14
+   },
+   "ds": ".sm-decide button",
+   "dsPage": "components/Toggle/preview.html"
+  },
+  {
+   "name": "Returned part(s) title",
+   "from": "components/ReturnedParts/README.md",
+   "sel": ".tk-up-h",
+   "expect": {
+    "size": 16
+   },
+   "ds": ".sm-up-h"
+  }
+ ],
+ "neverDisabled": [
+  {
+   "name": "Confirm Decisions / Close Claim",
+   "sel": "#tk-go",
+   "from": "README.md 底部列：主要按鈕不停用，缺資料時按下去帶到第一個缺的欄位"
+  },
+  {
+   "name": "Submit Claim",
+   "sel": "#rv-submit:not([aria-busy=true])",
+   "from": "README.md 底部列：主要按鈕不停用"
+  },
+  {
+   "name": "Search (Create Claim dialog)",
+   "sel": "#go",
+   "from": "components/Button/README.md"
+  }
+ ],
+ "bannedText": [
+  {
+   "text": "Still needed",
+   "sel": ".tk-bar, .pp-bar",
+   "from": "README.md 底部列",
+   "why": "底部列不寫進度、不列缺項（11/24）"
+  },
+  {
+   "text": "Select and complete any follow-up actions needed.",
+   "from": "CHANGELOG 第十四批",
+   "why": "Follow-up 說明句已拿掉（11/24）"
+  },
+  {
+   "text": "Return to Vendor",
+   "from": "客人建議第 15 頁",
+   "why": "RTV 已拿掉（11/24）"
+  },
+  {
+   "text": "Advanced swap",
+   "from": "Candace 11/26",
+   "why": "Disposition 改用 Eric 的名稱：Scrap / Upfront repl. / Judge"
+  },
+  {
+   "text": "Standard swap",
+   "from": "Candace 11/26",
+   "why": "Disposition 改用 Eric 的名稱：Scrap / Upfront repl. / Judge"
+  },
+  {
+   "text": "Before return",
+   "from": "Candace 11/26",
+   "why": "Disposition 改用 Eric 的名稱：Scrap / Upfront repl. / Judge"
+  },
+  {
+   "text": "In stock",
+   "sel": ".pp-scroll, .pp-head, .rv-tbox",
+   "from": "Eric 回覆第 2 頁（11/26）",
+   "why": "BOM 是工廠料號，多半沒有庫存；零件列表和確認頁不顯示庫存；零件面板和單據頁的替換零件仍顯示"
+  },
+  {
+   "text": "RTV",
+   "from": "客人建議第 15 頁",
+   "why": "縮寫也要擋：Closed 摘要曾經還寫 RTV（11/25）"
+  },
+  {
+   "text": "Submitting",
+   "sel": ".pp-tag",
+   "from": "README.md Overview",
+   "why": "送出後直接是 Submitted（11/24）"
+  },
+  {
+   "text": "Settlement",
+   "sel": ".fl, .lab, label",
+   "from": "README.md",
+   "why": "改名 Warranty handling（11/24）"
+  },
+  {
+   "text": "Paid Repair",
+   "from": "列表 Warranty Handling",
+   "why": "Repair 是 Resolution 的選項（11/24）"
+  },
+  {
+   "text": "Action & Execution",
+   "from": "README.md 階段",
+   "why": "這個階段已拿掉（11/19）"
+  },
+  {
+   "text": "photo replaced for all parts",
+   "from": "零件頁照片",
+   "why": "綠字已拿掉（11/24）"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;600&display=swap">
+<style>
+body{margin:0;background:var(--page);font-family:var(--font-sans)}
+.cv{position:relative;width:960px;height:300px;overflow:hidden}
+.cv svg{position:absolute;inset:0}
+.brand{fill:var(--brand)}.ink{fill:var(--ink)}.tint{fill:var(--surface-active)}.ok{fill:var(--ok)}.warn{fill:var(--warn)}.card{fill:var(--surface)}
+.dots circle{fill:var(--dot)}
+.nm{position:absolute;left:40px;bottom:58px;margin:0;font-size:var(--text-display);line-height:.93;font-weight:600;color:var(--ink);letter-spacing:-.02em;max-width:440px}
+.tg{position:absolute;left:40px;bottom:30px;margin:0;font-size:var(--text-sm);color:var(--ink-muted)}
+</style></head><body>
+<div class="cv">
+<!-- blocks: brand 232×232 (space-10 margins) rx radius-lg; ink 96×232; tint 96×112 + ok 96×52 + warn 96×52 stacked (gap space-2); card 96x? none.
+     arrangement: one tall brand slab with a dark column and a stack of three satellites, flush right, bleeding off the top edge like the page cards under a fixed header.
+     pattern: dot grid at 16px pitch (the page background's own dots) — the UI is precise and dense, built on a 4px grid, so the dot grid row fits; it sits behind the blocks, left of the slab.
+     scales: space-2 8, space-4 16, space-10 40; radius-lg 12, radius-md 8. -->
+<svg viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+  <g class="dots">
+    <!-- 16px pitch, 12 columns × 10 rows, from x=500 to 676, fading nothing: the cover is one picture -->
+    <circle cx="500" cy="24" r="1"/><circle cx="500" cy="40" r="1"/><circle cx="500" cy="56" r="1"/><circle cx="500" cy="72" r="1"/><circle cx="500" cy="88" r="1"/><circle cx="500" cy="104" r="1"/><circle cx="500" cy="120" r="1"/><circle cx="500" cy="136" r="1"/><circle cx="500" cy="152" r="1"/><circle cx="500" cy="168" r="1"/><circle cx="500" cy="184" r="1"/><circle cx="500" cy="200" r="1"/><circle cx="500" cy="216" r="1"/><circle cx="500" cy="232" r="1"/><circle cx="500" cy="248" r="1"/><circle cx="500" cy="264" r="1"/><circle cx="500" cy="280" r="1"/><circle cx="500" cy="296" r="1"/><circle cx="516" cy="24" r="1"/><circle cx="516" cy="40" r="1"/><circle cx="516" cy="56" r="1"/><circle cx="516" cy="72" r="1"/><circle cx="516" cy="88" r="1"/><circle cx="516" cy="104" r="1"/><circle cx="516" cy="120" r="1"/><circle cx="516" cy="136" r="1"/><circle cx="516" cy="152" r="1"/><circle cx="516" cy="168" r="1"/><circle cx="516" cy="184" r="1"/><circle cx="516" cy="200" r="1"/><circle cx="516" cy="216" r="1"/><circle cx="516" cy="232" r="1"/><circle cx="516" cy="248" r="1"/><circle cx="516" cy="264" r="1"/><circle cx="516" cy="280" r="1"/><circle cx="516" cy="296" r="1"/><circle cx="532" cy="24" r="1"/><circle cx="532" cy="40" r="1"/><circle cx="532" cy="56" r="1"/><circle cx="532" cy="72" r="1"/><circle cx="532" cy="88" r="1"/><circle cx="532" cy="104" r="1"/><circle cx="532" cy="120" r="1"/><circle cx="532" cy="136" r="1"/><circle cx="532" cy="152" r="1"/><circle cx="532" cy="168" r="1"/><circle cx="532" cy="184" r="1"/><circle cx="532" cy="200" r="1"/><circle cx="532" cy="216" r="1"/><circle cx="532" cy="232" r="1"/><circle cx="532" cy="248" r="1"/><circle cx="532" cy="264" r="1"/><circle cx="532" cy="280" r="1"/><circle cx="532" cy="296" r="1"/><circle cx="548" cy="24" r="1"/><circle cx="548" cy="40" r="1"/><circle cx="548" cy="56" r="1"/><circle cx="548" cy="72" r="1"/><circle cx="548" cy="88" r="1"/><circle cx="548" cy="104" r="1"/><circle cx="548" cy="120" r="1"/><circle cx="548" cy="136" r="1"/><circle cx="548" cy="152" r="1"/><circle cx="548" cy="168" r="1"/><circle cx="548" cy="184" r="1"/><circle cx="548" cy="200" r="1"/><circle cx="548" cy="216" r="1"/><circle cx="548" cy="232" r="1"/><circle cx="548" cy="248" r="1"/><circle cx="548" cy="264" r="1"/><circle cx="548" cy="280" r="1"/><circle cx="548" cy="296" r="1"/><circle cx="564" cy="24" r="1"/><circle cx="564" cy="40" r="1"/><circle cx="564" cy="56" r="1"/><circle cx="564" cy="72" r="1"/><circle cx="564" cy="88" r="1"/><circle cx="564" cy="104" r="1"/><circle cx="564" cy="120" r="1"/><circle cx="564" cy="136" r="1"/><circle cx="564" cy="152" r="1"/><circle cx="564" cy="168" r="1"/><circle cx="564" cy="184" r="1"/><circle cx="564" cy="200" r="1"/><circle cx="564" cy="216" r="1"/><circle cx="564" cy="232" r="1"/><circle cx="564" cy="248" r="1"/><circle cx="564" cy="264" r="1"/><circle cx="564" cy="280" r="1"/><circle cx="564" cy="296" r="1"/>
+  </g>
+  <rect class="brand" x="696" y="-16" width="232" height="232" rx="12"/>
+  <rect class="ink" x="592" y="-16" width="96" height="232" rx="12"/>
+  <rect class="tint" x="696" y="232" width="112" height="84" rx="8"/>
+  <rect class="ok" x="816" y="232" width="52" height="84" rx="8"/>
+  <rect class="warn" x="876" y="232" width="52" height="84" rx="8"/>
+  <rect class="tint" x="592" y="232" width="96" height="84" rx="8"/>
+</svg>
+<h1 class="nm">Service<br>Management</h1>
+<p class="tg">Giant 保固單據的介面系統：列表、建單、審核。</p>
+</div>
+</body></html>

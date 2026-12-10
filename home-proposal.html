@@ -1,0 +1,266 @@
+<!doctype html>
+<!-- Home 改版提案（2026-12-08）。A／B／C 可切換（也可按 1、2、3）、可並排。選定後才做進 home.html，這一頁不交付。 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home 提案比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script src="claims-data.js"></script>
+<script src="owners.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background: #f2f2f5; color: #111; }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #dedee0; }
+  .bar h1 { margin-right: 8px; font-size: 14px; }
+  .bar button { height: 32px; padding: 0 12px; border: 1px solid #dedee0; border-radius: 8px; background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { border-color: #111; background: #111; color: #fff; }
+  .bar .tools { margin-left: auto; display: flex; gap: 8px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+  .note { margin-bottom: 20px; padding: 16px 18px; border-radius: 12px; background: #fff; font-size: 13px; line-height: 21px; color: #333; }
+  .note h2 { font-size: 14px; margin-bottom: 6px; }
+  .note ul { padding-left: 18px; }
+  .note .mine { margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee; color: #58626e; }
+  .options { display: block; }
+  .option { display: none; }
+  .option.on { display: block; }
+  .option > h2 { margin-bottom: 4px; font-size: 16px; }
+  .option > .why { margin-bottom: 14px; font-size: 13px; line-height: 20px; color: #58626e; }
+  .options.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 24px; }
+  .options.side .option { display: block; }
+  .cmp { margin-top: 32px; background: #fff; border-radius: 12px; padding: 18px; overflow-x: auto; }
+  .cmp h2 { font-size: 14px; margin-bottom: 10px; }
+  .cmp table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 13px; line-height: 19px; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid #eee; }
+  .cmp thead th { border-top: 0; color: #58626e; font-weight: 600; }
+  .cmp td:first-child { color: #58626e; white-space: nowrap; }
+  .cmp .rec { font-weight: 600; }
+
+  /* ===== mockup (portal tokens) ===== */
+  .demo { font-family: var(--font-sans); color: var(--ink-body); background: var(--page); border-radius: 12px; overflow: hidden; border: 1px solid #dedee0; }
+  .m-top { display: flex; align-items: center; gap: 28px; height: 64px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--line-card); }
+  .m-top img { height: 30px; }
+  .m-top nav { display: flex; gap: 24px; font-size: var(--text-md); color: var(--ink-body); overflow: hidden; white-space: nowrap; }
+  .m-top nav b { color: var(--brand-text); font-weight: 600; }
+  .m-main { padding: 24px; display: grid; gap: 24px; }
+  .m-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .m-h h1 { font-size: var(--text-2xl); font-weight: 500; line-height: 1.3; color: var(--ink); }
+  .m-h p { margin-top: 2px; font-size: var(--text-md); color: var(--ink-muted); }
+  .m-role { display: flex; align-items: center; gap: 10px; font-size: var(--text-sm); color: var(--ink-muted); }
+  .m-role i { font-style: normal; font-size: var(--text-xs); font-weight: 600; line-height: 18px; padding: 0 6px; border: 1px dashed var(--line-hover); border-radius: var(--radius-xs); }
+  .m-role span.sel { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink-strong); font-size: var(--text-md); min-width: 150px; }
+  .m-sub { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .m-search { display: flex; align-items: center; gap: 8px; flex: 0 1 480px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink-faint); font-size: var(--text-md); }
+  .m-sec { display: grid; gap: 12px; }
+  .m-sec > h3 { font-size: var(--text-lg); font-weight: 600; color: var(--ink); }
+  .m-grid { display: grid; grid-template-columns: repeat(var(--c, 2), minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .m-card { background: var(--surface); border: 1px solid var(--line-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); min-width: 0; }
+  .m-ch { padding: 16px 18px 12px; display: grid; gap: 4px; }
+  .m-ch h4 { display: flex; align-items: center; gap: 8px; font-size: var(--text-md); font-weight: 600; color: var(--ink-strong); }
+  .m-ch p { font-size: var(--text-sm); color: var(--ink-muted); }
+  .n { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 7px; border-radius: var(--radius-pill); background: var(--surface-muted); font-size: var(--text-xs); font-weight: 600; color: var(--ink-body); }
+  .n.bad { background: var(--danger-bg); color: var(--danger); }
+  .m-list { list-style: none; border-top: 1px solid var(--line-row); }
+  .m-list li + li { border-top: 1px solid var(--line-row); }
+  .r2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 18px; }
+  .r2 b { font-size: var(--text-sm); font-weight: 600; color: var(--ink-strong); }
+  .r2 span.s { grid-column: 1; font-size: var(--text-xs); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r2 .tag { grid-column: 2; grid-row: 1 / span 2; }
+  .tag { display: inline-flex; font-size: var(--text-xs); font-weight: 600; line-height: 20px; padding: 0 8px; border-radius: var(--radius-pill); white-space: nowrap; background: var(--surface-muted); color: var(--ink-body); }
+  .tag.bad { background: var(--danger-bg); color: var(--danger); }
+  .tag.warn { background: var(--warn-bg); color: var(--warn-text); }
+  .tag.info { background: var(--surface-active); color: var(--brand-text); }
+  .also { color: var(--brand-text); font-weight: 600; }
+  .m-cf { padding: 10px 18px 14px; border-top: 1px solid var(--line-row); font-size: var(--text-sm); font-weight: 600; color: var(--brand-text); }
+  .m-rest { padding: 14px 18px; border: 1px dashed var(--line-hover); border-radius: var(--radius-lg); font-size: var(--text-sm); color: var(--ink-faint); }
+  /* one-line rows (B, C) */
+  .tw { overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .tbl th { height: 38px; padding: 0 18px; background: var(--surface-muted); border-top: 1px solid var(--line-row); border-bottom: 1px solid var(--line-row); text-align: left; font-weight: 600; color: var(--ink-body); white-space: nowrap; }
+  .tbl td { height: 48px; padding: 0 18px; border-bottom: 1px solid var(--line-row); white-space: nowrap; color: var(--ink-body); }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl td.id { font-weight: 600; color: var(--ink-strong); }
+  .tbl td.st { max-width: 240px; overflow: hidden; text-overflow: ellipsis; color: var(--ink-muted); }
+  .tbl td .tag + .tag { margin-left: 6px; }
+  .r1 { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 12px; align-items: center; height: 44px; padding: 0 18px; font-size: var(--text-sm); }
+  .r1 b { font-weight: 600; color: var(--ink-strong); }
+  .r1 span.s { color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tabs { display: flex; gap: 24px; padding: 0 18px; border-bottom: 1px solid var(--line-row); overflow-x: auto; }
+  .tabs > span { display: inline-flex; align-items: center; gap: 8px; height: 44px; font-size: var(--text-md); font-weight: 500; color: var(--ink-muted); white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; }
+  .tabs > span.on { color: var(--brand-text); box-shadow: inset 0 -2px 0 var(--brand); }
+  @media (max-width: 900px) { .m-grid { --c: 1 !important; } .m-top nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar" role="toolbar" aria-label="提案切換（不屬於設計）">
+  <h1>Home 提案</h1>
+  <span id="tabs" style="display:contents"></span>
+  <div class="tools"><button id="side" type="button" aria-pressed="false">並排</button></div>
+</div>
+<div class="wrap">
+  <div class="note">
+    <h2>三個方案都包含的修正</h2>
+    <ul>
+      <li>拿掉「Home」標題，「Good afternoon」當頁面標題，View as 放在同一行。省下約 70px，待辦往上移。</li>
+      <li>標籤和卡片標題一致：過期寫「2 days late」，還沒到期寫「Due Nov 21」。不再出現「Past deadline」卡片裡寫「Due Nov 18」。</li>
+      <li>同一張單只出現一次，放在最急的那一格；另一個原因用藍字附在說明後面（例如「· Unread」）。</li>
+      <li>全站用同一個「今天」。現在首頁算 11/19、列表算 11/4、單據頁算 11/5，所以首頁說逾期、列表沒有。</li>
+    </ul>
+    <div class="mine"><b>我自己決定的，等你挑：</b>三個方案都直接讀 claims-data.js 和 owners.js，和 Claims 列表同一份資料；「今天」用列表和單據頁的 11/5，所以 5755 退件晚 2 天。首頁原本用 11/19，要改成 11/5 才會和列表一致。範例以 Service Ops 角色畫，其他角色套同一個做法。「Late」「Returns late」這兩個詞是我取的。下方 Ask the assistant 和 Go to 三個方案都不變。</div>
+  </div>
+
+  <main class="options" id="options">
+    <section class="option" data-name="A">
+      <h2>方案 A：只修內容，版面不動</h2>
+      <p class="why">四張卡片照舊，只修上面四點。改動最小，使用者不用重新熟悉。代價是四張卡片一樣重，還是看不出先做哪一張；退件逾期這類新待辦沒有位置。</p>
+      <div class="demo" id="mA"></div>
+    </section>
+    <section class="option" data-name="B">
+      <h2>方案 B：最急的放最上面（建議）</h2>
+      <p class="why">最上面一張全寬的「Late」，一列一筆，直接看到店家、狀態、晚了幾天。下面三張小卡片放其他待辦，每列改成一行，一張放 5 筆。退件逾期放進第三張。代價是版面要重排，四張變成一大三小。</p>
+      <div class="demo" id="mB"></div>
+    </section>
+    <section class="option" data-name="C">
+      <h2>方案 C：合成一份待辦清單</h2>
+      <p class="why">所有待辦排成一張表，依急迫程度排序，用底線分頁切原因。同一張單只有一列，原因並排顯示，不會重複。代價是首頁變得很像 Claims 列表，兩頁的分工變模糊；只有一個角色看得到的內容（例如 BOM revisions）放不進表格。</p>
+      <div class="demo" id="mC"></div>
+    </section>
+  </main>
+
+  <div class="cmp">
+    <h2>比較</h2>
+    <table>
+      <thead><tr><th></th><th>A：只修內容</th><th class="rec">B：最急的放上面（建議）</th><th>C：一份待辦清單</th></tr></thead>
+      <tbody>
+        <tr><td>一眼看出先做什麼</td><td>看不出，四張一樣重</td><td class="rec">看得出，Late 在最上面</td><td>看得出，排序就是優先順序</td></tr>
+        <tr><td>首頁列出幾筆</td><td>16 筆，4 張卡片各 4 筆</td><td class="rec">20 筆，Late 5 筆加 3 張各 5 筆</td><td>8 筆，要切分頁看其他</td></tr>
+        <tr><td>同一張單重複</td><td>不重複，附註另一個原因</td><td class="rec">不重複，附註另一個原因</td><td>不重複，原因並排</td></tr>
+        <tr><td>退件逾期這類新待辦</td><td>沒有位置</td><td class="rec">放進第三張卡片</td><td>多一個分頁</td></tr>
+        <tr><td>和 Claims 列表的分工</td><td>清楚</td><td class="rec">清楚，首頁只放要動手的</td><td>模糊，像第二個列表</td></tr>
+        <tr><td>其他角色套用</td><td>直接套</td><td class="rec">每個角色挑一個「最急」放上面</td><td>非理賠的待辦放不進去</td></tr>
+        <tr><td>改動量</td><td>小</td><td class="rec">中</td><td>大</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var tag = function (t) { return t ? '<span class="tag ' + (t[1] || '') + '">' + esc(t[0]) + '</span>' : ''; };
+  var SEARCH = '<div class="m-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search claims, parts and documents</div>';
+  var TOP = '<div class="m-top"><img src="assets/logo.svg" alt="Giant"><nav><b>Home</b><span>Claims</span><span>Service BOM</span><span>Parts</span><span>Documents</span><span>Firmware</span></nav></div>';
+  var HEAD = '<div class="m-h"><h1>Good afternoon</h1><div class="m-role"><i>Prototype</i>View as<span class="sel">Service Ops</span></div></div>' +
+    '<div class="m-sub" style="margin-top:-16px"><p style="font-size:var(--text-md);color:var(--ink-muted)">Service Ops · Coordinate claims from intake to close.</p>' + SEARCH + '</div>';
+  var REST = '<div class="m-rest">Ask the assistant、Go to：不變</div>';
+  // Real sample data from claims-data.js and owners.js. Today = Nov 05, 2026, the clock of the Claims list and the claim page.
+  var TODAY = new Date(2026, 10, 5), DAY = 86400000, ME = 'admin';
+  var C = window.SP_CLAIMS || [], RT = window.SP_RETURNS || {}, O = window.TG_OWNERS;
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var own = function (c) { return O ? O.ownerOf(c[0], c[1]) : null; };
+  var dl = function (c) { return c[6] && c[6] !== '—' ? new Date(c[6] + ' 12:00') : null; };
+  var lateDays = function (c) { var d = dl(c); return d && c[1] < 2 && d < TODAY ? Math.round((TODAY - d) / DAY) : 0; };
+  var short = function (ref) { return ref.replace(/^(PO|SEED)-\d+\s+/, ''); };
+  var isErp = function (c) { return /awaiting ERP|Sent to ERP, not shipped/.test(c[4]); };
+  var LATE = function (d) { return [d + (d === 1 ? ' day late' : ' days late'), 'bad']; };
+  var dueTag = function (c) { var d = dl(c); if (!d) return null; return Math.floor((d - TODAY) / DAY) < 1 ? ['Due today', 'warn'] : ['Due ' + MON[d.getMonth()] + ' ' + d.getDate(), '']; };
+  var row = function (c, t, used) {
+    var also = [];
+    if (c[7] && used !== 'msg') also.push('Unread');
+    if (isErp(c) && used !== 'erp') also.push('ERP');
+    if (RT[c[0]] && used !== 'ret') also.push('Return late');
+    return [c[0], c[2], short(c[4]), t, also.join(' · '), own(c)];
+  };
+  var taken = {};
+  var take = function (list) { return list.filter(function (c) { if (taken[c[0]]) return false; taken[c[0]] = 1; return true; }); };
+  var RETC = C.filter(function (c) { return RT[c[0]]; });
+  var retRow = function (c) { var d = new Date(RT[c[0]].due + ', 2026 12:00'), n = Math.round((TODAY - d) / DAY); var r = row(c, ['Return ' + n + (n === 1 ? ' day' : ' days') + ' late', 'bad'], 'ret'); r[2] = 'Faulty part due ' + RT[c[0]].due; return r; };
+  // Queues in order of urgency. A claim is listed once, in the first queue it belongs to.
+  function queues() {
+    taken = {};
+    var ret = take(RETC);
+    var late = take(C.filter(function (c) { return lateDays(c) && (own(c) === ME || !own(c)); }).sort(function (a, b) { return lateDays(b) - lateDays(a); }));
+    var un = take(C.filter(function (c) { return c[1] === 0 && !own(c); }).sort(function (a, b) { return dl(a) - dl(b); }));
+    var msg = take(C.filter(function (c) { return c[7]; }));
+    var erp = take(C.filter(isErp));
+    return { ret: ret, late: late, un: un, msg: msg, erp: erp };
+  }
+  var sub = function (r) { return esc(r[1]) + ' · ' + esc(r[2]) + (r[4] ? ' · <span class="also">' + esc(r[4]) + '</span>' : ''); };
+  var more = function (label, n, shown) { return n > shown ? label + ' · ' + (n - shown) + ' more' : label; };
+  var card2 = function (title, n, desc, rows, cta, bad) {
+    return '<div class="m-card"><div class="m-ch"><h4>' + title + '<span class="n' + (bad ? ' bad' : '') + '">' + n + '</span></h4><p>' + desc + '</p></div><ul class="m-list">' +
+      rows.map(function (r) { return '<li class="r2"><b>' + r[0] + '</b><span class="s">' + sub(r) + '</span>' + tag(r[3]) + '</li>'; }).join('') + '</ul><div class="m-cf">' + cta + ' →</div></div>';
+  };
+  var card1 = function (title, n, desc, rows, cta, bad) {
+    return '<div class="m-card"><div class="m-ch"><h4>' + title + '<span class="n' + (bad ? ' bad' : '') + '">' + n + '</span></h4><p>' + desc + '</p></div><ul class="m-list">' +
+      rows.map(function (r) { return '<li class="r1"><b>' + r[0].replace('TK-26-', '') + '</b><span class="s">' + sub(r) + '</span>' + tag(r[3]) + '</li>'; }).join('') + '</ul><div class="m-cf">' + cta + ' →</div></div>';
+  };
+  var ownName = function (id) { return !id ? '<span style="color:var(--ink-faint)">Unassigned</span>' : id === ME ? 'You' : esc((O.person(id) || {}).name || id); };
+
+  // A: the same four cards as today. Unassigned and Past deadline keep their meaning; tags now match the title.
+  (function () {
+    taken = {};
+    var un = take(C.filter(function (c) { return c[1] === 0 && !own(c); }).sort(function (a, b) { return dl(a) - dl(b); }));
+    var pd = take(C.filter(function (c) { return lateDays(c) && own(c) === ME; }).sort(function (a, b) { return lateDays(b) - lateDays(a); }));
+    var msg = take(C.filter(function (c) { return c[7]; }));
+    var erp = take(C.filter(isErp));
+    var u4 = un.slice(0, 4).map(function (c) { return row(c, lateDays(c) ? LATE(lateDays(c)) : dueTag(c)); });
+    var p4 = pd.slice(0, 4).map(function (c) { return row(c, LATE(lateDays(c))); });
+    var m4 = msg.slice(0, 4).map(function (c) { return row(c, ['Unread', 'info'], 'msg'); });
+    var e4 = erp.slice(0, 4).map(function (c) { return row(c, /not shipped/.test(c[4]) ? ['Not shipped', 'warn'] : ['Awaiting ERP', 'warn'], 'erp'); });
+    document.getElementById('mA').innerHTML = TOP + '<div class="m-main">' + HEAD +
+      '<section class="m-sec"><h3>Your work</h3><div class="m-grid">' +
+      card2('Unassigned', un.length, 'Nobody owns these yet. Assign one to start triage.', u4, more('Open Claims', un.length, 4)) +
+      card2('Past deadline', pd.length, 'Yours, still open after the deadline.', p4, more('Open Claims', pd.length, 4), true) +
+      card2('New dealer messages', msg.length, 'Dealers replied or asked something.', m4, more('Open Claims', msg.length, 4)) +
+      card2('Waiting on ERP', erp.length, 'Approved, but ERP has not finished yet.', e4, more('Open Claims', erp.length, 4)) +
+      '</div></section>' + REST + '</div>';
+  })();
+
+  var Q = queues();
+  // B: the most urgent first, full width, one line per claim.
+  var lateRows = Q.late.slice(0, 5).map(function (c) { return row(c, LATE(lateDays(c))); });
+  var B = '<div class="m-card"><div class="m-ch"><h4>Late<span class="n bad">' + Q.late.length + '</span></h4><p>Yours or nobody\'s, past the deadline. Start with the oldest.</p></div><div class="tw"><table class="tbl"><thead><tr><th>RMA number</th><th>Store</th><th>Status</th><th>Owner</th><th>Deadline</th></tr></thead><tbody>' +
+    lateRows.map(function (r) { return '<tr><td class="id">' + r[0] + '</td><td>' + esc(r[1]) + '</td><td class="st">' + esc(r[2]) + (r[4] ? ' · <span class="also">' + esc(r[4]) + '</span>' : '') + '</td><td>' + ownName(r[5]) + '</td><td>' + tag(r[3]) + '</td></tr>'; }).join('') +
+    '</tbody></table></div><div class="m-cf">' + more('Open late claims', Q.late.length, 5) + ' →</div></div>';
+  var b3 = Q.ret.map(retRow).concat(Q.erp.slice(0, 4).map(function (c) { return row(c, /not shipped/.test(c[4]) ? ['Not shipped', 'warn'] : ['Awaiting ERP', 'warn'], 'erp'); }));
+  document.getElementById('mB').innerHTML = TOP + '<div class="m-main">' + HEAD +
+    '<section class="m-sec"><h3>Your work</h3>' + B + '<div class="m-grid" style="--c:3">' +
+    card1('Unassigned', Q.un.length, 'Not late yet. Assign one to start triage.', Q.un.slice(0, 5).map(function (c) { return row(c, dueTag(c)); }), more('Open Claims', Q.un.length, 5)) +
+    card1('New dealer messages', Q.msg.length, 'Dealers replied or asked something.', Q.msg.slice(0, 5).map(function (c) { return row(c, ['Unread', 'info'], 'msg'); }), more('Open Claims', Q.msg.length, 5)) +
+    card1('ERP and returns', Q.ret.length + Q.erp.length, 'Waiting on ERP or on the faulty part.', b3.slice(0, 5), more('Open Claims', Q.ret.length + Q.erp.length, 5)) +
+    '</div></section>' + REST + '</div>';
+
+  // C: one queue, sorted by urgency, tabs by reason.
+  var allRows = Q.ret.map(function (c) { return { r: retRow(c), k: 'ret' }; })
+    .concat(Q.late.map(function (c) { return { r: row(c, LATE(lateDays(c))), k: 'late' }; }))
+    .concat(Q.un.map(function (c) { return { r: row(c, dueTag(c)), k: 'un' }; }))
+    .concat(Q.msg.map(function (c) { return { r: row(c, ['Unread', 'info'], 'msg'), k: 'msg' }; }))
+    .concat(Q.erp.map(function (c) { return { r: row(c, ['ERP', 'warn'], 'erp'), k: 'erp' }; }));
+  var whyC = function (x) { var r = x.r, t = [r[3]]; if (!r[5] && x.k !== 'un') t.push(['Unassigned', '']); if (x.k === 'un') t = [['Unassigned', ''], r[3]]; r[4].split(' · ').filter(Boolean).forEach(function (a) { t.push([a, a === 'Unread' ? 'info' : a === 'ERP' ? 'warn' : 'bad']); }); return t.map(tag).join(''); };
+  var nAll = allRows.length;
+  document.getElementById('mC').innerHTML = TOP + '<div class="m-main">' + HEAD +
+    '<section class="m-sec"><h3>Your work</h3><div class="m-card"><div class="tabs"><span class="on">All<span class="n">' + nAll + '</span></span><span>Late<span class="n">' + Q.late.length + '</span></span><span>Unassigned<span class="n">' + Q.un.length + '</span></span><span>Messages<span class="n">' + Q.msg.length + '</span></span><span>ERP and returns<span class="n">' + (Q.ret.length + Q.erp.length) + '</span></span></div>' +
+    '<div class="tw"><table class="tbl"><thead><tr><th>RMA number</th><th>Store</th><th>Status</th><th>Why it is here</th></tr></thead><tbody>' +
+    allRows.slice(0, 8).map(function (x) { return '<tr><td class="id">' + x.r[0] + '</td><td>' + esc(x.r[1]) + '</td><td class="st">' + esc(x.r[2]) + '</td><td>' + whyC(x) + '</td></tr>'; }).join('') +
+    '</tbody></table></div><div class="m-cf">Show all ' + nAll + ' →</div></div></section>' + REST + '</div>';
+
+  // toolbar
+  var root = document.getElementById('options'), options = [].slice.call(root.querySelectorAll('.option')), tabs = document.getElementById('tabs'), sideBtn = document.getElementById('side');
+  tabs.innerHTML = options.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + o.dataset.name + '</button>'; }).join('');
+  function show(i) {
+    options.forEach(function (o, n) { o.classList.toggle('on', n === i); });
+    tabs.querySelectorAll('button').forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)); });
+    try { location.replace('#' + options[i].dataset.name); } catch (_) {}
+  }
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  sideBtn.addEventListener('click', function () { var on = root.classList.toggle('side'); sideBtn.setAttribute('aria-pressed', String(on)); });
+  addEventListener('keydown', function (e) { var n = +e.key; if (n >= 1 && n <= options.length) show(n - 1); });
+  var start = options.findIndex(function (o) { return '#' + o.dataset.name === decodeURIComponent(location.hash); });
+  show(start < 0 ? 1 : start);
+})();
+</script>
+</body>
+</html>

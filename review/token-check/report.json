@@ -1,0 +1,1579 @@
+{
+  "prototype": "prototype",
+  "tokens": "design-system/project/tokens.json",
+  "pages": [
+    "admin.html",
+    "bom.html",
+    "docs.html",
+    "firmware.html",
+    "home-proposal.html",
+    "home.html",
+    "index.html",
+    "parts.html",
+    "ticket.html"
+  ],
+  "generatedAt": "2026-12-10T07:58:05.614Z",
+  "byRule": {
+    "no-ds-link": 0,
+    "color": 15,
+    "font-size": 3,
+    "line-height": 168,
+    "font-weight": 39,
+    "spacing": 4721,
+    "radius": 2,
+    "shadow": 43
+  },
+  "open": [
+    {
+      "rule": "spacing",
+      "value": "8px",
+      "count": 532,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:39 gap",
+        "admin.html:54 gap",
+        "admin.html:55 gap",
+        "admin.html:65 gap",
+        "admin.html:146 gap"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "6px",
+      "count": 521,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:35 gap",
+        "admin.html:62 margin-left",
+        "admin.html:77 padding",
+        "admin.html:77 padding",
+        "admin.html:77 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "16px",
+      "count": 511,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:33 gap",
+        "admin.html:133 padding-bottom",
+        "admin.html:161 padding",
+        "admin.html:191 padding",
+        "admin.html:191 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "10px",
+      "count": 483,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:68 padding",
+        "admin.html:73 padding",
+        "admin.html:108 padding",
+        "admin.html:132 margin",
+        "admin.html:136 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "7px",
+      "count": 429,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:36 padding",
+        "admin.html:83 gap",
+        "admin.html:120 gap",
+        "admin.html:250 margin",
+        "admin.html:271 gap"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "4px",
+      "count": 396,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:118 padding",
+        "admin.html:172 padding-bottom",
+        "admin.html:172 margin-bottom",
+        "admin.html:292 margin",
+        "admin.html:299 margin-bottom"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "14px",
+      "count": 358,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:55 padding",
+        "admin.html:61 padding",
+        "admin.html:104 gap",
+        "admin.html:111 margin",
+        "admin.html:163 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "2px",
+      "count": 238,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:35 padding",
+        "admin.html:118 padding",
+        "admin.html:167 gap",
+        "admin.html:291 margin-bottom",
+        "admin.html:294 gap"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "20px",
+      "count": 222,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:51 margin-bottom",
+        "admin.html:60 padding",
+        "admin.html:65 padding",
+        "admin.html:74 padding-left",
+        "admin.html:76 padding-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "24px",
+      "count": 164,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:51 gap",
+        "admin.html:60 gap",
+        "admin.html:108 padding",
+        "admin.html:118 padding",
+        "admin.html:265 gap"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "3px",
+      "count": 106,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:40 padding-bottom",
+        "admin.html:105 margin-top",
+        "admin.html:236 padding",
+        "admin.html:272 margin-right",
+        "admin.html:517 gap"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "9px",
+      "count": 105,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:296 padding",
+        "admin.html:305 padding",
+        "admin.html:305 padding",
+        "admin.html:359 padding",
+        "admin.html:492 gap"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "18px",
+      "count": 85,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:265 margin-bottom",
+        "admin.html:284 padding",
+        "admin.html:575 margin-top",
+        "admin.html:611 gap",
+        "admin.html:1058 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "28px",
+      "count": 82,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:33 padding",
+        "admin.html:50 padding",
+        "admin.html:108 padding",
+        "admin.html:136 padding",
+        "admin.html:189 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "22px",
+      "count": 82,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:136 padding",
+        "admin.html:427 gap",
+        "admin.html:584 gap",
+        "admin.html:611 margin",
+        "admin.html:616 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "5px",
+      "count": 67,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:547 padding",
+        "admin.html:655 gap",
+        "admin.html:1917 padding",
+        "admin.html:1932 gap",
+        "admin.html:1937 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "1px",
+      "count": 66,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:44 margin-bottom",
+        "admin.html:143 margin",
+        "admin.html:297 margin-top",
+        "admin.html:585 padding",
+        "admin.html:651 margin-bottom"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "line-height",
+      "value": "18px",
+      "count": 64,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:129 line-height",
+        "admin.html:444 line-height",
+        "admin.html:547 line-height",
+        "admin.html:569 line-height",
+        "admin.html:580 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "20px",
+      "count": 44,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:443 line-height",
+        "admin.html:591 line-height",
+        "admin.html:647 line-height",
+        "admin.html:725 line-height",
+        "admin.html:753 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "font-weight",
+      "value": "700",
+      "count": 39,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:547 font-weight",
+        "admin.html:1917 font-weight",
+        "admin.html:1937 font-weight",
+        "admin.html:1953 font-weight",
+        "bom.html:547 font-weight"
+      ],
+      "hint": "500, 600, 400, 300"
+    },
+    {
+      "rule": "spacing",
+      "value": "13px",
+      "count": 32,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:459 margin-top",
+        "admin.html:644 margin",
+        "admin.html:737 padding-top",
+        "admin.html:737 padding-bottom",
+        "bom.html:459 margin-top"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "32px",
+      "count": 31,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:69 padding-left",
+        "bom.html:69 padding-left",
+        "docs.html:69 padding-left",
+        "firmware.html:69 padding-left",
+        "home-proposal.html:33 margin-top"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "11px",
+      "count": 31,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:75 padding",
+        "admin.html:1938 padding",
+        "admin.html:1938 padding",
+        "bom.html:75 padding",
+        "bom.html:2040 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "40px",
+      "count": 31,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:126 column-gap",
+        "admin.html:264 padding",
+        "admin.html:464 padding-right",
+        "bom.html:126 column-gap",
+        "bom.html:264 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "shadow",
+      "value": "inset 0 -2px 0 transparent",
+      "count": 27,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:61 box-shadow",
+        "admin.html:585 box-shadow",
+        "admin.html:612 box-shadow",
+        "bom.html:61 box-shadow",
+        "bom.html:585 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "34px",
+      "count": 20,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:462 padding-right",
+        "admin.html:1943 padding",
+        "bom.html:462 padding-right",
+        "bom.html:2045 padding",
+        "docs.html:462 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "line-height",
+      "value": "14px",
+      "count": 17,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:1917 line-height",
+        "admin.html:1953 line-height",
+        "bom.html:2019 line-height",
+        "bom.html:2055 line-height",
+        "docs.html:2724 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "56px",
+      "count": 14,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html"
+      ],
+      "where": [
+        "admin.html:525 padding",
+        "admin.html:674 padding",
+        "bom.html:525 padding",
+        "bom.html:674 padding",
+        "docs.html:525 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "30px",
+      "count": 12,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:118 padding",
+        "bom.html:118 padding",
+        "docs.html:118 padding",
+        "docs.html:1240 margin",
+        "firmware.html:118 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "line-height",
+      "value": "17px",
+      "count": 11,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:1935 line-height",
+        "bom.html:2037 line-height",
+        "docs.html:1174 line-height",
+        "docs.html:2742 line-height",
+        "firmware.html:1972 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "26px",
+      "count": 11,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:1938 padding",
+        "bom.html:1064 margin-top",
+        "bom.html:2040 padding",
+        "docs.html:2745 padding",
+        "firmware.html:1975 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "44px",
+      "count": 10,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:385 padding-right",
+        "bom.html:385 padding-right",
+        "docs.html:385 padding-right",
+        "docs.html:1153 padding-right",
+        "docs.html:1278 padding-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "38px",
+      "count": 10,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:1943 padding",
+        "bom.html:2045 padding",
+        "docs.html:1233 padding",
+        "docs.html:2750 padding",
+        "firmware.html:1980 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "15px",
+      "count": 8,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:36 padding",
+        "bom.html:36 padding",
+        "docs.html:36 padding",
+        "firmware.html:36 padding",
+        "home.html:34 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "line-height",
+      "value": "1.1",
+      "count": 8,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:123 line-height",
+        "bom.html:123 line-height",
+        "docs.html:123 line-height",
+        "firmware.html:123 line-height",
+        "home.html:121 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "1.55",
+      "count": 8,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:1948 line-height",
+        "bom.html:2050 line-height",
+        "docs.html:2755 line-height",
+        "firmware.html:1985 line-height",
+        "home.html:2037 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "52px",
+      "count": 7,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html"
+      ],
+      "where": [
+        "admin.html:573 padding",
+        "bom.html:573 padding",
+        "docs.html:573 padding",
+        "firmware.html:573 padding",
+        "home.html:571 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "46px",
+      "count": 7,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html"
+      ],
+      "where": [
+        "admin.html:588 padding",
+        "bom.html:588 padding",
+        "docs.html:588 padding",
+        "firmware.html:588 padding",
+        "home.html:586 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "104px",
+      "count": 7,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html"
+      ],
+      "where": [
+        "admin.html:761 padding-right",
+        "bom.html:761 padding-right",
+        "docs.html:761 padding-right",
+        "firmware.html:761 padding-right",
+        "home.html:759 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "shadow",
+      "value": "0 0 0 1px #fff",
+      "count": 6,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "parts.html"
+      ],
+      "where": [
+        "admin.html:41 box-shadow",
+        "bom.html:41 box-shadow",
+        "docs.html:41 box-shadow",
+        "firmware.html:41 box-shadow",
+        "home.html:39 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "102px",
+      "count": 6,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "parts.html"
+      ],
+      "where": [
+        "admin.html:377 margin-left",
+        "bom.html:377 margin-left",
+        "docs.html:377 margin-left",
+        "firmware.html:377 margin-left",
+        "home.html:375 margin-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "114px",
+      "count": 6,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "parts.html"
+      ],
+      "where": [
+        "admin.html:378 margin-left",
+        "bom.html:378 margin-left",
+        "docs.html:378 margin-left",
+        "firmware.html:378 margin-left",
+        "home.html:376 margin-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "126px",
+      "count": 6,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "parts.html"
+      ],
+      "where": [
+        "admin.html:379 margin-left",
+        "bom.html:379 margin-left",
+        "docs.html:379 margin-left",
+        "firmware.html:379 margin-left",
+        "home.html:377 margin-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "color",
+      "value": "#58626e",
+      "count": 4,
+      "pages": [
+        "home-proposal.html"
+      ],
+      "where": [
+        "home-proposal.html:25 color",
+        "home-proposal.html:30 color",
+        "home-proposal.html:37 color",
+        "home-proposal.html:38 color"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "22px",
+      "count": 4,
+      "pages": [
+        "index.html",
+        "ticket.html"
+      ],
+      "where": [
+        "index.html:2224 line-height",
+        "ticket.html:1640 line-height",
+        "ticket.html:1688 line-height",
+        "ticket.html:1689 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "16px",
+      "count": 4,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1710 line-height",
+        "ticket.html:2416 line-height",
+        "ticket.html:2578 line-height",
+        "ticket.html:2663 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#111111",
+      "count": 3,
+      "pages": [
+        "home-proposal.html"
+      ],
+      "where": [
+        "home-proposal.html:15 color",
+        "home-proposal.html:19 border-color",
+        "home-proposal.html:19 background"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#dedee0",
+      "count": 3,
+      "pages": [
+        "home-proposal.html"
+      ],
+      "where": [
+        "home-proposal.html:16 border-bottom",
+        "home-proposal.html:18 border",
+        "home-proposal.html:42 border"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "19px",
+      "count": 3,
+      "pages": [
+        "home-proposal.html",
+        "index.html",
+        "ticket.html"
+      ],
+      "where": [
+        "home-proposal.html:35 line-height",
+        "index.html:2211 line-height",
+        "ticket.html:1412 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "17px",
+      "count": 3,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:964 margin-top",
+        "ticket.html:2116 padding",
+        "ticket.html:2123 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "font-size",
+      "value": "10px",
+      "count": 2,
+      "pages": [
+        "docs.html"
+      ],
+      "where": [
+        "docs.html:1262 font-size",
+        "docs.html:1273 font-size"
+      ],
+      "hint": "small (12px)"
+    },
+    {
+      "rule": "color",
+      "value": "#eeeeee",
+      "count": 2,
+      "pages": [
+        "home-proposal.html"
+      ],
+      "where": [
+        "home-proposal.html:25 border-top",
+        "home-proposal.html:36 border-top"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "35px",
+      "count": 2,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:825 padding-left",
+        "ticket.html:825 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "31px",
+      "count": 2,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:826 padding-left",
+        "ticket.html:826 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "36px",
+      "count": 2,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:915 padding",
+        "ticket.html:1260 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "48px",
+      "count": 2,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1303 padding",
+        "ticket.html:1768 column-gap"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "radius",
+      "value": "11px",
+      "count": 2,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1956 border-bottom-left-radius",
+        "ticket.html:1956 border-bottom-right-radius"
+      ],
+      "hint": "radius-lg (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "21.5px",
+      "count": 2,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:2374 padding-right",
+        "ticket.html:2377 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "line-height",
+      "value": "1.2",
+      "count": 2,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:2383 line-height",
+        "ticket.html:2444 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "none!important",
+      "count": 2,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:2555 box-shadow",
+        "ticket.html:2786 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#ffffff99",
+      "count": 1,
+      "pages": [
+        "docs.html"
+      ],
+      "where": [
+        "docs.html:1209 border-color"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "font-size",
+      "value": "8px",
+      "count": 1,
+      "pages": [
+        "docs.html"
+      ],
+      "where": [
+        "docs.html:1274 font-size"
+      ],
+      "hint": "small (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "360px",
+      "count": 1,
+      "pages": [
+        "docs.html"
+      ],
+      "where": [
+        "docs.html:1285 margin-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "color",
+      "value": "#f2f2f5",
+      "count": 1,
+      "pages": [
+        "home-proposal.html"
+      ],
+      "where": [
+        "home-proposal.html:15 background"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "64px",
+      "count": 1,
+      "pages": [
+        "home-proposal.html"
+      ],
+      "where": [
+        "home-proposal.html:21 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "color",
+      "value": "#333333",
+      "count": 1,
+      "pages": [
+        "home-proposal.html"
+      ],
+      "where": [
+        "home-proposal.html:22 color"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "0",
+      "count": 1,
+      "pages": [
+        "index.html"
+      ],
+      "where": [
+        "index.html:873 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "416px",
+      "count": 1,
+      "pages": [
+        "index.html"
+      ],
+      "where": [
+        "index.html:2236 margin-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "444px",
+      "count": 1,
+      "pages": [
+        "index.html"
+      ],
+      "where": [
+        "index.html:2238 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "280px",
+      "count": 1,
+      "pages": [
+        "index.html"
+      ],
+      "where": [
+        "index.html:2246 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "shadow",
+      "value": "0 8px 20px rgba(30,70,120,0.07)",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:770 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "0 8px 16px rgba(30,70,120,0.09)",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:840 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "0 2px 8px rgba(23,50,80,0.16)",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:964 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "0 0 0 3px rgba(0,94,184,0.22)",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1068 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "0 0 0 3px rgba(0,94,184,0)",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1068 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "0 6px 10px -8px rgba(30,70,120,0.35)",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1075 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "15px",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1168 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "96px",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1223 padding-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "70px",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1511 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "shadow",
+      "value": "0 0 0 4px rgba(0,94,184,0.3)",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1981 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "0 0 0 0 rgba(0,94,184,0)",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:1981 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "80px",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:2337 padding-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "68px",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:2338 padding-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "62px",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:2520 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "45px",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:2523 padding-right"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "86px",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:3037 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "line-height",
+      "value": "1.6",
+      "count": 1,
+      "pages": [
+        "ticket.html"
+      ],
+      "where": [
+        "ticket.html:5971 line-height"
+      ],
+      "hint": null
+    }
+  ]
+}
