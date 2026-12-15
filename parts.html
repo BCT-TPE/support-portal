@@ -1973,7 +1973,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   window.addEventListener('sp-work', function () { read = load(KEY) || []; refresh(); }); /* 2026-12-09 Documents or Firmware marked an item read */
   function mark(ids) { ids.forEach(function (id) { if (read.indexOf(id) < 0) read.push(id); }); save(KEY, read); refresh(); }
   function go(m) {
-    if (m.w) { mark([m.id]); location.href = (m.w.page === 'docs' ? 'docs.html' : 'firmware.html') + '?open=' + encodeURIComponent(m.w.k); return; }
+    if (m.w) { mark([m.id]); location.href = m.w.href || ((m.w.page === 'docs' ? 'docs.html' : 'firmware.html') + '?open=' + encodeURIComponent(m.w.k)); return; }
     var isNew = unread().some(function (x) { return x.id === m.id; });
     mark([m.id]);
     location.href = DC ? 'Ticket.dc.html' : 'ticket.html?id=' + encodeURIComponent(m.id) + '&phase=' + m.phase + '&by=' + encodeURIComponent(m.who) + '&conv=1' + (isNew ? '&new=1' : '');
@@ -1992,7 +1992,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     var left = unread();
     pop.innerHTML = '<div class="mi-h"><b id="mi-title">Messages</b>' + (left.length ? '<i>' + left.length + ' unread</i>' : '') + '<button type="button" class="mi-all"' + (left.length ? '' : ' disabled') + '>Mark all as read</button></div>' +
       (left.length ? '<ul class="mi-list">' + left.map(function (m) {
-        if (m.w) return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.w.id + ' ' + m.w.rev) + '</b><span class="mi-ph">' + (m.w.page === 'docs' ? 'Document' : 'Firmware') + '</span><span class="mi-when">' + esc(m.w.when) + '</span></span>' +
+        if (m.w) return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.w.id + ' ' + m.w.rev) + '</b><span class="mi-ph">' + (m.w.page === 'docs' ? 'Document' : m.w.page === 'bom' ? 'Service BOM' : 'Firmware') + '</span><span class="mi-when">' + esc(m.w.when) + '</span></span>' +
           '<span class="mi-sub"><span class="mi-name">' + esc(m.w.who) + '</span><span class="mi-tag">' + (m.w.what === 'Returned' ? 'Returned to you' : 'Needs your review') + '</span></span><span class="mi-bot"><span class="mi-tx">' + esc(m.w.t) + '</span></span></button></li>';
     return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.id) + '</b><span class="mi-ph"><i style="background:' + PHC[m.phase] + '"></i>' + PHASES[m.phase] + '</span><span class="mi-when">' + esc(m.when) + '</span></span>' +
           '<span class="mi-sub"><span class="mi-name">' + esc(m.who) + '</span><span class="mi-tag">' + (m.kind === 'i' ? 'Internal note' : 'Dealer') + '</span></span>' +

@@ -2,6 +2,320 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-15 單據頁的替代品改讀單據鎖住的 BOM 版本（A 方案）
+
+Candace 選了 A：「用 A，照鎖定版本」。
+
+- **卡片從哪裡來**：替代品卡片改從這張單鎖住的 Service BOM 版本讀，不再用單據頁自己的清單。
+- **什麼時候出現**：照 SM 的 AltPartCard，原零件在 BOM 是 Obsolete、而且這個品項的處理方式是 Replacement 才會出現。
+- **Rev C 的單**：沒有替代品卡片，只有 Manual compatible part。
+- **Rev D 的單**：Rev D 核准，單據按「Use Revision D」之後，R29-R 會出現 1 張 M629-R 卡片。
+  - Remarks 照 BOM 寫：「Disc 142x12 frames only · with freehub body 1529-165DQ2-03」。
+  - 價錢和庫存從零件目錄讀。
+- **拿掉的**：
+  - 三個編出來的料號：152A-11SP12-02、1520-R29R-0002、1520-R29R-0003。
+  - 花鼓座的替代品。
+  - 這三個料號的 Remarks。
+- **用詞**：「Use Revision」的理由選項改成「Alternative approved in the new revision」。
+- **檢查**：
+  - 7C2A 示範單還走得通：品項 3（R29-R）選 Replacement、Accept 後，只有 Manual compatible part，可以打開手動輸入。
+  - 到 Service BOM 核准 Rev D，回單據按 Use Revision D，出現 M629-R 卡片，5,900，Out of stock。
+  - 沒有錯誤。
+- **備份**：`ticket.html.before-altA`。
+
+## 2026-12-15 AI 助理的回答不再是整段文字
+
+照 `ai-answer-formats.md` 和 `ai-followups-warranty.md` 的最後一節做（Candace：「要，交給原型」）。只改了 `nav.js`。
+
+- **五種格式**。每種都是先一句粗體結論，再接可以點的列，數字做成標籤或數字塊：
+  - A 事實列：替代件、文件、韌體。
+  - B 工單卡：512A。
+  - C 小表格：M629-R 各倉庫的庫存。
+  - D 數字塊：Credit 和 ERP。
+  - E 提示列：拒絕查詢、問序號、找不到序號、沒有答案。
+- **追問**：
+  - Rounded teeth：結論「Replace the whole rear hub.」，下面兩列：
+    - R29-R：Obsolete，3 available。
+    - M629-R：Alternative · Rev D in review，加 freehub body 和 disc 142x12 only；庫存「0 · 40 on Dec 04」，旁邊有 07:40 的小警示，滑過顯示原因。
+    - 最後一行：「Until Rev D is released, the BOM owner decides.」
+    - 拿掉黃色的過時框，也拿掉「Rev C has no approved substitute」。
+  - Torque：兩列數值，加一行「TQ-2026 is in review, not used.」。
+  - Hungarian：維持原樣。
+- **「What can replace the R29-R rear hub?」**：和追問用同一組兩列。
+- **用詞**：AI 的文字全部改用 alternative，nav.js 裡已經沒有 substitute。
+- **不變**：主回答（後花鼓卡片）、來源清單、句尾編號、Was this right?。
+- **AI 面板自己帶標籤樣式 `.ai-tag`**：Claims 列表和單據頁沒有載入 pages.css，原本的 sp-tag 在那兩頁不會有顏色。
+- **找不到序號之後**：繼續等序號，按 Try again 會回到輸入框。
+- **檢查**：
+  - 在 Claims 列表問了 16 題，涵蓋 ops、logistics、approver、dealer、quality、content、finance 七個角色，都沒有錯誤。
+  - 逐張截圖看過，沒有被裁掉的文字。
+  - audit 有兩個 ✗：鈴鐺和帳號選單被 AI 面板蓋住。改之前的版本跑出來也一樣，是已知的誤判。
+- **備份**：`nav.js.before-aifmt`。
+
+## 2026-12-15 Service BOM 詳細頁的版本區照 Documents
+
+照 Documents 的 Revisions 做（Candace：「要，交給原型」）。
+
+- **Revisions 清單**取代三樣東西：Revision 下拉、標題旁的狀態標籤、最下面的 Revision history。
+  - 清單放在車款資料下方，最新的在最上面。
+  - 每列有四欄：Rev、狀態標籤、日期、理由的第一句。
+  - 被單據鎖住的版本，右邊多寫「Locked on N claims」，數字含從單據頁移過去的單。
+  - 點一列就切到那個版本。
+  - 超過 5 個版本時，先顯示 5 個，再加「Show all N revisions」，展開後在 5 列高的框裡捲。目前範例資料都不到 5 個。
+  - 編輯中：正在改的那列寫 Editing，其他列不能點。
+- **紀錄**分成兩格，Documents 也是兩格：
+  - Changed：誰改的、什麼時候改的。
+  - Reviewed：In review 時寫 Waiting for review。退回時寫誰、Returned 加日期。核准時寫誰、Approved 加日期。還沒送審時寫 Not sent for review。
+  - 已發布和已取代的版本，再加一格 Effective from。
+- **What changed**：原本的「Reason for this revision」改名，每個版本都顯示。
+- **Compared with Revision C**：比較另外成一段標題，放在 What changed 下面，內容是變更數量和圖例。
+- **核准**：Effective from 另外存，不再蓋掉修改日期。
+- **退回**：記下退回的人和日期。紅色提示改成「Returned by Gábor Tóth: …」，原本寫 the reviewer。TCR Rev B 範例補上退回日期 Nov 16。
+- **流程演練**：第 4 步的文字改成「Revisions 清單仍可打開舊版」。
+- **檢查**：
+  - Defy：D、C、B 三列，鎖單數 3 和 1。點 C 看到 Approved 和 Effective from。
+  - Defy：核准 D 之後 C 變 Superseded；退回 D 之後顯示 Returned 和日期。
+  - Trance：編輯時 Rev G 寫 Editing，其他列不能點。
+  - TCR：Reviewed 顯示 Returned Nov 16。
+  - 390 寬沒有橫向捲動，都沒有錯誤。
+  - audit-polish 跑了 5 個寬度，沒有要修的。390 寬時理由第一句會截斷，完整的句子在 What changed。
+- **備份**：`bom.html.before-revs`。
+
+## 2026-12-15 Service BOM 列表的 Needs your review／Returned to you
+
+照 Documents 做（Candace：「要，交給原型」）。
+
+- **按鈕**：放在列表工具列右邊。
+  - Approver 看到「Needs your review N」，BOM owner 看到「Returned to you N」。
+  - N 是 0 時不顯示。其他角色沒有這個按鈕。
+- **按下**：
+  - 樹只留輪到你的車款，並全部展開。
+  - 上方一行寫「1 needs your review · Clear」或「1 returned to you · Clear」。
+  - 原本的狀態篩選和生效日篩選都保留。
+- **藍點**：車款縮圖右上角有藍點，打開過就消失。
+  - 和鈴鐺共用 SP_WORK，存在 localStorage `wc-msg-read-v1`。
+  - key 是 `BOM-defy-D`、`BOM-tcr-B`。
+- **打開**：Approver 直接停在 In review 的版本。BOM owner 也一樣，直接停在 Returned 的版本。
+- **回列表**：按鈕狀態和篩選都保留，重新整理也還在（`bm-list-v1`）。
+- **鈴鐺**：
+  - `nav.js` 的 WORK 加上兩筆：
+    - Approver：Defy Advanced 3 2021 Rev D，Sent for review。
+    - BOM owner（新的 `bom` 角色）：TCR Advanced Pro 1 2026 Rev B，Returned。
+  - 各頁的訊息選單：BOM 待辦標成「Service BOM」，點了打開 `bom.html#車款`。改了 admin、bom、docs、firmware、home、index、parts、ticket 八頁。
+- **編輯中放棄修改後回列表，捲回最上面**：修好了。確認框關掉時會把焦點還回去，所以畫面捲到頂。現在等它關完，再捲回原本的位置。
+- **用詞**：Defy Rev D 的理由從 substitute 改成 alternative。
+- **檢查**：
+  - Approver：按鈕、篩選、藍點、打開停在 D、回列表狀態還在、藍點消失。
+  - BOM owner：Returned to you，打開停在 B。
+  - Ops 沒有按鈕。
+  - 首頁鈴鐺有 BOM 待辦，點了打開 Defy。
+  - 放棄修改後捲回原本的位置。
+  - 都沒有錯誤。audit-polish 在 1440、1201、1200、771、390 都沒有要修的。
+- **備份**：`*.before-bmneed`，九個檔。
+
+## 2026-12-15 Service BOM 詳細頁的零件層級、替代件對齊 SM
+
+Candace 說「照建議定」和「照 SM 修正」。規格是概念分析的 service-bom-parts-tree.md 和 service-bom-sm-alignment.md，兩份衝突時以後者為準。
+
+- **三層**：
+  - 第 1 層是分組（Item group）：Rear wheel、Front wheel、Drivetrain。不能訂，沒有庫存。
+  - 第 2 層是零件，或可以整組換的總成。
+  - 第 3 層是總成底下的零件，沿用 SM 的 COMPONENTS。
+  - R.Hub R29-R 現在是總成，原本平放的花鼓座、兩個端蓋、軸承放到它底下。總成列寫「4 parts」。
+- **展開**：
+  - 預設分組展開、總成收起。按箭頭展開或收起，換車才重設。
+  - 找零件、勾 Show changes only、從 AI 來源（`?hl=`）進來、按 Add component 時，會自動展開需要的地方。
+- **工具列**，放在零件表上方：
+  - **Find a part in this bike**：用料號或名稱找。沒有結果時寫「No part matches “x”. Show all parts」。
+  - **尺寸**：預設 All sizes，可以選這台車的尺寸。選了以後，不適用的零件會隱藏，寫「1 part hidden for size M. Show all sizes」。
+    - 從工單（`?rev=`）或 AI 來源（`?hl=`）打開 Defy 時，自動選 XL，寫「Size XL from serial G7GF06144.」。
+    - 也可以用 `?size=` 指定尺寸。
+    - 編輯時固定是 All sizes，並寫明原因。
+  - **Show changes only**：只在比對時出現，只留有改的零件和它們的上層。
+- **比對的小點**：下層有改時，分組或總成旁邊加一個黃點，aria-label 是「Contains changes」。
+- **編輯**：
+  - 分組列有「Add part」，總成列有「Add component」。按了在那一層底下原地出現一列料號和數量，有 Add 和 Cancel。原本表格下方的「Add a service part」拿掉。
+  - 擋三種情況：
+    - 把總成加到自己底下：「A part can't be added under itself.」
+    - 把有自己零件的總成加到總成底下（會變第 4 層）：「This part has its own components. A Service BOM has three levels at most, so add it to a group.」
+    - 料號已經在 BOM 裡。
+  - 第 3 層沒有 Add。刪掉總成會連它底下的零件一起刪。
+  - 沒有零件的分組在編輯時也會顯示，所以空白的新 BOM 也能加零件。
+- **尺寸資料**：Chainwheel FC-4700 從備註「For size XS/S」改成資料欄位，替代件欄顯示「Sizes XS, S」。TCR Rev B 的 chainwheel 只適用 M。這些都是編的。
+- **只畫示意、不能操作**：R.Hub R29-R 列上有「Shared · used in 12 BOMs」和「Exploded view」，按了在下方原地展開一句說明，不開彈窗。12 是編的。
+- **替代件對齊 SM**：
+  - 每個零件最多 3 個，有順序，第 1 個是優先建議。
+  - 編輯：每個替代件一塊，有編號、類型、料號、使用條件、上移、下移、移除。不到 3 個時有「Add alternative」。料號重複時顯示「Already in this list.」。
+  - 用詞：Replacement、Alternate 改成 **Alternative**（停供改用）和 **Interchangeable**（兩個都能用）。Obsolete 的零件只能設 Alternative。
+  - 查看畫面依序列出，例如「Alternative: 1520-M629R-0001 · Disc 142x12 frames only」。超過一個時加編號。
+  - Was: 顯示整份舊清單。提醒文字改成「obsolete part with no alternative」。
+  - Trance Rev F 的替代件改成 Interchangeable，revision 的理由也跟著改。
+- **存檔**：sessionStorage key 從 `bm-state-v1` 改成 `bm-state-v2`，因為資料格式變了。`home.html`、`ticket.html` 讀 key 的地方一起改。
+- **Service BOM 流程演練**：Q32 和第 1、2 步的說明改成三層和 Alternative 的寫法。
+- **還沒做**：
+  - 工單上顯示零件路徑（Rear wheel › R.Hub R29-R › …），規格寫可以晚一點做。
+  - 編輯時改尺寸、把零件移到別的總成底下。
+  - 爆炸圖只放了文字連結，沒有放縮圖。
+- **等 Candace 選**：單據頁的替代品要不要改從鎖定的 BOM 版本讀。兩邊資料不一致，方案在回報裡。
+- **檢查**：
+  - 實際操作過這些情況：
+    - Defy C：展開總成、Shared 說明、選尺寸 M 時藏起 chainwheel。
+    - AI 連結：自動選 XL，標出 2 個引用的零件。
+    - Defy D 比對：小點、1 added · 1 changed、Show changes only、找 bearing。
+    - Trance 改版：替代件超過 3 個不能加、選自己或重複的料號會擋、排順序、加零件和元件、擋把總成加到自己底下、送審後的 Was:。
+    - 核准 D 以後，單據頁的「Use Revision D」還在。
+  - 都沒有錯誤。
+  - audit-polish：Defy 查看、approver 比對、AI 連結、編輯，在 1440、1201、1200、771、390 都沒有要修的。
+    - ⚠ 第 3 層的長零件名在窄寬度會截斷，和原本一樣。
+    - ⚠ 新增列的 Cancel 是 38px，沿用 38px 例外。
+- **備份**：`bom.html.before-ptree`、`home.html.before-ptree`、`ticket.html.before-ptree`。
+
+## 2026-12-15 Service BOM 分成列表頁和詳細頁；首頁流程演練的收合
+
+- **兩頁**（Candace：「用 A」）：原本左右並排，改成列表頁 → 詳細頁，和其他模組一樣。
+  - **列表頁** `bom.html`：
+    - 全寬的車款樹。上方一排是搜尋框（最寬 340px）、狀態篩選、生效日篩選。
+    - 有搜尋或篩選時，下方一行寫結果數，例如「4 models match “trance” · Clear」。
+    - 車款列：縮圖 84×52、車名、車架編號和尺寸。版本狀態放在右邊固定寬的一欄，例如「Rev C · Released」，加上待處理的版本標籤。手機上版本狀態排到車名下面。
+    - New BOM 只放在列表頁。
+  - **詳細頁** `bom.html#defy`：
+    - 標題是返回箭頭加車名，和單據頁一樣。卡片裡的車名拿掉，避免重複。
+    - 下面是零件表、版本、差異，內容不變。
+  - **返回**：返回箭頭和瀏覽器的上一頁都回到列表。搜尋、篩選、展開的群組、捲動位置都保留，重新整理也還在（sessionStorage `bm-list-v1`）。
+    - 編輯中返回，會先問要不要放棄修改。按 Cancel 就留在原地。
+  - **網址**：`bom.html#defy`、`?rev=C#defy`、`?hl=…#defy` 照舊，打開就是詳細頁。從這種連結進來時，返回箭頭也回到列表。
+  - **Approver**：從列表點車款時，直接打開等待審核的版本。以前只有從網址進來才會這樣。
+  - **Service BOM 的流程演練**：「左邊篩」改成「在列表篩」。各步驟會直接打開詳細頁。
+  - **拿掉的**：自動選第一台車的規則。詳細頁上沒有車款切換，要換車就回列表搜尋。
+  - **檢查**：
+    - 列表 → 詳細 → 返回箭頭；列表 → 詳細 → 瀏覽器上一頁；重新整理後搜尋還在。
+    - 編輯中按返回，Cancel 和 Discard 兩種都試過。
+    - 五種深連結都試過。流程演練的 approver 步驟會打開 Defy Rev D。
+    - 都沒有錯誤。audit-polish 檢查列表、approver 的 Defy、Trance、沒有 BOM 的車，在 1440、1201、1200、771、390 都沒有要修的。
+  - **已知小問題**：編輯中從確認框放棄修改回到列表時，捲動位置會回到最上面。一般返回不會。
+  - **備份**：`bom.html.before-2page`。
+- **首頁 AI 流程演練「展示時要知道」收不起來**（Candace 回報）：
+  - 原因：清單的 CSS `display:grid` 蓋掉了 `hidden`，所以一開始就是展開的，按了也收不起來。加上 `.gd-note[hidden]{display:none}`。
+  - 檢查：一開始收起，點一下展開，再點收起。Service BOM、Documents 的流程演練本來就有處理。
+
+## 2026-12-15 Service BOM 的車款列表改成樹狀
+
+- **起因**：Candace 說「列表照 DCF 樹狀做」。Dylan 說 Service BOM 就是「如何組一台車」，一開始就會有很多筆。這次只改找車的列表。車子裡面的零件層級是另一件事，不在這次範圍。
+- **層級**：年份 → 品牌 → 類別 → 車種 → 車款，照 DCF console 的車架列表做。
+  - 群組列：箭頭、名稱、灰色數量膠囊。右邊是待處理彙總，例如「1 in review」「1 returned」，沒有就不寫。DCF 這裡寫的是「2 visible」。
+  - 預設展開最新年份，加上目前打開那台車所在的路徑。使用者手動展開或收合的，換車後還記得。
+  - 有搜尋或篩選時，每個有結果的分支全部展開。
+- **車款列**：
+  - 縮圖：白底加外框，沒有圖用單車圖示。
+  - 第二行：車款名、車架編號、尺寸，例如「FR-003 · XS / S / M / ML / L / XL」。
+  - 第三行：版本狀態，例如「Rev C · Released」。有待處理版本時，加上現有的「Rev D in review」「Rev B returned」標籤。
+  - 打開的那一列用選取底色，左邊加 3px 藍線，和 DCF 一樣。
+  - 名字太長時換行，不截斷。平板寬度的縮圖小一點。
+- **範例目錄**：23 台車，2026、2025、2021 三個年份，Giant 和 Liv 兩個品牌，Road、Mountain、Gravel、City 四個類別。
+  - 車名、車架編號（FR-001～FR-023）、尺寸都是編的。
+  - 只有 Defy Advanced 3 2021、TCR Advanced Pro 1 2026、Trance X 29 2 2026 有 BOM 內容。
+- **沒有 BOM 的車款**：右邊顯示車名、品牌和類別、車架編號和尺寸，加一句「This model has no Service BOM yet.」。
+  - BOM owner 會看到「Start the Service BOM」，按下去打開 New BOM，車款已經選好。
+  - 其他角色看到「The BOM owner starts it.」。
+  - New BOM 的車款下拉改成列出所有還沒有 BOM 的車款。
+- **搜尋**：多了品牌、年份、車架編號可以搜，例如打 FR-018 會找到 Defy Advanced 2 2025。料號、零件名、零件群組照舊。
+- **篩選**：狀態和生效日篩選保留。選了以後，只留下有 BOM 而且符合條件的車款。
+- **頁首數字**：從 3 改成 23，也就是目錄裡車款的總數。
+- **網址**：`bom.html#車款id` 可以直接打開任何一台，包括沒有 BOM 的。
+- **還沒確定**：
+  - 車架編號是不是 BOM 的識別碼，要問 Dylan。
+  - 序號搜尋（缺口清單第 3 項）之後再接。
+- **檢查**：
+  - 實際操作過這些情況：預設展開、收合後換車、搜尋車架編號、搜尋料號、篩 Revision in review、沒有 BOM 的車按 Start 再 Discard。approver 進來仍然直接打開 Defy Rev D。都沒有錯誤。
+  - audit-polish 在 1440、1201、1200、771、390 檢查預設畫面、approver、沒有 BOM 的車，都沒有要修的。
+- **備份**：`bom.html.before-tree`。
+
+## 2026-12-15 512A 也有 Suggested fix、首頁加 AI 流程演練
+
+- **TK-26-11-512A 的 Suggested fix**（Candace：「要，交給原型」）：`ticket.html` 的 place() 在 512A 上掛到花鼓座項目，也就是 SHIMANO FREEHUB BODY FOR R29-R…；其他單一樣只掛在 Rear hub R29-R。TK-26-11-7C2A 不變。
+  - 512A 用的就是範例車的資料，序號 G7GF06144、Defy Advanced 3 2021、XL，所以 AI 的「Checked against」那一行不用改。
+  - 檢查：在 512A 上實際操作，走 missing → Request information → 收到發票，以及 missing → Not needed 兩條路線。保固列依序是 missing on TK-26-11-512A → requested from the dealer → Purchase date … Mar 12, 2024 → Service Ops confirms warranty。
+  - 備份：`ticket.html.before-512a`。
+- **首頁的 AI 流程演練**（Candace：「要幫 AI 寫流程演練 yes」）：左下角「Prototype · AI 流程演練」，膠囊、卡片、隱藏按鈕和 G 鍵都和 Service BOM 的流程演練一樣，CSS 從 bom.html 複製過來。
+  - 五步：
+    1. 問後花鼓問題：不是內部角色時，切換成 Service Ops。
+    2. 給序號：G7GF06144。
+    3. 看回答。
+    4. 追問：三個按鈕。
+    5. 單據頁的 AI 建議：打開 7C2A 或 512A。
+  - 第 1、2、4 步按了直接在 AI 面板問。「展示時要知道」列 4 點：回答是範例、AI 不改資料也不判定保固、匈牙利文要請人看過、Dealer 不會有這個回答。
+  - 和 Service BOM 不同：卡片浮在左下角，不把頁面往右推，因為右邊是 AI 面板。
+  - 訊息選單和通知提示的層級提高到流程卡片之上。原本手機上打開流程卡片時，訊息選單會被擋住。
+  - 檢查：從 Dealer 開始走完五步，沒有錯誤。audit-polish 檢查 1440、1201、390，打開流程演練也沒有要修的。
+  - 備份：`home.html.before-aiguide`。
+- **順帶發現，沒改**：
+  - Service BOM、Documents 的流程演練在手機上應該也會擋住訊息選單，原因相同。
+  - 512A 的 audit 有原本就有的 ✗：Triage 的 `.btn` 是 34px，設計系統規定 40px；畫面上還有「Action & Execution」這個舊階段名稱。
+
+## 2026-12-15 AI 後花鼓回答：保固用語和三個追問（照「概念分析」的規格 ai-followups-warranty.md，Candace：「先修追問和保固用語」）
+
+改了 `nav.js` 和 `ticket.html`。
+- **保固**（BRD AI 08、Expected answer 4：AI 不判定保固）：
+  - 結論卡原本寫 `Covered by warranty`，改成 `Bulletin covers this model`。灰字改成 `SB-26-014 · 2021 Defy Advanced 3. Warranty still needs the purchase date.`。
+  - 從單據打開時，灰字跟著那張單的發票檢查走，和旁邊的檢查結果不會矛盾。單據頁用 `window.SP_TK_RECEIPT` 告訴 AI 目前的狀態。這是概念分析檢查後建議的，Candace 說「照這個建議改」：
+    - 缺發票：`Purchase receipt is missing on <單號>.`
+    - 已經向經銷商要：`Purchase receipt requested from the dealer.`
+    - 已收到：`Purchase date on the claim: Mar 12, 2024. Service Ops confirms warranty.`
+    - 不需要，或資料已齊全：`Service Ops confirms warranty.`，TK-26-11-7C2A 是這種。
+    - 不是從單據打開：維持 `Warranty still needs the purchase date.`
+  - 單據頁的 Suggested fix 用同一張卡，所以一起改了。
+  - 給顧客的回覆不再承諾保固，改成請顧客帶購買證明。
+- **三個追問**：以前都會掉到「I could not find a reliable answer」，現在各有寫好的答案。格式和主回答一樣：句末小編號標來源，最後列 Sources。
+  - **Rounded ratchet teeth**：換整顆花鼓；R29-R 停產，Revision C 沒有核准的替代件；Revision D 還在審核；EU Central 的庫存，M629-R 的資料是舊的，所以加黃色提醒。
+  - **Torque**：End caps 15 N·m、Cassette lockring 40 N·m，下面一行灰字說 TQ-2026 還在審核，所以沒有引用。
+  - **Hungarian**：直接顯示譯文，下面放 Copy reply。按了之後標題改成「Copied…」。
+- **和規格不同的地方**：
+  - 編號每一則回答從 1 開始，規格寫 ²。
+  - 40 N·m 連到 GD-0207 p.2，規格寫 p.3。閱讀頁的扭力表在第 2 頁，表上本來就寫 40 N·m。
+- **檢查**：首頁問後花鼓、輸入序號、按三個追問和 Copy，都照規格顯示；來源編號點了會開到 GD-0207 p.2；單據頁 Suggested fix 的文字也對，都沒有錯誤。
+- **沒辦法展示的地方**：Suggested fix 只出現在 TK-26-11-7C2A 的項目審核，那張單的發票是齊的。缺發票的 TK-26-11-512A 還在 Verification，看不到 Suggested fix。所以「缺發票」那句程式已經接好，但範例資料目前展示不到。
+- **發票狀態一改就更新**（Candace：「要處理」）：
+  - 單據頁的發票狀態一改，Suggested fix 只重畫結論卡；已經展開的步驟和捲動位置都不動。
+  - 右側 AI 面板裡已經回答過的訊息不改，因為那是當時的回答；再問一次才會用新的狀態。
+  - 檢查：用模擬的發票狀態走 missing → waiting → received 和 missing → notneeded 兩條路線，每一步卡片文字都跟著變。
+  - 限制：範例資料走不到這個情況。Suggested fix 只出現在 TK-26-11-7C2A 的後花鼓項目，那張單的發票已經齊全，不能再改。缺發票的 TK-26-11-512A 只有花鼓座一個項目，沒有 Suggested fix。
+  - 備份：`ticket.html.before-rclive`。
+- **匈牙利文**：是 Claude 翻的，提案前要請懂匈牙利文的人看過。
+- 備份：`scratchpad/bak-1208f/nav.js.before-aifu`、`ticket.html.before-aifu`。
+
+## 2026-12-15 Service BOM 替代件 S1、S2（照「概念分析」的規格，Candace 12/15 照建議定案）
+
+只改 `bom.html`，程式和 CSS 都標了 `2026-12-15 S1`／`S2`。
+- **S1 每一行都能設替代件**：類型分 Replacement（舊件不再用）和 Alternate（兩個都能用）。
+  - Obsolete 的行固定是 Replacement，替代件欄位直接顯示。
+  - Active 的行預設收起來，按「Add substitute」才展開：Type、替代料號、When to use it、Remove substitute。
+  - 每一行都可以改 Note，放在最下面；Obsolete 的行以前不能改 Note。
+  - 查看畫面寫成 `Replaced by …` 或 `Alternate: …`。
+  - Obsolete 的行沒有填替代件時，編輯畫面上方出現黃色提醒，寫「還是可以送審」；審核畫面也會看到這句。只提醒，不擋送審。
+- **S2 比對差異**：
+  - 改了的那一格下面加灰字 `Was: …`，包括數量、替代件、備註。拿掉替代件時新值顯示 `—`，下面寫原本的替代件。
+  - 只改替代件或備註、數量沒改時，零件欄加小標籤 `Substitute changed`、`Note changed` 或 `Substitute and note changed`。
+  - 原因下面加摘要，例如 `1 added · 1 changed (1 substitute)`，數量是 0 的項目不寫。
+  - 修好 diff()：以前只看新版本有沒有替代件，現在和 Released 版本比，拿掉或改條件都會被標出來。
+  - 圖例後面加一句 `Grey text shows what Revision C had.`，只在審核畫面顯示。
+- **範例資料**：Trance X 的 Revision F 加一筆 Alternate：M629-R1 花鼓座缺貨時，可以用 M629-R 的花鼓座。原因也補上這句。這是原型自己編的資料。
+- **檢查**：Defy D 審核畫面、Trance F 查看、Trance 新版本裡拿掉和新增替代件後送審、Defy D 清掉 Replacement 後送審，都照規格顯示，沒有錯誤。audit-polish 檢查審核、查看、編輯三種狀態 × 1440／1201／390，沒有要修的。
+- **沒做**：規格建議 TCR Revision B 示範「改了條件」，但 TCR Revision A 沒有替代件，也沒有合適的零件可以編，所以先不加。單據頁、Parts、AI 的連動不在這次範圍。
+- 備份：`scratchpad/bak-1208f/bom.html.before-subs`。
+
+## 2026-12-15 照設計系統改（review-prototype 檢查 Service BOM，Candace：「照 DS 全部改」）
+
+改在全站共用的 `pages.css` 最後一段（要復原刪掉那一段，加上 `pages.js` dialog() 裡標 `sm` 的那一行），所以每一頁都一起變：
+- 按鈕 40px。和 36px 搜尋框同一排的工具列按鈕（Upload document、Register release）維持 36px。
+- 表單的輸入框和下拉 38px、8px 圓角，多行框也是 8px 圓角。篩選和工具列的下拉維持 36px、6px（Service BOM 左邊兩個篩選、Revision 下拉）。
+- 狀態標籤 18px 高。
+- 欄位下的錯誤紅字 12px。
+- 標題後的數量和 Service Management 一樣：12px、20px 高。
+- 彈窗：有欄位的 640px 寬、660px 高（或視窗高減 48px）、12px 圓角；只有一句話的確認框照 Service Management 的 Delete draft?：440px、標題 16px、高度跟著內容。手機仍是底部抽屜。
+- Service BOM 的 Add a service part：Add 按鈕 38px，和同一排的欄位等高。Candace 決定維持 38px，當成設計系統的例外，已寫進 `review/report.html`。
+
+檢查：`review/report.html` 重跑，剩這 1 項；全站 6 個角色 × 3 個寬度沒有內容跑出畫面。
+
 ## 2026-12-15 Service BOM 補上 BRD 缺口
 
 依據：BRD BOM 01、05、07（`brd-trace.md`），Candace 12/15「照建議改」。
@@ -20,6 +334,7 @@
 - 改動留在這個分頁（`bm-state-v1`），換頁回來還在；在 Service BOM 重新整理就回到範例資料。
 - 單據頁 Triage 的 Service BOM（BOM 07）：Service BOM 核准了更新的版本後，這一列寫「Revision D was released … This claim keeps Revision C until you move it.」，右邊 `Use Revision D`。按了要選原因（The new revision has the part this claim needs／Substitute approved in the new revision／Other），之後顯示 Revision D Locked 和「Moved from Revision C.」，Activity 有紀錄。收合時的摘要也寫「Revision D released」。Service BOM 的「Claims that locked Revision X」跟著搬。
 - Home 的 BOM 待辦讀同一份資料：核准後 Approver 的「BOM revisions to review」就不見，BOM owner 也只剩還沒處理的版本。
+- 編輯時「Reason for this revision」加紅色必填星號（Candace 12/15），和其他欄位的星號同色、同間距；只看的時候不顯示。零件列有錯又沒寫原因時，兩個錯誤一起顯示（原本原因的紅字會被蓋掉）。
 - 左下角「流程演練」（跟 Documents 同一個樣子，Candace 12/15）：Draft → In review（核准，或 Returned 退回）→ Released → 新版核准之後（Superseded，或單據改用新版）。
   - 點一步就切換成那一步的角色、打開那個狀態的版本；Draft 打開 New BOM；「單據改用新版」打開單據 TK-26-11-7C2A。
   - 「這一步」列出每個角色要做什麼，BRD 沒寫的標「延伸功能」。

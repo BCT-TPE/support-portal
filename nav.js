@@ -45,7 +45,13 @@
       { k: 'TQ-2026-1', page: 'docs', id: 'TQ-2026', rev: 'Rev 1', t: 'Torque values 2026', what: 'Sent for review', who: 'Jack Kirby', when: '1 day ago' },
       { k: 'GD-0241-2', page: 'docs', id: 'GD-0241', rev: 'Rev 2', t: 'SyncDrive Pro motor: firmware update with the service tool', what: 'Sent for review', who: 'Jack Kirby', when: '1 day ago' }, /* 2026-12-09 sample with several changed fields */
       { k: 'MAN-0412-7', page: 'docs', id: 'MAN-0412', rev: 'Rev 7', t: 'Defy service manual 2026', what: 'Sent for review', who: 'Anna Kovács', when: '2 days ago' },
+      /* 2026-12-15 Service BOM work (same sample as bom.html): the BOM revision sent for review */
+      { k: 'BOM-defy-D', page: 'bom', href: 'bom.html#defy', id: 'Defy Advanced 3 2021', rev: 'Rev D', t: 'R.Hub R29-R is obsolete. Approve the M629-R hub as its alternative.', what: 'Sent for review', who: 'Dániel Horváth', when: '1 day ago' },
       { k: 'SDP-113', page: 'fw', id: 'SDP-113', rev: '1.13', t: 'SyncDrive Pro motor 1.13', what: 'Sent for review', who: 'Jack Kirby', when: '1 day ago' }
+    ],
+    /* 2026-12-15 BOM owner: the BOM revision returned by the reviewer (bom.html TCR Rev B) */
+    bom: [
+      { k: 'BOM-tcr-B', page: 'bom', href: 'bom.html#tcr', id: 'TCR Advanced Pro 1 2026', rev: 'Rev B', t: 'Quantity on the chainwheel line is 0.', what: 'Returned', who: 'Gábor Tóth', when: '4 days ago' }
     ],
     content: [
       { k: 'GD-0207-4', page: 'docs', id: 'GD-0207', rev: 'Rev 4', t: 'Freehub service guide R29-R', what: 'Returned', who: 'Gábor Tóth', when: '5 days ago' },
@@ -209,34 +215,70 @@
   function aiAnswer(q) {
     var t = q.toLowerCase(), role = getRole(), C = window.SP_CLAIMS;
     var src = function (label, href, meta) { return { l: label, h: href, m: meta }; };
-    if (role === 'dealer' && /all stores|other store|every store/.test(t)) return { p: ['I can only show claims from your own store, GOS store 1. Claims from other stores are not available to your account.'], s: [], refuse: true };
+    var SER = 'On the frame, under the bottom bracket.';
+    if (role === 'dealer' && /all stores|other store|every store/.test(t)) return { refuse: true, html: aiE(AI_I.lock, 'Only claims from GOS store 1 are shown.', 'Your access decides what I can search.', '<a class="ai-btn" href="index.html">Show my claims</a>') };
+    /* 2026-12-15 the three follow-ups under the rear hub answer (spec ai-followups-warranty.md) */
+    if (/rounded|ratchet/.test(t) && role !== 'dealer') return { html: aiFollow('teeth') };
+    if (/torque/.test(t) && role !== 'dealer') return { html: aiFollow('torque') };
+    if (/hungarian/.test(t) && role !== 'dealer') return { html: aiFollow('hu') };
     /* 2026-12-15 A+B: rear hub repair question. Without a serial, ask for it first (BRD: ask when information is missing). */
     if (role !== 'dealer' && (aiPending === 'hub' || /grind|skip|slip/.test(t))) {
       var ser = /\b(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]{7,12}\b/i.exec(q);
-      if (!ser) { aiPending = 'hub'; return { p: ['Which bike is it exactly? The serial number lets me check the right hub, the BOM revision and any bulletins.'], s: [], ask: true }; }
+      /* the sample serial is a chip: clicking it sends it (prototype only) */
+      if (!ser) { aiPending = 'hub'; return { ask: true, html: aiE(AI_I.bike, 'Which bike? Enter the serial number.', SER, '<button type="button" data-ai-q>G7GF06144</button>') }; }
       aiPending = '';
       if (ser[0].toUpperCase() === 'G7GF06144') return { rich: true, p: [], s: [] };
-      return { p: ['I could not find serial ' + ser[0].toUpperCase() + ' in the product registry, so I will not guess which hub it has.', 'Check the number on the frame, under the bottom bracket.'], s: [], none: true };
+      aiPending = 'hub';
+      return { none: true, html: aiE(AI_I.search, 'Serial ' + ser[0].toUpperCase() + ' is not in the product registry.', SER, '<button type="button" data-ai-focus>Try again</button>') };
     }
     if (/512a/.test(t)) {
-      if (role === 'dealer') return { p: ['TK-26-11-512A is with Giant’s service team. It was submitted on Nov 03, 2026 and nobody has picked it up yet.', 'Giant still needs the purchase receipt. You can add it in the claim conversation.'], s: [src('Claim TK-26-11-512A', 'ticket.html?id=TK-26-11-512A&phase=0', 'Updated today')] };
-      return { p: ['TK-26-11-512A is a rear hub noise claim from GOS store 1 on a Defy Advanced 3 2021. It is in Verification & Judgement, nobody owns it, and the deadline of Nov 17 has passed.', 'Triage flags a missing purchase receipt and a possible duplicate on the same frame number. Service BOM Revision C is locked on the claim.', 'My reading: the bulletin SB-26-014 describes the same symptom, so the freehub body is the likely cause. Quality should confirm.'], s: [src('Claim TK-26-11-512A', 'ticket.html?id=TK-26-11-512A&phase=0', 'Updated today'), src('Bulletin SB-26-014', 'docs.html#SB-26-014', 'Rev 1 · Oct 28, 2026'), src('Service BOM · Defy Advanced 3', 'bom.html#defy', 'Revision C')] };
+      if (role === 'dealer') return { html: '<div class="ai-card"><div class="ai-tk"><div class="ai-tkh"><b>TK-26-11-512A</b>' + aiTag('With Giant · not picked up', 'info') + '</div><span>Submitted Nov 03, 2026' + aiN('tk512', 1) + '</span></div>' +
+        '<div class="ai-tkn">' + aiTag('Receipt needed', 'warn') + '<a class="ai-btn" href="ticket.html?id=TK-26-11-512A&amp;phase=0">Add in conversation</a></div></div>' +
+        aiSrcs([['tk512', 'Claim TK-26-11-512A', 'Updated today']]) + AI_FB };
+      return { html: '<div class="ai-card"><div class="ai-tk"><div class="ai-tkh"><b>TK-26-11-512A</b>' + aiTag('Verification &amp; Judgement', 'info') + '</div>' +
+        '<span>No owner · <em class="ai-late">Due Nov 17 · Overdue</em>' + aiN('tk512', 1) + '</span><span>Rear hub noise · GOS store 1 · Defy Advanced 3 2021</span></div>' +
+        '<div class="ai-tkn">' + aiTag('Receipt missing', 'warn') + aiTag('Possible duplicate', 'warn') + aiTag('BOM Rev C locked') + '</div>' +
+        '<div class="ai-read"><b>My reading:</b> likely the freehub body. Same symptom as SB-26-014. Quality should confirm.' + aiN('tk512', 1) + aiN('sbd', 2) + '</div>' +
+        '<div class="ai-tkn"><a class="ai-btn" href="ticket.html?id=TK-26-11-512A&amp;phase=0">Open claim</a></div></div>' +
+        aiSrcs([['tk512', 'Claim TK-26-11-512A', 'Updated today'], ['sbd', 'Bulletin SB-26-014', 'Rev 1 · Oct 28, 2026']]) + AI_FB };
     }
-    if (/substitut|replace|r29|which boms/.test(t)) return { p: ['R.Hub R29-R (1520-R29R-0001) is obsolete. In the released Defy Advanced 3 2021 BOM, Revision C, it has no approved substitute yet.', 'Revision D is in review. It proposes R.Hub M629-R (1520-M629R-0001) for disc 142x12 frames, together with freehub body 1529-165DQ2-03.', 'Until Revision D is approved, using the M629-R hub on a claim needs a technical decision from the BOM owner.'], s: [src('Service BOM · Defy Advanced 3 2021', 'bom.html#defy', 'Revision C released · Revision D in review'), src('Parts · 1520-M629R-0001', 'parts.html#1520-M629R-0001', 'Stock data 3 h old')] };
-    if (/m629|stock|available|warehouse/.test(t)) return { p: ['R.Hub M629-R (1520-M629R-0001): 0 available in EU Central, 0 in EU West after reservations, and 100 in Taiwan HQ. 40 are expected in EU Central on Dec 04, 2026.', 'These numbers are from 07:40 because the inventory system is not responding. Do not promise a date from them.'], s: [src('Parts · 1520-M629R-0001', 'parts.html#1520-M629R-0001', 'Data from 07:40')], stale: true };
+    if (/substitut|replace|r29|which boms|alternative/.test(t)) return { html: '<div class="ai-card">' + aiTop('R29-R is obsolete. Its alternative is in review.' + aiN('bomd', 1), 'Defy Advanced 3 2021 · Rev C released, Rev D in review') + aiHubRows(1) + '</div>' +
+      aiSrcs([['bomd', 'Service BOM Defy Advanced 3 2021 · Rev D', 'In review · Rev C released']]) + AI_FB };
+    if (/m629|stock|available|warehouse/.test(t)) return { stale: true, html: '<div class="ai-card">' + aiTop('None available in Europe. 40 expected in EU Central on Dec 04.' + aiN('pm629', 1), 'R.Hub M629-R · 1520-M629R-0001') +
+      '<div class="ai-tblw"><div class="ai-stale">' + AI_I.warn + 'Stock from 07:40 · inventory not responding</div><table class="ai-tbl"><thead><tr><th>Warehouse</th><th class="n">Available</th><th>Expected</th></tr></thead><tbody>' +
+      '<tr><td>EU Central</td><td class="n">0</td><td>40 on Dec 04</td></tr><tr><td>EU West</td><td class="n">0</td><td>—</td></tr><tr><td>Taiwan HQ</td><td class="n">100</td><td>—</td></tr></tbody></table></div>' +
+      '<div class="ai-foot">Do not promise a date from it.</div></div>' + aiSrcs([['pm629', 'Parts · 1520-M629R-0001', 'Data from 07:40']]) + AI_FB };
     // Dealers only see dealer-shared documents, so the internal guide GD-0207 is left out of their answer (2026-11-26).
-    if (/manual|guide|freehub|document|withdrawn/.test(t) && role === 'dealer') return { p: ['For a freehub that skips under load, use bulletin SB-26-014. It covers Defy Advanced 3 2021 and Defy Advanced 2 2021.', 'The full service guide is for Giant service staff. If the bulletin does not fix it, ask Service Ops in the claim conversation.'], s: [src('Bulletin SB-26-014', 'docs.html#SB-26-014', 'Rev 1 · Oct 28, 2026')] };
-    if (/manual|guide|freehub|document|withdrawn/.test(t)) return { p: ['Freehub service guide R29-R, Revision 3, is the current published version. Revision 4 was returned by the reviewer.', 'For the skipping symptom there is also bulletin SB-26-014. Hydraulic brake bleeding GD-0150 Rev 4 was withdrawn on Sep 30, 2026.'], s: [src('Guide GD-0207 · Rev 3', 'docs.html#GD-0207', 'Published Jun 02, 2026'), src('Bulletin SB-26-014', 'docs.html#SB-26-014', 'Rev 1 · Oct 28, 2026')] };
-    if (/firmware|pilot|download/.test(t)) return { p: role === 'dealer' ? ['Your store can download SyncDrive Pro 1.12, RideControl Go 2.3.0 and EnergyPak BMS 3.2. RideControl Go 2.4.1 is a pilot release and is not available to your store.'] : ['RideControl Go 2.4.1 is in pilot for 12 stores. SyncDrive Pro 1.11 was withdrawn on Oct 21, 2026 because of a cold-start fault; use 1.12.'], s: [src('Firmware', 'firmware.html', 'Release list')] };
+    if (/manual|guide|freehub|document|withdrawn/.test(t) && role === 'dealer') return { html: '<div class="ai-card">' + aiTop('Use bulletin SB-26-014.' + aiN('sbd', 1)) +
+      aiRow({ doc: 'sbd', t: 'Freehub skips under load', sub: 'SB-26-014 · Bulletin · Rev 1', sub2: 'Covers Defy Advanced 3 and Defy Advanced 2 2021', right: aiTag('Published', 'ok') }) +
+      '<div class="ai-foot">Full guide is for Giant staff. Ask Service Ops if this does not fix it.</div></div>' + aiSrcs([['sbd', 'Bulletin SB-26-014', 'Rev 1 · Oct 28, 2026']]) + AI_FB };
+    if (/manual|guide|freehub|document|withdrawn/.test(t)) return { html: '<div class="ai-card">' + aiTop('GD-0207 Rev 3 is the current freehub guide.' + aiN('gd0207', 1)) +
+      aiRow({ doc: 'gd0207', t: 'Freehub service guide R29-R', sub: 'GD-0207 · Rev 3 · Rev 4 returned', right: aiTag('Published', 'ok') }) +
+      aiRow({ doc: 'sbd', t: 'Freehub skips under load', sub: 'SB-26-014 · Bulletin · Rev 1', right: aiTag('Published', 'ok') }) +
+      aiRow({ doc: 'gd0150', cls: 'gone', t: 'Hydraulic brake bleeding', sub: 'GD-0150 · Rev 4 · Sep 30, 2026', right: aiTag('Withdrawn'), aria: 'Hydraulic brake bleeding, withdrawn Sep 30, 2026. Open to see why' }) + '</div>' +
+      aiSrcs([['gd0207', 'Guide GD-0207 · Rev 3', 'Published Jun 02, 2026'], ['sbd', 'Bulletin SB-26-014', 'Rev 1 · Oct 28, 2026']]) + AI_FB };
+    if (/firmware|pilot|download/.test(t)) {
+      var fr = function (n, sub, tag, c) { return aiRow({ doc: 'fw', ic: AI_I.chip, t: n, sub: sub, right: aiTag(tag, c) }); };
+      return { html: '<div class="ai-card">' + (role === 'dealer' ? aiTop('Your store can download 3 releases.' + aiN('fw', 1)) + fr('SyncDrive Pro 1.12', 'Motor', 'Available', 'ok') + fr('RideControl Go 2.3.0', 'Display', 'Available', 'ok') + fr('EnergyPak BMS 3.2', 'Battery', 'Available', 'ok') + fr('RideControl Go 2.4.1', 'Display · Not for your store', 'Pilot', 'info')
+        : aiTop('1 release in pilot, 1 withdrawn.' + aiN('fw', 1)) + fr('RideControl Go 2.4.1', 'Display', 'Pilot · 12 stores', 'info') + fr('SyncDrive Pro 1.11', 'Cold-start fault, use 1.12', 'Withdrawn') + fr('SyncDrive Pro 1.12', 'Motor', 'Available', 'ok')) + '</div>' +
+        aiSrcs([['fw', 'Firmware', 'Release list']]) + AI_FB };
+    }
     if (/unassigned|oldest/.test(t) && C && window.TG_OWNERS) {
       var un = C.filter(function (c) { return c[1] === 0 && !window.TG_OWNERS.ownerOf(c[0], c[1]); }).sort(function (a, b) { return new Date(a[5]) - new Date(b[5]); });
-      return { p: [un.length + ' claims in Verification & Judgement have no owner. The oldest are ' + un.slice(0, 3).map(function (c) { return c[0] + ' (' + c[2] + ', ' + c[5] + ')'; }).join(', ') + '.'], s: [src('Claims list', 'index.html', 'Updated today')] };
+      var NOW = new Date(2026, 10, 19); /* the list snapshot date (claims-data.js) */
+      return { html: '<div class="ai-card">' + aiTop(un.length + ' claims have no owner.' + aiN('cl', 1), 'Oldest first · Verification &amp; Judgement') +
+        un.slice(0, 3).map(function (c) { AI_DOC['tk:' + c[0]] = { id: c[0], pg: '', url: 'ticket.html?id=' + c[0] + '&phase=0' }; var d = Math.round((NOW - new Date(c[5])) / 864e5), late = c[6] !== '—' && new Date(c[6]) < NOW;
+          return aiRow({ doc: 'tk:' + c[0], ic: AI_I.claim, t: c[0], sub: c[2] + ' · ' + c[5], right: '<span class="ai-days' + (late ? ' late' : '') + '">' + d + ' days</span>', aria: c[0] + ', ' + c[2] + ', ' + d + ' days' + (late ? ', overdue' : '') + '. Open claim' }); }).join('') +
+        '<a class="ai-all" href="index.html?ids=' + un.map(function (c) { return c[0]; }).join(',') + '&amp;using=' + encodeURIComponent('claims with no owner') + '">Show all ' + un.length + '</a></div>' +
+        aiSrcs([['cl', 'Claims list', 'Updated today']]) + AI_FB };
     }
     if (/credit|erp|post/.test(t) && C) {
-      var w = C.filter(function (c) { return c[4].indexOf('credit awaiting approval') > -1; }).length, e = C.filter(function (c) { return c[4].indexOf('Approved, awaiting ERP') > -1; }).length;
-      return { p: [w + ' credits are waiting for approval and ' + e + ' approved credits have not been confirmed by ERP yet.'], s: [src('Claims list', 'index.html', 'Updated today'), src('Admin · Integration errors', 'admin.html#err', '')] };
+      var wl = C.filter(function (c) { return c[4].indexOf('credit awaiting approval') > -1; }), el = C.filter(function (c) { return c[4].indexOf('Approved, awaiting ERP') > -1; });
+      var blk = function (l, n, txt, using) { return '<a class="ai-num" href="index.html?ids=' + l.map(function (c) { return c[0]; }).join(',') + '&amp;using=' + encodeURIComponent(using) + '"><b>' + n + '</b><span>' + txt + '</span></a>'; };
+      return { html: '<div class="ai-nums">' + blk(wl, wl.length, 'credits waiting for approval', 'credits waiting for approval') + blk(el, el.length, 'approved, not confirmed by ERP', 'credits not confirmed by ERP') + '</div>' +
+        aiSrcs([['cl', 'Claims list', 'Updated today'], ['err', 'Admin · Integration errors', '']]) + AI_FB };
     }
-    return { p: ['I could not find a reliable answer in the sources you can see, so I will not guess.', 'Try naming a model, a part number or a claim number. For anything else, ask Service Ops in the claim conversation.'], s: [], none: true };
+    return { none: true, html: aiE(AI_I.search, 'No reliable answer in your sources.', 'Try one of these, or ask Service Ops in the claim conversation.', '<button type="button" data-ai-q>Ask about TK-26-11-512A</button><button type="button" data-ai-q>R29-R alternatives</button><button type="button" data-ai-q>Firmware for my store</button>') };
   }
   var AI_CSS =
     '.sp-aip{position:fixed;top:0;right:0;bottom:0;z-index:1150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow-dialog);font-family:var(--font-sans);color:var(--ink-strong)}' +
@@ -315,7 +357,21 @@
     gd4: { id: 'GD-0207', pg: 'p.4', url: 'docs.html?read=GD-0207&at=4' },
     gd5: { id: 'GD-0207', pg: 'p.5', url: 'docs.html?read=GD-0207&at=5' },
     vid: { id: 'GD-0207', pg: 'video', url: 'docs.html?read=GD-0207&at=video' },
-    bom: { id: 'Service BOM', pg: '', url: 'bom.html?hl=152A-11SP12-01,152C-ACCESO-02#defy' }
+    bom: { id: 'Service BOM', pg: '', url: 'bom.html?hl=152A-11SP12-01,152C-ACCESO-02#defy' },
+    /* 2026-12-15 follow-ups */
+    gd2: { id: 'GD-0207', pg: 'p.2 · Torque', url: 'docs.html?read=GD-0207&at=2' },
+    bomc: { id: 'Service BOM', pg: 'Defy Advanced 3 2021', url: 'bom.html?rev=C#defy' },
+    pm629: { id: 'Parts', pg: '1520-M629R-0001', url: 'parts.html?part=1520-M629R-0001#1520-M629R-0001' },
+    /* 2026-12-15 answer formats: rows and sources that open a page */
+    pr29: { id: 'Parts', pg: '1520-R29R-0001', url: 'parts.html?part=1520-R29R-0001#1520-R29R-0001' },
+    bomd: { id: 'Service BOM', pg: 'Defy Advanced 3 2021 · Rev D', url: 'bom.html?rev=D#defy' },
+    tk512: { id: 'TK-26-11-512A', pg: '', url: 'ticket.html?id=TK-26-11-512A&phase=0' },
+    gd0207: { id: 'GD-0207', pg: 'Rev 3', url: 'docs.html#GD-0207' },
+    gd0150: { id: 'GD-0150', pg: 'Rev 4 · Withdrawn', url: 'docs.html#GD-0150' },
+    sbd: { id: 'SB-26-014', pg: 'Rev 1', url: 'docs.html#SB-26-014' },
+    fw: { id: 'Firmware', pg: '', url: 'firmware.html' },
+    cl: { id: 'Claims list', pg: '', url: 'index.html' },
+    err: { id: 'Admin', pg: 'Integration errors', url: 'admin.html#err' }
   };
   var AI_DOCI = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4"></path></svg>';
   /* 12/15 Candace (answer B): a source is a small number at the end of the sentence, one number per document; the page shows on hover. */
@@ -329,9 +385,13 @@
   var AI_GO = '<svg class="go" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>';
   var AI_CHEV = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>';
   /* Layer 1: the answer card. What to do, whether warranty covers it, and the parts with stock. */
-  function aiCard() {
+  /* 2026-12-15 warranty wording (BRD AI 08, Expected answer 4): the bulletin covers the model; warranty is decided by Service Ops with the purchase date.
+     From a claim, say what its receipt check shows (ticket.html SP_TK_RECEIPT), so it never contradicts the check beside it. */
+  function aiCard(claim) {
+    var rc = claim && typeof window.SP_TK_RECEIPT === 'function' ? window.SP_TK_RECEIPT() : '';
+    var wl = rc === 'missing' ? 'Purchase receipt is missing on ' + claim + '.' : rc === 'waiting' ? 'Purchase receipt requested from the dealer.' : rc === 'received' ? 'Purchase date on the claim: Mar 12, 2024. Service Ops confirms warranty.' : rc ? 'Service Ops confirms warranty.' : 'Warranty still needs the purchase date.';
     return '<div class="ai-card"><div class="ai-top"><span class="ai-kind">Known issue</span><h4>Replace the freehub body and the bearing set.' + aiCite('sb') + '</h4><p>The hub shell can stay unless the ratchet teeth are rounded.</p></div>' +
-      '<div class="ai-fact" data-ai-doc="sbw" role="link" tabindex="0" aria-label="Covered by warranty. Open the warranty line in SB-26-014"><span class="ic">' + AI_SHIELD + '</span><div><b>Covered by warranty' + aiCite('sb') + '</b><span>Bulletin SB-26-014, 2021 Defy Advanced 3</span></div>' + AI_GO + '</div>' +
+      '<div class="ai-fact" data-ai-doc="sbw" role="link" tabindex="0" aria-label="Bulletin covers this model. Open the warranty line in SB-26-014"><span class="ic">' + AI_SHIELD + '</span><div><b>Bulletin covers this model' + aiCite('sb') + '</b><span>SB-26-014 · 2021 Defy Advanced 3. ' + wl + '</span></div>' + AI_GO + '</div>' +
       '<div class="ai-fact" data-ai-doc="pfh" role="link" tabindex="0" aria-label="Freehub body R29-R, 11 available in EU Central. Open in Parts"><span class="ic"><img src="' + AI_P + '152a-11sp12-01.webp" alt=""></span><div><b>Freehub body R29-R' + aiCite('bom') + '</b><span>152A-11SP12-01 · ×1</span></div><span class="stk"><i></i>11 available' + AI_GO + '</span></div>' +
       '<div class="ai-fact" data-ai-doc="pbs" role="link" tabindex="0" aria-label="Bearing set R29-R, 24 available in EU Central. Open in Parts"><span class="ic"><img src="' + AI_P + '152c-acceso-02.webp" alt=""></span><div><b>Bearing set R29-R' + aiCite('bom') + '</b><span>152C-ACCESO-02 · ×1</span></div><span class="stk"><i></i>24 available' + AI_GO + '</span></div></div>';
   }
@@ -353,17 +413,61 @@
   // opts.claim: opened from a claim, so the bike is known. opts.inline: 'card' or 'rest', the two halves shown in the claim's Suggested fix (no follow-ups, no feedback).
   function aiHubHtml(opts) {
     opts = opts || {};
-    if (opts.inline === 'card') return aiCard();
+    if (opts.inline === 'card') return aiCard(opts.claim);
     if (opts.inline) return aiSteps() + '<div class="ai-line"></div>' + AI_SRC;
     return '<div class="ai-ctx">Checked against ' + (opts.claim ? '<b>' + opts.claim + '</b> · ' : '') + '<b>G7GF06144</b> · Defy Advanced 3 2021 · XL · Rear hub R29-R</div>' +
-      aiCard() + aiSteps() +
+      aiCard(opts.claim) + aiSteps() +
       /* Layer 3: other claims on this part, the reply for the customer, sources, follow-ups. */
       '<div class="ai-sim"><b>19 claims on R29-R hubs</b><a href="index.html?ids=' + AI_SIM_IDS + '&using=' + encodeURIComponent('R29-R hubs') + '">Open</a><span>10 closed · 7 approved, 3 rejected</span></div>' +
       '<div class="ai-acts"><button type="button" class="ai-btn" data-ai-copy><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy reply for customer</button></div>' +
-      '<div class="ai-copied"><b>Copied. Paste it into your reply to the customer:</b>Thanks for the details. This is a known issue on 2021 Defy Advanced 3 bikes: the freehub inside the rear hub wears and slips under load. Your Giant dealer can replace the freehub body and the bearings in one visit, and this repair is covered by Giant bulletin SB-26-014.</div>' +
+      '<div class="ai-copied"><b>Copied. Paste it into your reply to the customer:</b>Thanks for the details. This is a known issue on 2021 Defy Advanced 3 bikes: the freehub inside the rear hub wears and slips under load. Your Giant dealer can replace the freehub body and the bearings in one visit. Giant service bulletin SB-26-014 describes this repair. Please bring your proof of purchase so the dealer can check whether it is covered by warranty.</div>' +
       '<div class="ai-line"></div>' + AI_SRC +
       '<div class="ai-next"><button type="button" data-ai-q>What if the ratchet teeth are rounded?</button><button type="button" data-ai-q>Show the torque values</button><button type="button" data-ai-q>Write the reply in Hungarian</button></div>' +
       '<div class="fb">Was this right? <button type="button" data-ai-fb>Yes</button><button type="button" data-ai-fb>No</button></div>';
+  }
+  /* 2026-12-15 answer formats A–E (spec ai-answer-formats.md and the last section of ai-followups-warranty.md, Candace 「要，交給原型」).
+     No plain paragraphs: a bold conclusion, rows you can open, numbers as tags or blocks. Sources, numbers and Was this right? stay.
+     Rollback: scratchpad/bak-1208f/nav.js.before-aifmt */
+  var AI_FB = '<div class="fb">Was this right? <button type="button" data-ai-fb>Yes</button><button type="button" data-ai-fb>No</button></div>';
+  var AI_ICO = function (d) { return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var AI_I = {
+    doc: AI_ICO('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path>'),
+    chip: AI_ICO('<rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>'),
+    claim: AI_ICO('<rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path>'),
+    lock: AI_ICO('<rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>'),
+    bike: AI_ICO('<circle cx="6" cy="16" r="4"></circle><circle cx="18" cy="16" r="4"></circle><path d="M6 16l4-8h5l3 8M10 8l3 8"></path>'),
+    search: AI_ICO('<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>'),
+    warn: '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg>'
+  };
+  function aiN(key, num) { var d = AI_DOC[key], tip = d.id + (d.pg ? ' · ' + d.pg : ''); return '<button type="button" class="ai-cite" data-ai-doc="' + key + '" data-tip="' + tip + '" aria-label="Source ' + num + ': ' + tip + '">' + num + '</button>'; }
+  function aiSrcs(rows) { return '<div class="ai-line"></div><h5 class="ai-h">Sources</h5><ol class="ai-src">' + rows.map(function (r, i) { return '<li><i>' + (i + 1) + '</i><div><button type="button" data-ai-doc="' + r[0] + '">' + r[1] + '</button><span>' + r[2] + '</span></div></li>'; }).join('') + '</ol>'; }
+  /* A row: icon or part image, name, a line under it, something on the right, and an arrow when it opens a page */
+  function aiRow(o) {
+    return '<div class="ai-fact' + (o.cls ? ' ' + o.cls : '') + '"' + (o.doc ? ' data-ai-doc="' + o.doc + '" role="link" tabindex="0"' : '') + ' aria-label="' + (o.aria || o.t.replace(/<[^>]+>/g, '')) + '"><span class="ic' + (o.img ? '' : ' g') + '">' + (o.img ? '<img src="' + AI_P + o.img + '" alt="">' : o.ic || AI_I.doc) + '</span>' +
+      '<div><b>' + o.t + '</b><span class="ai-meta">' + (o.sub || '') + '</span>' + (o.sub2 ? '<span class="ai-meta">' + o.sub2 + '</span>' : '') + '</div>' +
+      (o.right != null ? '<span class="ai-r">' + o.right + (o.doc ? AI_GO : '') + '</span>' : (o.doc ? AI_GO : '')) + '</div>';
+  }
+  function aiTop(h, p) { return '<div class="ai-top"><h4>' + h + '</h4>' + (p ? '<p>' + p + '</p>' : '') + '</div>'; }
+  var aiTag = function (t, c) { return '<span class="ai-tag ' + (c || 'line') + '">' + t + '</span>'; }; /* the panel opens on pages without pages.css (claims list, claim), so it carries its own copy of the Tag */
+  var aiStk = function (n, low) { return '<span class="stk' + (low ? ' low' : '') + '"><i></i>' + n + '</span>'; };
+  var AI_OLD = '<span class="ai-old" tabindex="0" data-tip="Stock is from 07:40 because the inventory system is not responding. Do not promise a date." aria-label="Stock is from 07:40 because the inventory system is not responding. Do not promise a date.">' + AI_I.warn + '07:40</span>';
+  /* the two hubs: R29-R is obsolete, M629-R is its alternative in Rev D (same rows in the follow-up and in the "what can replace" answer) */
+  function aiHubRows(c) {
+    return aiRow({ doc: 'pr29', img: '1520-r29r-0001.webp', t: 'R.Hub R29-R', sub: '1520-R29R-0001 ' + aiTag('Obsolete', 'bad'), right: aiStk('3 available'), aria: 'R.Hub R29-R, obsolete, 3 available. Open in Parts' }) +
+      aiRow({ doc: 'pm629', img: '1520-m629r-0001.webp', t: 'R.Hub M629-R', sub: '1520-M629R-0001 ' + aiTag('Alternative · Rev D in review', 'info'), sub2: '+ freehub body 1529-165DQ2-03 · disc 142x12 only', right: aiStk('0 · 40 on Dec 04', true) + AI_OLD, aria: 'R.Hub M629-R, alternative in Revision D in review, 0 available, 40 on Dec 04. Open in Parts' }) +
+      '<div class="ai-foot">Until Rev D is released, the BOM owner decides.' + aiN('bomd', c) + '</div>';
+  }
+  /* E: one icon, one sentence, a hint, then actions or chips */
+  function aiE(ic, h, hint, acts) { return '<div class="ai-e"><span class="ic g">' + ic + '</span><div><b>' + h + '</b>' + (hint ? '<span>' + hint + '</span>' : '') + (acts ? '<div class="ai-next">' + acts + '</div>' : '') + '</div></div>'; }
+  function aiFollow(k) {
+    if (k === 'teeth') return '<div class="ai-card">' + aiTop('Replace the whole rear hub.' + aiN('sb', 1), 'The freehub body alone will not fix rounded teeth.') + aiHubRows(2) + '</div>' +
+      aiSrcs([['sb', 'SB-26-014 · Rev 1', 'Bulletin · Oct 28, 2026'], ['bomd', 'Service BOM Defy Advanced 3 2021 · Rev D', 'In review']]) + AI_FB;
+    if (k === 'torque') return '<div class="ai-card"><div class="ai-kv"><span>End caps</span><b>15 N·m' + aiN('gd5', 1) + '</b></div><div class="ai-kv"><span>Cassette lockring</span><b>40 N·m' + aiN('gd2', 1) + '</b></div>' +
+      '<div class="ai-foot">TQ-2026 is in review, not used.</div></div>' +
+      aiSrcs([['gd2', 'GD-0207 · Rev 3 · pages 2 and 5', 'Guide · Jun 02, 2026']]) + AI_FB;
+    return '<p>Here is the reply in Hungarian. Check it before sending.</p>' +
+      '<div class="ai-copied on"><b>Reply in Hungarian:</b>Köszönjük a részleteket. Ez ismert hiba a 2021-es Defy Advanced 3 kerékpároknál: a hátsó agy szabadonfutója elkopik, és terhelés alatt megcsúszik. A Giant márkakereskedő egy alkalommal kicseréli a szabadonfutó-testet és a csapágyakat. A Giant SB-26-014 számú szervizközleménye leírja ezt a javítást. Kérjük, hozza magával a vásárlást igazoló bizonylatot, hogy a kereskedő ellenőrizni tudja, érvényes-e rá a garancia.</div>' +
+      '<div class="ai-acts"><button type="button" class="ai-btn" data-ai-copy><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy reply</button></div>' + AI_FB;
   }
   var AI_CSS2 =
     '.sp-aip{width:min(480px,100vw);flex-direction:row}' +
@@ -430,6 +534,34 @@
     '.ai-vid .ph{padding:0 10px 8px;font-size:var(--text-xs);color:rgba(255,255,255,.7)}' +
     '.ai-read{margin:0 0 12px;padding:8px 10px;border-radius:var(--radius-md);background:var(--surface-muted);font-size:var(--text-sm);color:var(--ink-body)}' +
     '.ai-read b{font-weight:600}' +
+    /* 2026-12-15 answer formats A–E */
+    '.ai-top h4:first-child{margin-top:0}' +
+    '.ai-fact .ic.g{color:var(--ink-body)}' +
+    '.ai-fact .ai-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:var(--text-xs);color:var(--ink-muted)}' +
+    '.ai-tag{display:inline-flex;align-items:center;font-size:var(--text-xs);font-weight:600;line-height:18px;padding:0 8px;border-radius:var(--radius-pill);white-space:nowrap}.ai-tag.ok{background:var(--ok-bg);color:var(--ok-text)}.ai-tag.info{background:var(--surface-active);color:var(--brand-text)}.ai-tag.warn{background:var(--warn-bg);color:var(--warn-text)}.ai-tag.bad{background:var(--danger-bg);color:var(--danger)}.ai-tag.line{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-muted)}' +
+    '.ai-fact .ai-meta .ai-cite{vertical-align:0}' +
+    '.ai-fact .ai-r{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}' +
+    '.ai-fact .ai-r .stk{display:inline-flex}' +
+    '.ai-fact.gone b{color:var(--ink-muted);text-decoration:line-through}' +
+    '.ai-old{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--warn-text);cursor:default}' +
+    '.ai-foot{padding:8px 14px;border-top:1px solid var(--line-row);font-size:var(--text-sm);color:var(--ink-muted)}' +
+    '.ai-kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;font-size:var(--text-sm)}.ai-kv + .ai-kv{border-top:1px solid var(--line-row)}.ai-kv span{color:var(--ink-body)}.ai-kv b{font-weight:600;color:var(--ink-strong);font-variant-numeric:tabular-nums}' +
+    '.ai-e{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:12px;padding:12px 14px;border:1px solid var(--line-card);border-radius:var(--radius-md);font-size:var(--text-sm)}' +
+    '.ai-e .ic{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--surface-muted);display:flex;align-items:center;justify-content:center;color:var(--ink-body)}' +
+    '.ai-e b{display:block;font-weight:600;color:var(--ink-strong);line-height:1.4}.ai-e > div > span{display:block;margin-top:2px;font-size:var(--text-xs);color:var(--ink-muted)}.ai-e .ai-next{margin:10px 0 0}' +
+    '.ai-next .ai-btn,.ai-tkn .ai-btn{height:30px;font-size:var(--text-sm);text-decoration:none}' +
+    '.ai-tk{display:grid;gap:2px;padding:12px 14px;background:var(--surface-soft);font-size:var(--text-xs);color:var(--ink-muted)}' +
+    '.ai-tkh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:2px}.ai-tkh b{font-size:var(--text-md);font-weight:600;color:var(--ink-strong)}' +
+    '.ai-late{font-style:normal;font-weight:600;color:var(--danger)}' +
+    '.ai-tkn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 14px;border-top:1px solid var(--line-row)}' +
+    '.ai-card .ai-read{margin:0 14px 10px}' +
+    '.ai-tblw{padding:8px 14px 4px;border-top:1px solid var(--line-row)}' +
+    '.ai-stale{display:flex;align-items:center;gap:4px;margin-bottom:4px;font-size:var(--text-xs);font-weight:600;color:var(--warn-text)}' +
+    '.ai-tbl{width:100%;border-collapse:collapse;font-size:var(--text-sm)}.ai-tbl th{padding:6px 0;text-align:left;font-size:var(--text-xs);font-weight:600;color:var(--ink-muted);border-bottom:1px solid var(--line-row)}.ai-tbl td{padding:6px 0;color:var(--ink-body);border-bottom:1px solid var(--line-row)}.ai-tbl tr:last-child td{border-bottom:0}.ai-tbl .n{text-align:right;padding-right:24px;font-variant-numeric:tabular-nums}' +
+    '.ai-days{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--radius-pill);background:var(--surface-muted);font-size:11px;font-weight:600;color:var(--ink-body)}.ai-days.late{background:var(--danger-bg);color:var(--danger)}' +
+    '.ai-all{display:block;padding:8px 14px;border-top:1px solid var(--line-row);font-size:var(--text-sm);font-weight:600;color:var(--brand-text);text-decoration:none}.ai-all:hover{text-decoration:underline}' +
+    '.ai-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}' +
+    '.ai-num{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line-card);border-radius:var(--radius-md);text-decoration:none;color:inherit}.ai-num:hover{background:var(--surface-hover)}.ai-num b{font-size:var(--text-xl);font-weight:600;color:var(--ink-strong);font-variant-numeric:tabular-nums}.ai-num span{font-size:var(--text-xs);color:var(--ink-muted)}' +
     '.ai-acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}' +
     '.ai-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:inherit;font-size:var(--text-md);font-weight:500;color:var(--ink-strong);white-space:nowrap;cursor:pointer}' +
     '.ai-btn:hover{background:var(--surface-hover)}' +
@@ -475,7 +607,7 @@
   window.SP_NAV.aiHubHtml = aiHubHtml; window.SP_NAV.aiCss = aiCss; window.SP_NAV.aiFromClaim = aiFromClaim;
   document.addEventListener('click', function (e) {
     var t = e.target;
-    var cp = t.closest('[data-ai-copy]'); if (cp) { var r = cp.closest('.sp-aim, .ai-wrap').querySelector('.ai-copied'); if (r) { r.classList.add('on'); aiSave(); } return; }
+    var cp = t.closest('[data-ai-copy]'); if (cp) { var r = cp.closest('.sp-aim, .ai-wrap').querySelector('.ai-copied'); if (r) { if (r.classList.contains('on') && r.firstChild) r.firstChild.textContent = 'Copied. Paste it into your reply to the customer:'; r.classList.add('on'); aiSave(); } return; }
     var md = t.closest('[data-ai-media]'); if (md) { var mo = md.getAttribute('aria-expanded') !== 'true'; md.setAttribute('aria-expanded', String(mo)); md.querySelector('span').textContent = mo ? 'Hide figure and video' : 'Show figure and video'; md.nextElementSibling.classList.toggle('on', mo); if (aiEl() && aiEl().contains(md)) aiSave(); return; }
     var pl = t.closest('.ai-vid .play'); if (pl) { pl.closest('.ai-vid').querySelector('.ph').textContent = 'Placeholder: there is no real video in the prototype.'; return; }
     var c = t.closest('[data-ai-doc]'); if (!c) return;
@@ -551,7 +683,7 @@
     aiBusy = true;
     setTimeout(function () {
       var a = aiAnswer(q), e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-      if (a.rich) { wait.className = 'sp-aim bot rich'; wait.innerHTML = aiHubHtml(); } else
+      if (a.rich) { wait.className = 'sp-aim bot rich'; wait.innerHTML = aiHubHtml(); } else if (a.html) { wait.className = 'sp-aim bot rich'; wait.innerHTML = a.html; } else
       wait.innerHTML = a.p.map(function (x) { return '<p>' + e(x) + '</p>'; }).join('') +
         (a.stale ? '<div class="lim warn">Some of this data is old. Check the time on each source.</div>' : '') +
         (a.none ? '<div class="lim">No answer without a source.</div>' : '') +
@@ -575,6 +707,7 @@
     if (t.closest('.x')) aiClose();
     else if (t.closest('.send')) aiAsk(p.querySelector('textarea').value);
     else if (t.closest('[data-ai-q]')) aiAsk(t.closest('[data-ai-q]').textContent);
+    else if (t.closest('[data-ai-focus]')) { var ta2 = p.querySelector('textarea'); if (ta2) ta2.focus(); }
     else if (t.closest('[data-ai-fb]')) { var fb = t.closest('.fb'); fb.textContent = 'Thanks. Your feedback goes to the assistant team.'; aiSave(); }
   });
   document.addEventListener('keydown', function (e) {

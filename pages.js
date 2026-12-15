@@ -41,7 +41,8 @@
   function dialog(o) {
     var back = document.activeElement;
     var d = document.createElement('div'); d.className = 'sp-dlg';
-    d.innerHTML = '<div class="sp-dlg-c" role="dialog" aria-modal="true" aria-labelledby="spDlgT" tabindex="-1"><div class="sp-dlg-h"><div><h2 id="spDlgT">' + esc(o.title) + '</h2></div><button type="button" class="sp-x" aria-label="Close">' + X + '</button></div>' +
+    var sm = !/<(input|textarea|select)\b/i.test(o.body); /* 2026-12-15 no fields = one-sentence confirm, small dialog (DS Dialog README:5) */
+    d.innerHTML = '<div class="sp-dlg-c' + (sm ? ' sm' : '') + '" role="dialog" aria-modal="true" aria-labelledby="spDlgT" tabindex="-1"><div class="sp-dlg-h"><div><h2 id="spDlgT">' + esc(o.title) + '</h2></div><button type="button" class="sp-x" aria-label="Close">' + X + '</button></div>' +
       '<div class="sp-dlg-b">' + o.body + '</div><div class="sp-dlg-f"><button type="button" class="sp-btn" data-cancel>Cancel</button><button type="button" class="sp-btn ' + (o.danger ? 'danger' : 'pri') + '" data-ok>' + esc(o.ok) + '</button></div></div>';
     document.body.appendChild(d);
     var card = d.querySelector('.sp-dlg-c'); card.focus({ focusVisible: false });

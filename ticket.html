@@ -3453,6 +3453,8 @@ textarea:not(.tk-cin){resize:none!important;height:88px!important;min-height:88p
   var T = function () { return H.st.tg; };
   var put = function (p) { H.set({ tg: Object.assign({}, T(), p) }); };
   var log = function (html, who) { var t = T(); put({ log: t.log.concat([{ t: H.host.now, who: who || 'me', html: html, fresh: true }]) }); };
+  /* 2026-12-15 the AI Suggested fix and the assistant read the receipt check from here (nav.js aiCard): missing, waiting, received, notneeded or complete */
+  window.SP_TK_RECEIPT = function () { try { return T().info || ''; } catch (x) { return ''; } };
   var openChecks = function () { var t = T(), a = []; if (t.info === 'missing') a.push({ key: 'info', label: 'Required information' }); if (t.dup === 'open') a.push({ key: 'dup', label: 'Possible duplicate' }); return a; };
   var isOpen = function (st) { return st.tg && !st.tg.done && st.phase === 0; };
 
@@ -3677,14 +3679,14 @@ textarea:not(.tk-cin){resize:none!important;height:88px!important;min-height:88p
   }
   /* Newest Defy revision released on Service BOM after R (read from the Service BOM page's tab state), or null. */
   function bomNewer(R) {
-    try { var ms = JSON.parse(sessionStorage.getItem('bm-state-v1') || 'null'); if (!ms) return null;
+    try { var ms = JSON.parse(sessionStorage.getItem('bm-state-v2') || 'null'); if (!ms) return null;
       var d = ms.filter(function (m) { return m.id === 'defy'; })[0]; if (!d) return null;
       var v = d.revs.filter(function (x) { return x.st === 'Released' && x.r > R; })[0]; return v ? { r: v.r, at: v.at, reason: v.reason } : null;
     } catch (e) { return null; }
   }
   function bomUse() {
     var t = T(), R = t.bom ? t.bom.r : 'C', nw = bomNewer(R); if (!nw) return;
-    dialog('Use Revision ' + nw.r, '<p class="tg-hint">Defy Advanced 3 2021 · Revision ' + nw.r + ', released ' + esc(nw.at) + '. ' + esc(nw.reason) + '</p>' + reasonField('tg-bm', ['The new revision has the part this claim needs', 'Substitute approved in the new revision', 'Other']), 'Use Revision ' + nw.r, function (d) {
+    dialog('Use Revision ' + nw.r, '<p class="tg-hint">Defy Advanced 3 2021 · Revision ' + nw.r + ', released ' + esc(nw.at) + '. ' + esc(nw.reason) + '</p>' + reasonField('tg-bm', ['The new revision has the part this claim needs', 'Alternative approved in the new revision', 'Other']), 'Use Revision ' + nw.r, function (d) {
       var v = needReason(d, 'tg-bm'); if (!v) return false;
       put({ bom: { r: nw.r, from: R, on: H.host.now.slice(0, 12), why: v } });
       try { var mv = JSON.parse(sessionStorage.getItem('tk-bomrev-v1') || '{}'); mv[H.host.ticket.id] = { m: 'defy', r: nw.r }; sessionStorage.setItem('tk-bomrev-v1', JSON.stringify(mv)); } catch (e) {}
@@ -3881,27 +3883,29 @@ function buildTicketVM(st, set, host) {
   var REJECT_REASONS = ["Crash, impact or use outside the product's intended purpose", 'Normal wear and tear', 'Improper assembly or maintenance', 'Out of warranty period', 'Insufficient evidence'];
   // 'Warranty' is the one code confirmed in the meeting notes; the others are placeholders until Kevin and SAP confirm the list.
   var PRICE_REASONS = ['Warranty', 'Dealer price agreement', 'Partial credit after inspection', 'Currency or list price correction', 'Goodwill adjustment'];
-  // Alternative card removed from Select replacement until the team decides. To restore: { '1520-R29R-0001': { code: '1520-M629R-0001', name: 'Rear hub M629-R', price: 5900 } }
-  // Alternative parts per claimed part. In Select replacement they look like any other option card, with no
-  // "Alternative" label. At most 4 option cards: the claimed part plus up to 3 alternatives (Manual compatible part is extra).
-  // Sample data: the freehub and the rear hub each have 3. Codes 152A-11SP12-02, 1520-R29R-0002 and 1520-R29R-0003 are made up.
-  var ALT_PARTS = {
-    '152A-11SP12-01': [
-      { code: '1529-165DQ2-03', name: 'Freehub Body for M629-R', price: 2150, stock: true },
-      { code: '1529-165DQ2-04', name: 'Freehub Body for M629-R1', price: 2280, stock: false },
-      { code: '152A-11SP12-02', name: 'SHIMANO FREEHUB BODY FOR R29-R 11S', price: 10800, stock: true }
-    ],
-    '1520-R29R-0001': [
-      { code: '1520-M629R-0001', name: 'R.Hub M629-R 24HX142/Ø12mm BLK DB 6-BLT', price: 5900, stock: false },
-      { code: '1520-R29R-0002', name: 'Rear hub R29-R 12mm thru-axle', price: 5600, stock: true },
-      { code: '1520-R29R-0003', name: 'Rear hub R29-R Center Lock', price: 6100, stock: true }
-    ]
+  // 2026-12-15 plan A (Candace 「用 A，照鎖定版本」): alternatives come from the Service BOM revision this claim is locked on, as in SM AltPartCard
+  // (the claimed part is obsolete there and the resolution is Replacement). Rev C has none, so a Rev C claim only has Manual compatible part.
+  // After Rev D is released and the claim moves to it (Use Revision D), R29-R gets one card: M629-R, with the BOM's note.
+  // The made-up codes 152A-11SP12-02, 1520-R29R-0002, 1520-R29R-0003 and the freehub alternatives are gone. Rollback: scratchpad/bak-1208f/ticket.html.before-altA
+  var altsOf = function (code) {
+    try {
+      var mv = JSON.parse(sessionStorage.getItem('tk-bomrev-v1') || '{}')[(/[?&]id=([^&]+)/.exec(location.search) || [0, 'TK-26-11-7C2A'])[1]], /* the claim number, as claimId() reads it */ ms = JSON.parse(sessionStorage.getItem('bm-state-v2') || 'null');
+      if (!mv || !ms) return [];
+      var m = ms.filter(function (x) { return x.id === mv.m; })[0], v = m && m.revs.filter(function (x) { return x.r === mv.r; })[0];
+      var line = v && v.lines.filter(function (l) { return l[1] === code; })[0];
+      var obs = window.SP && SP.PM && SP.PM[code] ? SP.PM[code].status === 'Obsolete' : code === '1520-R29R-0001'; /* Parts master status (pages.js); this page does not load it */
+      if (!line || !obs) return [];
+      return ((v && v.subs && v.subs[code]) || []).slice(0, 3).map(function (a) {
+        var c = MANUAL_CAT[a[0]] || [a[0], null, false];
+        return { code: a[0], name: c[0], price: c[1], stock: c[2], remark: a[1] + (a[0] === '1520-M629R-0001' ? ' · with freehub body 1529-165DQ2-03' : '') };
+      });
+    } catch (e) { return []; }
   };
   // Select replacement shows one card (the part in use); the others open from a text button under it.
   // Rows in the list, in order: the requested part (when another one is in use), the alternatives, then the manual card.
-  var altRows = function (x, it) { var cur = it.pick || 'same', r = []; if (cur !== 'same') r.push('same'); (ALT_PARTS[x.code] || []).slice(0, 3).forEach(function (a, k) { if (cur !== 'alt' + k) r.push('alt' + k); }); if (cur !== 'manual') r.push('manual'); return r; };
+  var altRows = function (x, it) { var cur = it.pick || 'same', r = []; if (cur !== 'same') r.push('same'); altsOf(x.code).slice(0, 3).forEach(function (a, k) { if (cur !== 'alt' + k) r.push('alt' + k); }); if (cur !== 'manual') r.push('manual'); return r; };
   var altRowCls = function (x, it, key) { var r = altRows(x, it), k = r.indexOf(key); if (k < 0) return ''; return ' tk-alt-row' + (it.altOpen ? '' : ' tk-alt-hide') + (key === 'same' ? ' tk-alt-req' : key === 'manual' ? ' tk-alt-man' : '') + (k === 0 ? ' tk-alt-first' : '') + (k === r.length - 1 ? ' tk-alt-last' : ''); };
-  var altOf = function (x, it) { var m = /^alt(\d+)$/.exec((it && it.pick) || ''); return m ? (ALT_PARTS[x.code] || [])[+m[1]] || null : null; };
+  var altOf = function (x, it) { var m = /^alt(\d+)$/.exec((it && it.pick) || ''); return m ? altsOf(x.code)[+m[1]] || null : null; };
   var DISP_LISTS = { Credit: ['Scrap', 'Return'], Replacement: ['Scrap', 'Advanced', 'Standard'], Repair: [] };
   /* 11/26 (Candace): buttons and every read-out use Eric's names; the stored codes stay Advanced / Standard (TBC with Eric whether SAP keeps them). */
   var DISP_LABEL = { Scrap: 'Scrap', Return: 'Return', Advanced: 'Upfront repl.', Standard: 'Judge' };
@@ -3913,7 +3917,7 @@ function buildTicketVM(st, set, host) {
   // Parts a reviewer can enter by number for a manual compatible part (sample catalogue; a real one comes from the API).
   // Part remarks, the same Remarks column as the parts list. Sample data, kept as short as the real BOM remarks ("Size XS", "For size XS/S").
   // Shown after the part number and stock in the search menu, the option cards and the Claimed part row.
-  var REMARKS = { '152A-11SP12-01': 'R29-R/M10-R hubs', '152A-11SP12-02': '11-speed only', '1520-R29R-0002': '12 mm thru-axle frames', '1520-R29R-0003': 'Center Lock rotors only', '1520-R30R-0001': 'Needs 148 mm Boost frame', '1529-165DQ2-03': 'Not for M629-R1', '1529-165DQ2-04': 'M629-R1 only', '1520-M629R-0001': '142 mm axle only', '1220-FC4700A02': 'For size XS/S', '1510-RD01F-0001': 'Disc forks only' };
+  var REMARKS = { '152A-11SP12-01': 'R29-R/M10-R hubs', '1520-R30R-0001': 'Needs 148 mm Boost frame', '1529-165DQ2-03': 'Not for M629-R1', '1529-165DQ2-04': 'M629-R1 only', '1520-M629R-0001': '142 mm axle only', '1220-FC4700A02': 'For size XS/S', '1510-RD01F-0001': 'Disc forks only' };
   var remarkOf = function (code) { return REMARKS[String(code || '').toUpperCase()] || ''; };
   var MANUAL_CAT = { '152A-11SP12-01': ['SHIMANO FREEHUB BODY FOR R29-R/M10-R/R18R32', 11980, true], '1520-M629R-0001': ['R.Hub M629-R 24HX142/Ø12mm BLK DB 6-BLT', 5900, false], '1529-165DQ2-03': ['Freehub Body for M629-R', 2150, true], '1529-165DQ2-04': ['Freehub Body for M629-R1', 2280, false], '152A-1971BK-01': ['End Cap Left R29-R', 640, true], '152A-R29R12-01': ['R. Axle and End Cap Right R29-R', 1180, false], '152C-ACCESO-02': ['Bearing set R29-R (2X 15267 2RS)', 448, true], '1510-RD01F-0001': ['F.Hub RD01F DISC BRAKE 24 100 ALLOY', 6400, false], '1220-FC4700A02': ['CHAINWHEEL FC-4700 TIAGRA 10S 50X34 170MM', 18900, false], '1250-X10NPB-04': ['KMC X10-1 1/2" x 11/128" - 112L NP/BK', 3524.4, true] };
   // Fuzzy part search: every typed word must appear in the number (dashes and spaces ignored) or the name.
@@ -4251,12 +4255,12 @@ function buildTicketVM(st, set, host) {
       wasOn: (it.pick || 'same') !== 'same', wasText: x.name + ' \u00b7 ' + x.code, altOpen: !!it.altOpen,
       undoPick: function () { setItem(id, { pick: 'same', amount: undefined, priceReason: undefined, altOpen: false, manualTry: false }); },
       // One label: Change part (the chevron shows open or closed). With no alternatives it goes straight to the manual search and says so.
-      moreLabel: !it.altOpen && (it.pick || 'same') === 'same' && !(ALT_PARTS[x.code] || []).length ? 'Manual compatible part' : 'Change part',
-      moreDown: !it.altOpen && !((it.pick || 'same') === 'same' && !(ALT_PARTS[x.code] || []).length), moreUp: !!it.altOpen,
-      moreClick: function () { if (!it.altOpen && (it.pick || 'same') === 'same' && !(ALT_PARTS[x.code] || []).length) { setItem(id, { pick: 'manual', amount: undefined, priceReason: undefined }); focusLater('tk-man-' + idx); return; } setItem(id, { altOpen: !it.altOpen, manualTry: false }); },
-      picks: [{ key: 'same', name: x.name, code: x.code, price: x.price, tag: 'Same part', pic: catPic(x.code) }].concat((ALT_PARTS[x.code] || []).slice(0, 3).map(function (a, k) { return { key: 'alt' + k, name: a.name, code: a.code, price: a.price, tag: 'Alternative', pic: catPic(a.code), stock: a.stock }; })).map(function (p) {
+      moreLabel: !it.altOpen && (it.pick || 'same') === 'same' && !altsOf(x.code).length ? 'Manual compatible part' : 'Change part',
+      moreDown: !it.altOpen && !((it.pick || 'same') === 'same' && !altsOf(x.code).length), moreUp: !!it.altOpen,
+      moreClick: function () { if (!it.altOpen && (it.pick || 'same') === 'same' && !altsOf(x.code).length) { setItem(id, { pick: 'manual', amount: undefined, priceReason: undefined }); focusLater('tk-man-' + idx); return; } setItem(id, { altOpen: !it.altOpen, manualTry: false }); },
+      picks: [{ key: 'same', name: x.name, code: x.code, price: x.price, tag: 'Same part', pic: catPic(x.code) }].concat(altsOf(x.code).slice(0, 3).map(function (a, k) { return { key: 'alt' + k, name: a.name, code: a.code, price: a.price, tag: 'Alternative', pic: catPic(a.code), stock: a.stock, remark: a.remark }; })).map(function (p) {
         var on = (it.pick || 'same') === p.key, inStock = p.stock != null ? p.stock : idx % 2 === 1;
-        return { name: p.name, code: p.code, remark: remarkOf(p.code), hasRemark: !!remarkOf(p.code), price: p.price == null ? 'Not set' : money(p.price).replace(/^\S+ /, ''), priceCls: p.price == null ? 'tk-noprice' : '', tag: p.tag, img: p.pic, noImg: !p.pic, on: on, off: !on, adj: on && priceEdited(x, it) && isBilled(it), now: on && priceEdited(x, it) && isBilled(it) ? money(creditOf(x, it)) : money(p.price), wrapId: 'tk-pp-' + idx + '-' + p.key, editOn: on && isBilled(it), noEdit: !(on && isBilled(it)), stripOn: on && !!O, reasonTop: on && !!O && L.edited && (priceEdited(x, it) || claimEdited(x, it)), edit: function (e) { e.preventDefault(); e.stopPropagation(); var inp = document.getElementById('tk-amt-' + idx), box = document.getElementById('tk-amt-' + idx + '-box'); if (!inp) return; (box || inp).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); inp.focus({ preventScroll: true }); inp.select(); if (box) { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } }, cls: 'tk-pick' + (on ? ' on' : altRowCls(x, it, p.key)), // Where the part comes from: the dealer's part in the list, or an alternative once it is the part in use.
+        return { name: p.name, code: p.code, remark: p.remark || remarkOf(p.code), hasRemark: !!(p.remark || remarkOf(p.code)), price: p.price == null ? 'Not set' : money(p.price).replace(/^\S+ /, ''), priceCls: p.price == null ? 'tk-noprice' : '', tag: p.tag, img: p.pic, noImg: !p.pic, on: on, off: !on, adj: on && priceEdited(x, it) && isBilled(it), now: on && priceEdited(x, it) && isBilled(it) ? money(creditOf(x, it)) : money(p.price), wrapId: 'tk-pp-' + idx + '-' + p.key, editOn: on && isBilled(it), noEdit: !(on && isBilled(it)), stripOn: on && !!O, reasonTop: on && !!O && L.edited && (priceEdited(x, it) || claimEdited(x, it)), edit: function (e) { e.preventDefault(); e.stopPropagation(); var inp = document.getElementById('tk-amt-' + idx), box = document.getElementById('tk-amt-' + idx + '-box'); if (!inp) return; (box || inp).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); inp.focus({ preventScroll: true }); inp.select(); if (box) { box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); } }, cls: 'tk-pick' + (on ? ' on' : altRowCls(x, it, p.key)), // Where the part comes from: the dealer's part in the list, or an alternative once it is the part in use.
         hasTag: (p.key === 'same' && !on) || (on && p.key !== 'same'), noTag: !((p.key === 'same' && !on) || (on && p.key !== 'same')), tagText: p.key === 'same' ? 'Dealer requested' : 'Alternative', stock: inStock ? 'In stock' : 'Out of stock', stockCls: 'tk-stock' + (inStock ? ' ok' : ''), pick: function () { setItem(id, { pick: p.key, amount: undefined, priceReason: undefined, altOpen: false, manualTry: false }); } };
       }),
       rejC: it.rejReason || '—', pickC: it.pick === 'manual' ? (it.manualPart || '—') : altOf(x, it) ? altOf(x, it).name : 'Dealer requested',
@@ -5540,7 +5544,7 @@ function renderTemplate(tpl, data, host) {
   window.addEventListener('sp-work', function () { read = load(KEY) || []; refresh(); }); /* 2026-12-09 Documents or Firmware marked an item read */
   function mark(ids) { ids.forEach(function (id) { if (read.indexOf(id) < 0) read.push(id); }); save(KEY, read); refresh(); }
   function go(m) {
-    if (m.w) { mark([m.id]); location.href = (m.w.page === 'docs' ? 'docs.html' : 'firmware.html') + '?open=' + encodeURIComponent(m.w.k); return; }
+    if (m.w) { mark([m.id]); location.href = m.w.href || ((m.w.page === 'docs' ? 'docs.html' : 'firmware.html') + '?open=' + encodeURIComponent(m.w.k)); return; }
     var isNew = unread().some(function (x) { return x.id === m.id; });
     mark([m.id]);
     location.href = DC ? 'Ticket.dc.html' : 'ticket.html?id=' + encodeURIComponent(m.id) + '&phase=' + m.phase + '&by=' + encodeURIComponent(m.who) + '&conv=1' + (isNew ? '&new=1' : '');
@@ -5559,7 +5563,7 @@ function renderTemplate(tpl, data, host) {
     var left = unread();
     pop.innerHTML = '<div class="mi-h"><b id="mi-title">Messages</b>' + (left.length ? '<i>' + left.length + ' unread</i>' : '') + '<button type="button" class="mi-all"' + (left.length ? '' : ' disabled') + '>Mark all as read</button></div>' +
       (left.length ? '<ul class="mi-list">' + left.map(function (m) {
-        if (m.w) return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.w.id + ' ' + m.w.rev) + '</b><span class="mi-ph">' + (m.w.page === 'docs' ? 'Document' : 'Firmware') + '</span><span class="mi-when">' + esc(m.w.when) + '</span></span>' +
+        if (m.w) return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.w.id + ' ' + m.w.rev) + '</b><span class="mi-ph">' + (m.w.page === 'docs' ? 'Document' : m.w.page === 'bom' ? 'Service BOM' : 'Firmware') + '</span><span class="mi-when">' + esc(m.w.when) + '</span></span>' +
           '<span class="mi-sub"><span class="mi-name">' + esc(m.w.who) + '</span><span class="mi-tag">' + (m.w.what === 'Returned' ? 'Returned to you' : 'Needs your review') + '</span></span><span class="mi-bot"><span class="mi-tx">' + esc(m.w.t) + '</span></span></button></li>';
     return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.id) + '</b><span class="mi-ph"><i style="background:' + PHC[m.phase] + '"></i>' + PHASES[m.phase] + '</span><span class="mi-when">' + esc(m.when) + '</span></span>' +
           '<span class="mi-sub"><span class="mi-name">' + esc(m.who) + '</span><span class="mi-tag">' + (m.kind === 'i' ? 'Internal note' : 'Dealer') + '</span></span>' +
@@ -6251,12 +6255,18 @@ body:has(.qi-dlg){overflow:hidden}
   function claimId() { var m = /[?&]id=([^&]+)/.exec(location.search); return m ? decodeURIComponent(m[1]) : 'TK-26-11-7C2A'; }
   function place() {
     var N = window.SP_NAV; if (!N || !N.aiHubHtml || N.getRole() === 'dealer') return;
-    var it = document.querySelector('.tk-item[aria-label="Rear hub R29-R"]'); if (!it || !it.querySelector('.tk-res') || it.querySelector('.ai-sug')) return;
+    /* 2026-12-15 (Candace 「要，交給原型」) TK-26-11-512A gets the card too, on its freehub body item: same symptom, and its purchase receipt is
+       missing, so the warranty line changes as the receipt check changes. Other claims keep the card on the rear hub only. */
+    var it = document.querySelector(claimId() === 'TK-26-11-512A' ? '.tk-item[aria-label="SHIMANO FREEHUB BODY FOR R29-R/M10-R/R18R32"]' : '.tk-item[aria-label="Rear hub R29-R"]'); if (!it || !it.querySelector('.tk-res')) return;
+    /* 2026-12-15 (Candace 「要處理」) the receipt check changed on this page: redraw only the answer card so its warranty line matches.
+       Open steps and scroll stay. Answers already in the AI panel are not rewritten. */
+    var sg = it.querySelector('.ai-sug');
+    if (sg) { var rc = window.SP_TK_RECEIPT ? window.SP_TK_RECEIPT() : ''; if (sg.getAttribute('data-rc') !== rc) { sg.setAttribute('data-rc', rc); var oc = sg.querySelector('.ai-sug-b > .ai-card'); if (oc) oc.outerHTML = N.aiHubHtml({ inline: 'card', claim: sg.getAttribute('data-ai-claim') }); } return; }
     var ih = it.querySelector('.tk-ih'); if (!ih) return;
     N.aiCss();
     var id = claimId();
-    ih.insertAdjacentHTML('afterend', '<section class="ai-sug" data-ai-claim="' + id + '" aria-label="Suggested fix"><div class="ai-sug-h">' + AI + '<b>Suggested fix</b><span>from SB-26-014 and GD-0207 · Rev 3</span><span class="tg">AI · check before deciding</span></div>' +
-      '<div class="ai-sug-b">' + N.aiHubHtml({ inline: 'card' }) + '<div class="more">' + N.aiHubHtml({ inline: 'rest' }) + '</div></div>' +
+    ih.insertAdjacentHTML('afterend', '<section class="ai-sug" data-ai-claim="' + id + '" data-rc="' + (window.SP_TK_RECEIPT ? window.SP_TK_RECEIPT() : '') + '" aria-label="Suggested fix"><div class="ai-sug-h">' + AI + '<b>Suggested fix</b><span>from SB-26-014 and GD-0207 · Rev 3</span><span class="tg">AI · check before deciding</span></div>' +
+      '<div class="ai-sug-b">' + N.aiHubHtml({ inline: 'card', claim: id }) + '<div class="more">' + N.aiHubHtml({ inline: 'rest' }) + '</div></div>' +
       '<div class="ai-sug-f"><button type="button" data-sug-more aria-expanded="false">Show steps</button><button type="button" class="ask" data-sug-ask>Ask a follow-up</button></div></section>');
   }
   document.addEventListener('click', function (e) {

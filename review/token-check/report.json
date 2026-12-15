@@ -3,6 +3,8 @@
   "tokens": "design-system/project/tokens.json",
   "pages": [
     "admin.html",
+    "ai-answer-proposals.html",
+    "ai-assist-proposals.html",
     "bom.html",
     "docs.html",
     "firmware.html",
@@ -12,24 +14,26 @@
     "parts.html",
     "ticket.html"
   ],
-  "generatedAt": "2026-12-10T07:58:05.614Z",
+  "generatedAt": "2026-12-15T08:10:17.727Z",
   "byRule": {
     "no-ds-link": 0,
-    "color": 15,
-    "font-size": 3,
-    "line-height": 168,
-    "font-weight": 39,
-    "spacing": 4721,
-    "radius": 2,
-    "shadow": 43
+    "color": 53,
+    "font-size": 9,
+    "line-height": 182,
+    "font-weight": 48,
+    "spacing": 5063,
+    "radius": 5,
+    "shadow": 46
   },
   "open": [
     {
       "rule": "spacing",
       "value": "8px",
-      "count": 532,
+      "count": 602,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -51,9 +55,11 @@
     {
       "rule": "spacing",
       "value": "6px",
-      "count": 521,
+      "count": 565,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -75,9 +81,11 @@
     {
       "rule": "spacing",
       "value": "16px",
-      "count": 511,
+      "count": 548,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -99,9 +107,11 @@
     {
       "rule": "spacing",
       "value": "10px",
-      "count": 483,
+      "count": 540,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -123,9 +133,10 @@
     {
       "rule": "spacing",
       "value": "7px",
-      "count": 429,
+      "count": 431,
       "pages": [
         "admin.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -147,9 +158,11 @@
     {
       "rule": "spacing",
       "value": "4px",
-      "count": 396,
+      "count": 426,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -171,9 +184,11 @@
     {
       "rule": "spacing",
       "value": "14px",
-      "count": 358,
+      "count": 379,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -195,9 +210,11 @@
     {
       "rule": "spacing",
       "value": "2px",
-      "count": 238,
+      "count": 253,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -219,9 +236,11 @@
     {
       "rule": "spacing",
       "value": "20px",
-      "count": 222,
+      "count": 242,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -243,9 +262,11 @@
     {
       "rule": "spacing",
       "value": "24px",
-      "count": 164,
+      "count": 177,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -290,9 +311,10 @@
     {
       "rule": "spacing",
       "value": "9px",
-      "count": 105,
+      "count": 106,
       "pages": [
         "admin.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -313,9 +335,11 @@
     {
       "rule": "spacing",
       "value": "18px",
-      "count": 85,
+      "count": 94,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -337,9 +361,10 @@
     {
       "rule": "spacing",
       "value": "28px",
-      "count": 82,
+      "count": 84,
       "pages": [
         "admin.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -383,6 +408,56 @@
     },
     {
       "rule": "spacing",
+      "value": "1px",
+      "count": 71,
+      "pages": [
+        "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:44 margin-bottom",
+        "admin.html:143 margin",
+        "admin.html:297 margin-top",
+        "admin.html:585 padding",
+        "admin.html:651 margin-bottom"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "line-height",
+      "value": "18px",
+      "count": 67,
+      "pages": [
+        "admin.html",
+        "ai-assist-proposals.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:129 line-height",
+        "admin.html:444 line-height",
+        "admin.html:547 line-height",
+        "admin.html:569 line-height",
+        "admin.html:580 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
       "value": "5px",
       "count": 67,
       "pages": [
@@ -405,58 +480,13 @@
       "hint": "space-3 (12px)"
     },
     {
-      "rule": "spacing",
-      "value": "1px",
-      "count": 66,
-      "pages": [
-        "admin.html",
-        "bom.html",
-        "docs.html",
-        "firmware.html",
-        "home.html",
-        "index.html",
-        "parts.html",
-        "ticket.html"
-      ],
-      "where": [
-        "admin.html:44 margin-bottom",
-        "admin.html:143 margin",
-        "admin.html:297 margin-top",
-        "admin.html:585 padding",
-        "admin.html:651 margin-bottom"
-      ],
-      "hint": "space-3 (12px)"
-    },
-    {
-      "rule": "line-height",
-      "value": "18px",
-      "count": 64,
-      "pages": [
-        "admin.html",
-        "bom.html",
-        "docs.html",
-        "firmware.html",
-        "home-proposal.html",
-        "home.html",
-        "index.html",
-        "parts.html",
-        "ticket.html"
-      ],
-      "where": [
-        "admin.html:129 line-height",
-        "admin.html:444 line-height",
-        "admin.html:547 line-height",
-        "admin.html:569 line-height",
-        "admin.html:580 line-height"
-      ],
-      "hint": null
-    },
-    {
       "rule": "line-height",
       "value": "20px",
-      "count": 44,
+      "count": 48,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -478,9 +508,11 @@
     {
       "rule": "font-weight",
       "value": "700",
-      "count": 39,
+      "count": 48,
       "pages": [
         "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "bom.html",
         "docs.html",
         "firmware.html",
@@ -494,9 +526,59 @@
         "admin.html:1917 font-weight",
         "admin.html:1937 font-weight",
         "admin.html:1953 font-weight",
-        "bom.html:547 font-weight"
+        "ai-answer-proposals.html:53 font-weight"
       ],
       "hint": "500, 600, 400, 300"
+    },
+    {
+      "rule": "spacing",
+      "value": "32px",
+      "count": 36,
+      "pages": [
+        "admin.html",
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home-proposal.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:69 padding-left",
+        "ai-answer-proposals.html:23 gap",
+        "ai-answer-proposals.html:28 margin-top",
+        "ai-assist-proposals.html:31 margin-top",
+        "ai-assist-proposals.html:141 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "40px",
+      "count": 32,
+      "pages": [
+        "admin.html",
+        "ai-assist-proposals.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:126 column-gap",
+        "admin.html:264 padding",
+        "admin.html:464 padding-right",
+        "ai-assist-proposals.html:141 padding",
+        "bom.html:126 column-gap"
+      ],
+      "hint": "space-3 (12px)"
     },
     {
       "rule": "spacing",
@@ -523,30 +605,6 @@
     },
     {
       "rule": "spacing",
-      "value": "32px",
-      "count": 31,
-      "pages": [
-        "admin.html",
-        "bom.html",
-        "docs.html",
-        "firmware.html",
-        "home-proposal.html",
-        "home.html",
-        "index.html",
-        "parts.html",
-        "ticket.html"
-      ],
-      "where": [
-        "admin.html:69 padding-left",
-        "bom.html:69 padding-left",
-        "docs.html:69 padding-left",
-        "firmware.html:69 padding-left",
-        "home-proposal.html:33 margin-top"
-      ],
-      "hint": "space-3 (12px)"
-    },
-    {
-      "rule": "spacing",
       "value": "11px",
       "count": 31,
       "pages": [
@@ -564,30 +622,7 @@
         "admin.html:1938 padding",
         "admin.html:1938 padding",
         "bom.html:75 padding",
-        "bom.html:2040 padding"
-      ],
-      "hint": "space-3 (12px)"
-    },
-    {
-      "rule": "spacing",
-      "value": "40px",
-      "count": 31,
-      "pages": [
-        "admin.html",
-        "bom.html",
-        "docs.html",
-        "firmware.html",
-        "home.html",
-        "index.html",
-        "parts.html",
-        "ticket.html"
-      ],
-      "where": [
-        "admin.html:126 column-gap",
-        "admin.html:264 padding",
-        "admin.html:464 padding-right",
-        "bom.html:126 column-gap",
-        "bom.html:264 padding"
+        "bom.html:2343 padding"
       ],
       "hint": "space-3 (12px)"
     },
@@ -633,7 +668,7 @@
         "admin.html:462 padding-right",
         "admin.html:1943 padding",
         "bom.html:462 padding-right",
-        "bom.html:2045 padding",
+        "bom.html:2348 padding",
         "docs.html:462 padding-right"
       ],
       "hint": "space-3 (12px)"
@@ -655,9 +690,9 @@
       "where": [
         "admin.html:1917 line-height",
         "admin.html:1953 line-height",
-        "bom.html:2019 line-height",
-        "bom.html:2055 line-height",
-        "docs.html:2724 line-height"
+        "bom.html:2322 line-height",
+        "bom.html:2358 line-height",
+        "docs.html:2741 line-height"
       ],
       "hint": null
     },
@@ -686,7 +721,7 @@
     {
       "rule": "spacing",
       "value": "30px",
-      "count": 12,
+      "count": 13,
       "pages": [
         "admin.html",
         "bom.html",
@@ -700,9 +735,50 @@
       "where": [
         "admin.html:118 padding",
         "bom.html:118 padding",
+        "bom.html:1102 margin",
         "docs.html:118 padding",
-        "docs.html:1240 margin",
-        "firmware.html:118 padding"
+        "docs.html:1240 margin"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "color",
+      "value": "#58626e",
+      "count": 13,
+      "pages": [
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
+        "home-proposal.html"
+      ],
+      "where": [
+        "ai-answer-proposals.html:22 color",
+        "ai-answer-proposals.html:25 color",
+        "ai-answer-proposals.html:26 color",
+        "ai-answer-proposals.html:32 color",
+        "ai-answer-proposals.html:33 color"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "44px",
+      "count": 11,
+      "pages": [
+        "admin.html",
+        "bom.html",
+        "docs.html",
+        "firmware.html",
+        "home.html",
+        "index.html",
+        "parts.html",
+        "ticket.html"
+      ],
+      "where": [
+        "admin.html:385 padding-right",
+        "bom.html:385 padding-right",
+        "bom.html:1140 padding-left",
+        "docs.html:385 padding-right",
+        "docs.html:1153 padding-right"
       ],
       "hint": "space-3 (12px)"
     },
@@ -722,9 +798,9 @@
       ],
       "where": [
         "admin.html:1935 line-height",
-        "bom.html:2037 line-height",
+        "bom.html:2340 line-height",
         "docs.html:1174 line-height",
-        "docs.html:2742 line-height",
+        "docs.html:2759 line-height",
         "firmware.html:1972 line-height"
       ],
       "hint": null
@@ -745,40 +821,17 @@
       ],
       "where": [
         "admin.html:1938 padding",
-        "bom.html:1064 margin-top",
-        "bom.html:2040 padding",
-        "docs.html:2745 padding",
+        "bom.html:1170 margin-top",
+        "bom.html:2343 padding",
+        "docs.html:2762 padding",
         "firmware.html:1975 padding"
       ],
       "hint": "space-3 (12px)"
     },
     {
       "rule": "spacing",
-      "value": "44px",
-      "count": 10,
-      "pages": [
-        "admin.html",
-        "bom.html",
-        "docs.html",
-        "firmware.html",
-        "home.html",
-        "index.html",
-        "parts.html",
-        "ticket.html"
-      ],
-      "where": [
-        "admin.html:385 padding-right",
-        "bom.html:385 padding-right",
-        "docs.html:385 padding-right",
-        "docs.html:1153 padding-right",
-        "docs.html:1278 padding-left"
-      ],
-      "hint": "space-3 (12px)"
-    },
-    {
-      "rule": "spacing",
       "value": "38px",
-      "count": 10,
+      "count": 11,
       "pages": [
         "admin.html",
         "bom.html",
@@ -791,10 +844,10 @@
       ],
       "where": [
         "admin.html:1943 padding",
-        "bom.html:2045 padding",
+        "bom.html:1095 padding",
+        "bom.html:2348 padding",
         "docs.html:1233 padding",
-        "docs.html:2750 padding",
-        "firmware.html:1980 padding"
+        "docs.html:2767 padding"
       ],
       "hint": "space-3 (12px)"
     },
@@ -860,10 +913,28 @@
       ],
       "where": [
         "admin.html:1948 line-height",
-        "bom.html:2050 line-height",
-        "docs.html:2755 line-height",
+        "bom.html:2353 line-height",
+        "docs.html:2772 line-height",
         "firmware.html:1985 line-height",
-        "home.html:2037 line-height"
+        "home.html:2049 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#111111",
+      "count": 8,
+      "pages": [
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
+        "home-proposal.html"
+      ],
+      "where": [
+        "ai-answer-proposals.html:15 color",
+        "ai-answer-proposals.html:35 background",
+        "ai-assist-proposals.html:15 color",
+        "ai-assist-proposals.html:21 border-color",
+        "ai-assist-proposals.html:21 background"
       ],
       "hint": null
     },
@@ -1019,18 +1090,109 @@
     },
     {
       "rule": "color",
-      "value": "#58626e",
-      "count": 4,
+      "value": "#eeeeee",
+      "count": 6,
       "pages": [
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "home-proposal.html"
       ],
       "where": [
-        "home-proposal.html:25 color",
-        "home-proposal.html:30 color",
-        "home-proposal.html:37 color",
-        "home-proposal.html:38 color"
+        "ai-answer-proposals.html:22 border-top",
+        "ai-answer-proposals.html:31 border-top",
+        "ai-assist-proposals.html:26 border-top",
+        "ai-assist-proposals.html:34 border-top",
+        "home-proposal.html:25 border-top"
       ],
       "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "19px",
+      "count": 6,
+      "pages": [
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
+        "home-proposal.html",
+        "index.html",
+        "ticket.html"
+      ],
+      "where": [
+        "ai-answer-proposals.html:30 line-height",
+        "ai-answer-proposals.html:35 line-height",
+        "ai-assist-proposals.html:33 line-height",
+        "home-proposal.html:35 line-height",
+        "index.html:2226 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "line-height",
+      "value": "16px",
+      "count": 6,
+      "pages": [
+        "ai-answer-proposals.html",
+        "bom.html",
+        "ticket.html"
+      ],
+      "where": [
+        "ai-answer-proposals.html:94 line-height",
+        "bom.html:1058 line-height",
+        "ticket.html:1710 line-height",
+        "ticket.html:2416 line-height",
+        "ticket.html:2578 line-height"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#dedee0",
+      "count": 6,
+      "pages": [
+        "ai-assist-proposals.html",
+        "home-proposal.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:18 border-bottom",
+        "ai-assist-proposals.html:20 border",
+        "ai-assist-proposals.html:40 border",
+        "home-proposal.html:16 border-bottom",
+        "home-proposal.html:18 border"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "36px",
+      "count": 4,
+      "pages": [
+        "ai-assist-proposals.html",
+        "docs.html",
+        "ticket.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:141 padding",
+        "docs.html:3233 padding-top",
+        "ticket.html:915 padding",
+        "ticket.html:1260 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "font-size",
+      "value": "10px",
+      "count": 4,
+      "pages": [
+        "bom.html",
+        "docs.html"
+      ],
+      "where": [
+        "bom.html:1124 font-size",
+        "bom.html:1135 font-size",
+        "docs.html:1262 font-size",
+        "docs.html:1273 font-size"
+      ],
+      "hint": "small (12px)"
     },
     {
       "rule": "line-height",
@@ -1041,7 +1203,7 @@
         "ticket.html"
       ],
       "where": [
-        "index.html:2224 line-height",
+        "index.html:2239 line-height",
         "ticket.html:1640 line-height",
         "ticket.html:1688 line-height",
         "ticket.html:1689 line-height"
@@ -1049,63 +1211,113 @@
       "hint": null
     },
     {
-      "rule": "line-height",
-      "value": "16px",
-      "count": 4,
-      "pages": [
-        "ticket.html"
-      ],
-      "where": [
-        "ticket.html:1710 line-height",
-        "ticket.html:2416 line-height",
-        "ticket.html:2578 line-height",
-        "ticket.html:2663 line-height"
-      ],
-      "hint": null
-    },
-    {
       "rule": "color",
-      "value": "#111111",
+      "value": "#f2f2f5",
       "count": 3,
       "pages": [
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "home-proposal.html"
       ],
       "where": [
-        "home-proposal.html:15 color",
-        "home-proposal.html:19 border-color",
-        "home-proposal.html:19 background"
+        "ai-answer-proposals.html:15 background",
+        "ai-assist-proposals.html:15 background",
+        "home-proposal.html:15 background"
       ],
       "hint": null
     },
     {
-      "rule": "color",
-      "value": "#dedee0",
+      "rule": "spacing",
+      "value": "64px",
       "count": 3,
       "pages": [
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
         "home-proposal.html"
       ],
       "where": [
-        "home-proposal.html:16 border-bottom",
-        "home-proposal.html:18 border",
-        "home-proposal.html:42 border"
+        "ai-answer-proposals.html:18 padding",
+        "ai-assist-proposals.html:22 padding",
+        "home-proposal.html:21 padding"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "color",
+      "value": "#333333",
+      "count": 3,
+      "pages": [
+        "ai-answer-proposals.html",
+        "ai-assist-proposals.html",
+        "home-proposal.html"
+      ],
+      "where": [
+        "ai-answer-proposals.html:19 color",
+        "ai-assist-proposals.html:23 color",
+        "home-proposal.html:22 color"
       ],
       "hint": null
     },
     {
-      "rule": "line-height",
-      "value": "19px",
+      "rule": "radius",
+      "value": "2px",
       "count": 3,
       "pages": [
-        "home-proposal.html",
-        "index.html",
+        "ai-assist-proposals.html",
+        "docs.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:79 border-radius",
+        "ai-assist-proposals.html:145 border-radius",
+        "docs.html:3238 border-radius"
+      ],
+      "hint": "radius-xs (4px)"
+    },
+    {
+      "rule": "line-height",
+      "value": "1.6",
+      "count": 3,
+      "pages": [
+        "ai-assist-proposals.html",
+        "docs.html",
         "ticket.html"
       ],
       "where": [
-        "home-proposal.html:35 line-height",
-        "index.html:2211 line-height",
-        "ticket.html:1412 line-height"
+        "ai-assist-proposals.html:141 line-height",
+        "docs.html:3204 line-height",
+        "ticket.html:5997 line-height"
       ],
       "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "none!important",
+      "count": 3,
+      "pages": [
+        "bom.html",
+        "ticket.html"
+      ],
+      "where": [
+        "bom.html:1159 box-shadow",
+        "ticket.html:2555 box-shadow",
+        "ticket.html:2786 box-shadow"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "spacing",
+      "value": "48px",
+      "count": 3,
+      "pages": [
+        "docs.html",
+        "ticket.html"
+      ],
+      "where": [
+        "docs.html:3169 padding",
+        "ticket.html:1303 padding",
+        "ticket.html:1768 column-gap"
+      ],
+      "hint": "space-3 (12px)"
     },
     {
       "rule": "spacing",
@@ -1123,29 +1335,112 @@
     },
     {
       "rule": "font-size",
-      "value": "10px",
+      "value": "11px",
       "count": 2,
       "pages": [
-        "docs.html"
+        "ai-answer-proposals.html"
       ],
       "where": [
-        "docs.html:1262 font-size",
-        "docs.html:1273 font-size"
+        "ai-answer-proposals.html:53 font-size",
+        "ai-answer-proposals.html:94 font-size"
       ],
       "hint": "small (12px)"
     },
     {
       "rule": "color",
-      "value": "#eeeeee",
+      "value": "#0f1724",
       "count": 2,
       "pages": [
-        "home-proposal.html"
+        "ai-assist-proposals.html"
       ],
       "where": [
-        "home-proposal.html:25 border-top",
-        "home-proposal.html:36 border-top"
+        "ai-assist-proposals.html:73 background",
+        "ai-assist-proposals.html:76 color"
       ],
       "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#0000008c",
+      "count": 2,
+      "pages": [
+        "ai-assist-proposals.html",
+        "docs.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:77 background",
+        "docs.html:3236 background"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#ffffff40",
+      "count": 2,
+      "pages": [
+        "ai-assist-proposals.html",
+        "docs.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:79 background",
+        "docs.html:3238 background"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#ffffff99",
+      "count": 2,
+      "pages": [
+        "bom.html",
+        "docs.html"
+      ],
+      "where": [
+        "bom.html:1071 border-color",
+        "docs.html:1209 border-color"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "font-size",
+      "value": "8px",
+      "count": 2,
+      "pages": [
+        "bom.html",
+        "docs.html"
+      ],
+      "where": [
+        "bom.html:1136 font-size",
+        "docs.html:1274 font-size"
+      ],
+      "hint": "small (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "360px",
+      "count": 2,
+      "pages": [
+        "bom.html",
+        "docs.html"
+      ],
+      "where": [
+        "bom.html:1147 margin-left",
+        "docs.html:1285 margin-left"
+      ],
+      "hint": "space-3 (12px)"
+    },
+    {
+      "rule": "spacing",
+      "value": "280px",
+      "count": 2,
+      "pages": [
+        "index.html"
+      ],
+      "where": [
+        "index.html:899 padding-right",
+        "index.html:2261 padding-right"
+      ],
+      "hint": "space-3 (12px)"
     },
     {
       "rule": "spacing",
@@ -1170,32 +1465,6 @@
       "where": [
         "ticket.html:826 padding-left",
         "ticket.html:826 padding-right"
-      ],
-      "hint": "space-3 (12px)"
-    },
-    {
-      "rule": "spacing",
-      "value": "36px",
-      "count": 2,
-      "pages": [
-        "ticket.html"
-      ],
-      "where": [
-        "ticket.html:915 padding",
-        "ticket.html:1260 padding"
-      ],
-      "hint": "space-3 (12px)"
-    },
-    {
-      "rule": "spacing",
-      "value": "48px",
-      "count": 2,
-      "pages": [
-        "ticket.html"
-      ],
-      "where": [
-        "ticket.html:1303 padding",
-        "ticket.html:1768 column-gap"
       ],
       "hint": "space-3 (12px)"
     },
@@ -1239,87 +1508,110 @@
       "hint": null
     },
     {
-      "rule": "shadow",
-      "value": "none!important",
-      "count": 2,
-      "pages": [
-        "ticket.html"
-      ],
-      "where": [
-        "ticket.html:2555 box-shadow",
-        "ticket.html:2786 box-shadow"
-      ],
-      "hint": null
-    },
-    {
-      "rule": "color",
-      "value": "#ffffff99",
-      "count": 1,
-      "pages": [
-        "docs.html"
-      ],
-      "where": [
-        "docs.html:1209 border-color"
-      ],
-      "hint": null
-    },
-    {
       "rule": "font-size",
-      "value": "8px",
+      "value": "15px",
       "count": 1,
       "pages": [
-        "docs.html"
+        "ai-answer-proposals.html"
       ],
       "where": [
-        "docs.html:1274 font-size"
+        "ai-answer-proposals.html:24 font-size"
       ],
-      "hint": "small (12px)"
-    },
-    {
-      "rule": "spacing",
-      "value": "360px",
-      "count": 1,
-      "pages": [
-        "docs.html"
-      ],
-      "where": [
-        "docs.html:1285 margin-left"
-      ],
-      "hint": "space-3 (12px)"
+      "hint": "section-title (16px) or body (14px)"
     },
     {
       "rule": "color",
-      "value": "#f2f2f5",
+      "value": "#c9d8f2",
       "count": 1,
       "pages": [
-        "home-proposal.html"
+        "ai-answer-proposals.html"
       ],
       "where": [
-        "home-proposal.html:15 background"
+        "ai-answer-proposals.html:43 background"
       ],
       "hint": null
     },
     {
-      "rule": "spacing",
-      "value": "64px",
+      "rule": "color",
+      "value": "#8fb0e6",
       "count": 1,
       "pages": [
-        "home-proposal.html"
+        "ai-answer-proposals.html"
       ],
       "where": [
-        "home-proposal.html:21 padding"
+        "ai-answer-proposals.html:43 background"
       ],
-      "hint": "space-3 (12px)"
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "0 0 0 3px rgba(255,255,255,0.9)",
+      "count": 1,
+      "pages": [
+        "ai-assist-proposals.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:70 box-shadow"
+      ],
+      "hint": null
     },
     {
       "rule": "color",
-      "value": "#333333",
+      "value": "#ffffffeb",
       "count": 1,
       "pages": [
-        "home-proposal.html"
+        "ai-assist-proposals.html"
       ],
       "where": [
-        "home-proposal.html:22 color"
+        "ai-assist-proposals.html:76 background"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#4ea1ff",
+      "count": 1,
+      "pages": [
+        "ai-assist-proposals.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:80 background"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#ffffffb3",
+      "count": 1,
+      "pages": [
+        "ai-assist-proposals.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:81 color"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "color",
+      "value": "#fff4c2",
+      "count": 1,
+      "pages": [
+        "ai-assist-proposals.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:145 background"
+      ],
+      "hint": null
+    },
+    {
+      "rule": "shadow",
+      "value": "0 0 0 4px #fff4c2",
+      "count": 1,
+      "pages": [
+        "ai-assist-proposals.html"
+      ],
+      "where": [
+        "ai-assist-proposals.html:145 box-shadow"
       ],
       "hint": null
     },
@@ -1343,7 +1635,7 @@
         "index.html"
       ],
       "where": [
-        "index.html:2236 margin-right"
+        "index.html:2251 margin-right"
       ],
       "hint": "space-3 (12px)"
     },
@@ -1355,19 +1647,7 @@
         "index.html"
       ],
       "where": [
-        "index.html:2238 padding-right"
-      ],
-      "hint": "space-3 (12px)"
-    },
-    {
-      "rule": "spacing",
-      "value": "280px",
-      "count": 1,
-      "pages": [
-        "index.html"
-      ],
-      "where": [
-        "index.html:2246 padding-right"
+        "index.html:2253 padding-right"
       ],
       "hint": "space-3 (12px)"
     },
@@ -1562,18 +1842,6 @@
         "ticket.html:3037 padding"
       ],
       "hint": "space-3 (12px)"
-    },
-    {
-      "rule": "line-height",
-      "value": "1.6",
-      "count": 1,
-      "pages": [
-        "ticket.html"
-      ],
-      "where": [
-        "ticket.html:5971 line-height"
-      ],
-      "hint": null
     }
   ]
 }

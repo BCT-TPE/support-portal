@@ -1133,7 +1133,7 @@ a.hp-row:hover{background:var(--surface-hover)}
   /* 2026-12-15 BOM revisions on Home come from the Service BOM page's tab state (bm-state-v1), so a release, return or new BOM shows here too.
      Before the page is opened, the same starting data as bom.html. Each row opens that revision. */
   var bomRows = function (sts, review) {
-    var ms = null; try { ms = JSON.parse(sessionStorage.getItem('bm-state-v1') || 'null'); } catch (e) {}
+    var ms = null; try { ms = JSON.parse(sessionStorage.getItem('bm-state-v2') || 'null'); } catch (e) {}
     if (!ms) ms = [{ id: 'tcr', name: 'TCR Advanced Pro 1 2026', revs: [{ r: 'B', st: 'Returned', at: 'Nov 15, 2026', returned: 'Quantity on the chainwheel line is 0.' }] },
                    { id: 'defy', name: 'Defy Advanced 3 2021', revs: [{ r: 'D', st: 'In review', at: 'Nov 18, 2026' }] }];
     var order = { Returned: 0, Draft: 1, 'In review': 2 }, out = [];
@@ -2126,7 +2126,7 @@ a.hp-row:hover{background:var(--surface-hover)}
   window.addEventListener('sp-work', function () { read = load(KEY) || []; refresh(); }); /* 2026-12-09 Documents or Firmware marked an item read */
   function mark(ids) { ids.forEach(function (id) { if (read.indexOf(id) < 0) read.push(id); }); save(KEY, read); refresh(); }
   function go(m) {
-    if (m.w) { mark([m.id]); location.href = (m.w.page === 'docs' ? 'docs.html' : 'firmware.html') + '?open=' + encodeURIComponent(m.w.k); return; }
+    if (m.w) { mark([m.id]); location.href = m.w.href || ((m.w.page === 'docs' ? 'docs.html' : 'firmware.html') + '?open=' + encodeURIComponent(m.w.k)); return; }
     var isNew = unread().some(function (x) { return x.id === m.id; });
     mark([m.id]);
     location.href = DC ? 'Ticket.dc.html' : 'ticket.html?id=' + encodeURIComponent(m.id) + '&phase=' + m.phase + '&by=' + encodeURIComponent(m.who) + '&conv=1' + (isNew ? '&new=1' : '');
@@ -2145,7 +2145,7 @@ a.hp-row:hover{background:var(--surface-hover)}
     var left = unread();
     pop.innerHTML = '<div class="mi-h"><b id="mi-title">Messages</b>' + (left.length ? '<i>' + left.length + ' unread</i>' : '') + '<button type="button" class="mi-all"' + (left.length ? '' : ' disabled') + '>Mark all as read</button></div>' +
       (left.length ? '<ul class="mi-list">' + left.map(function (m) {
-        if (m.w) return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.w.id + ' ' + m.w.rev) + '</b><span class="mi-ph">' + (m.w.page === 'docs' ? 'Document' : 'Firmware') + '</span><span class="mi-when">' + esc(m.w.when) + '</span></span>' +
+        if (m.w) return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.w.id + ' ' + m.w.rev) + '</b><span class="mi-ph">' + (m.w.page === 'docs' ? 'Document' : m.w.page === 'bom' ? 'Service BOM' : 'Firmware') + '</span><span class="mi-when">' + esc(m.w.when) + '</span></span>' +
           '<span class="mi-sub"><span class="mi-name">' + esc(m.w.who) + '</span><span class="mi-tag">' + (m.w.what === 'Returned' ? 'Returned to you' : 'Needs your review') + '</span></span><span class="mi-bot"><span class="mi-tx">' + esc(m.w.t) + '</span></span></button></li>';
     return '<li><button type="button" class="mi-it" data-id="' + esc(m.id) + '"><span class="mi-top"><b class="mi-id">' + esc(m.id) + '</b><span class="mi-ph"><i style="background:' + PHC[m.phase] + '"></i>' + PHASES[m.phase] + '</span><span class="mi-when">' + esc(m.when) + '</span></span>' +
           '<span class="mi-sub"><span class="mi-name">' + esc(m.who) + '</span><span class="mi-tag">' + (m.kind === 'i' ? 'Internal note' : 'Dealer') + '</span></span>' +
@@ -2437,6 +2437,170 @@ a.hp-row:hover{background:var(--surface-hover)}
   show(askDrafts || start === 'drafts');
 })();
 /* wc-drafts:end */
+</script>
+<style>
+/* ===== 2026-12-15 AI prototype guide (Candace: 「要幫 AI 寫流程演練 yes」). Same pill, card and rules as the Service BOM guide (copied from bom.html),
+   for people reviewing the prototype only. It floats bottom-left (does not push the page: the AI panel takes the right side).
+   Rollback: delete this <style>, the script block marked 'AI prototype guide' and restore scratchpad/bak-1208f/home.html.before-aiguide ===== */
+.sp-ptag{font-size:var(--text-xs);font-weight:600;line-height:18px;padding:0 6px;border-radius:var(--radius-xs);border:1px dashed var(--line-hover);color:var(--ink-muted)}
+.gd-card .sp-x{flex:none;width:36px;height:36px;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink-muted);display:inline-flex;align-items:center;justify-content:center}
+.gd-card .sp-x:hover{background:var(--surface-icon-hover)}
+/* 2026-12-08 always on the top layer, under dialogs (1100) and toasts */ .gd-pill{position:fixed;left:20px;bottom:20px;z-index:1000;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow-menu);font:600 var(--text-sm)/1 var(--font-sans);color:var(--ink);cursor:pointer}
+.gd-pill:hover{background:var(--surface-hover)}
+/* 2026-12-08 dark pill, same colour as the site's dark tooltip, so it reads as not part of the product. */
+.gd-pill{background:var(--ink);border-color:var(--ink);color:#fff}
+.gd-pill:hover{background:var(--ink-strong, var(--ink));filter:brightness(1.15)}
+.gd-pill .sp-ptag{border-color:rgba(255,255,255,.6);color:#fff}
+.gd-pill[aria-expanded="true"]{display:none}
+.gd-card{position:fixed;left:20px;bottom:20px;z-index:1000;width:360px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-menu);font-family:var(--font-sans);animation:gd-in .14s ease-out both}
+.gd-card[hidden]{display:none}
+@keyframes gd-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gd-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 8px 10px 16px;border-bottom:1px solid var(--line-divider)}
+.gd-h b{display:flex;align-items:center;gap:8px;font-size:var(--text-md);font-weight:600;color:var(--ink)}
+.gd-b{padding:14px 16px 16px;display:grid;gap:14px;overflow:auto}
+.gd-b p{margin:0;font-size:var(--text-sm);line-height:1.5;color:var(--ink-body)}
+.gd-k{font-size:var(--text-xs);font-weight:600;color:var(--ink-muted);margin-bottom:6px}
+.gd-flow{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.gd-flow li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--radius-sm);font-size:var(--text-sm);color:var(--ink-body)}
+.gd-flow li i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--line-row);font-size:var(--text-xs);font-weight:600;color:var(--ink-muted)}
+.gd-flow li small{font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-flow li.me{background:var(--surface-active)}
+.gd-flow li.me i,.gd-flow li.me .gd-step i{background:var(--brand);color:#fff}
+.gd-flow li.gd-s{display:block;padding:0}
+.gd-step{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:var(--radius-sm);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gd-step:hover{background:var(--surface-hover)}
+.gd-flow li.me .gd-step{background:var(--surface-active)}
+.gd-step span{display:flex;align-items:center;gap:6px;min-width:0}
+.gd-doc{font-style:normal;font-size:var(--text-xs);font-weight:600;line-height:18px;padding:0 6px;border:1px solid var(--brand);border-radius:var(--radius-xs);color:var(--brand-text);background:var(--surface);white-space:nowrap}
+.gd-flow li.me small{color:var(--brand-text);font-weight:600}
+.gd-card .gd-flow{display:flex;flex-direction:column;gap:4px}
+.gd-card .gd-flow li.gd-back{display:block;padding:0 8px 2px 38px;font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-do{margin:0;padding-left:18px;display:grid;gap:4px;font-size:var(--text-sm);line-height:1.5;color:var(--ink-body)}
+.gd-card .gd-flow li.gd-end{display:block;padding:6px 8px;background:none}
+.gd-card .gd-flow li.gd-sub{display:block;padding:0 8px 4px;background:none}
+.gd-end-h{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:8px}
+.gd-end-h i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--line-row);font-size:var(--text-xs);font-weight:600;color:var(--ink-muted)}
+.gd-end.me .gd-end-h i{background:var(--brand);color:#fff}
+.gd-ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 0 30px}
+.gd-eb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:inherit;font-size:var(--text-sm);color:var(--ink-body);text-align:left;cursor:pointer}
+.gd-eb:hover{background:var(--surface-hover);border-color:var(--line-hover)}
+.gd-eb span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gd-eb small{font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-eb.on{background:var(--surface-active);border-color:var(--brand-line)}
+.gd-eb.on small{color:var(--brand-text);font-weight:600}
+.gd-flow li.me .gd-eb:not(.on) small{color:var(--ink-muted);font-weight:400}
+.gd-qh{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:600 var(--text-xs)/1.5 var(--font-sans);color:var(--ink-muted);cursor:pointer}
+.gd-qh:hover{text-decoration:underline}
+.gd-qh svg{transition:transform .14s ease-out}
+.gd-qh[aria-expanded="true"] svg{transform:rotate(90deg)}
+.gd-qh i{font-style:normal;min-width:20px;padding:0 6px;border-radius:999px;background:var(--line-row);text-align:center;color:var(--ink-muted)}
+.gd-ql[hidden],.gd-vl[hidden]{display:none}
+.gd-vl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.gd-vr{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;row-gap:2px;padding:6px 8px;border:0;border-radius:var(--radius-sm);background:none;font:inherit;text-align:left;cursor:pointer}
+.gd-vr:hover{background:var(--surface-hover)}
+.gd-vr.on{background:var(--surface-active);cursor:default}
+.gd-vn{font-size:var(--text-sm);font-weight:600;color:var(--ink)}
+.gd-vr small{grid-column:2;font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-vr.on small{color:var(--brand-text)}
+.gd-dots{display:inline-flex}
+.gd-dots b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:10px;font-weight:700;box-shadow:0 0 0 2px var(--surface)}
+.gd-dots b+b{margin-left:-6px}
+.gd-ql{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.gd-ql li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px;font-size:var(--text-sm);line-height:1.5;color:var(--ink-body)}
+.gd-ql small{display:block;font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-ql b{font-size:var(--text-xs);font-weight:600;color:var(--warn-text)}
+/* 2026-12-08 延伸功能 tag (not in the BRD, added by the prototype), role avatars next to role names, 「這一步」 block. */
+.gd-ext{display:inline-block;font-style:normal;font-size:var(--text-xs);font-weight:600;line-height:18px;padding:0 6px;border-radius:var(--radius-xs);background:var(--warn-bg);color:var(--warn-text);white-space:nowrap;vertical-align:middle}
+.gd-b p.gd-leg[hidden]{display:none}
+.gd-b p.gd-leg{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 0 8px;font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-leg .sp-link{font-size:var(--text-xs)}
+.gd-av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:999px;font-size:10px;font-weight:700;line-height:1}
+.gd-av.sm{width:16px;height:16px;font-size:8px}
+.gd-step small,.gd-eb small{display:inline-flex;align-items:center;gap:6px}
+.gd-who{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gd-wh{display:flex;align-items:center;gap:6px;min-height:20px;font-size:var(--text-sm);font-weight:600;color:var(--ink)}
+.gd-who .gd-do{margin-top:4px;padding-left:44px;list-style:disc}
+.gd-ql li.gd-hl{background:var(--warn-bg);border-radius:var(--radius-sm)}
+.gd-ql li{transition:background .3s}
+/* Desktop: the open guide docks on the left under the header and pushes the page, so it never covers the buttons it points to.
+   1200 and below: it floats (sheet on phones) and closes itself after taking you to a document. */
+.gd-bar{position:fixed;left:20px;bottom:20px;z-index:1000;display:flex;align-items:center;gap:6px} /* 2026-12-10 pill + hide (x) for clean screenshots; G or reload brings it back */
+.gd-bar .gd-pill{position:static}
+.gd-bar[hidden],.gd-bar:has(.gd-pill[aria-expanded="true"]){display:none}
+.gd-hide{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ink);border-radius:999px;background:var(--ink);box-shadow:var(--shadow-menu);color:#fff;cursor:pointer}
+.gd-hide:hover{filter:brightness(1.15)}
+.gd-hide:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:770px){.gd-pill{left:12px;bottom:12px}.gd-bar{left:12px;bottom:12px}.gd-card{left:0;right:0;bottom:0;width:auto;max-height:70vh;border-radius:var(--radius-lg) var(--radius-lg) 0 0}}
+.gd-card{font-family:var(--font-sans)}
+.gd-note[hidden]{display:none}
+.gd-note{margin:0;padding-left:18px;display:grid;gap:4px;font-size:var(--text-xs);line-height:1.5;color:var(--ink-muted)}
+.mi-tip{z-index:1001}.mi-pop,.mi-note{z-index:1002} /* header menus stay above the open guide (it is 1000); the AI panel's own rule (1159/1160) still wins */
+/* ===== end AI prototype guide CSS ===== */
+</style>
+<script>
+/* ===== 2026-12-15 AI prototype guide. Steps: ask the rear hub question → give the serial → read the answer → follow-ups → the claim page's Suggested fix.
+   Each step runs that step in the AI panel or opens the page. The answers are written for the proposal; the assistant cannot change data. ===== */
+(function () {
+  var N = window.SP_NAV; if (!N || !N.askAI) return;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var HUB = 'Customer says the rear hub on a Defy Advanced 3 grinds and the freehub skips. How do we fix it?';
+  var OK = ['ops', 'quality', 'approver', 'bom', 'logistics'], r = N.getRole();
+  var FU = ['What if the ratchet teeth are rounded?', 'Show the torque values', 'Write the reply in Hungarian'];
+  var STEPS = [
+    ['問後花鼓問題', OK.indexOf(r) > -1 ? '用目前的角色' : '切換成 Service Ops', ['打開 AI，問「' + 'Customer says the rear hub … How do we fix it?' + '」', 'AI 先問是哪一台車，因為要用序號查花鼓、BOM 版本和公告']],
+    ['給序號', 'G7GF06144', ['AI 問序號時，輸入框的灰字就是範例序號，按 Tab 會填入', '輸入其他序號，AI 會說查不到，不會亂猜']],
+    ['看回答', '不用按', ['結論卡：要換什麼、公告適用這個車款、零件和庫存', '保固那一列只說公告適用；保固要看購買日期，由 Service Ops 確認', '句末的小編號是來源，滑過看頁碼，點了打開文件那一頁並標出那一句', 'Show figure and video：圖和只播需要那一段的影片', '19 claims on R29-R hubs 打開同一個零件的其他單據', 'Copy reply for customer：給顧客的回覆，不承諾保固']],
+    ['追問', '三個寫好的答案', ['Rounded teeth：換整顆花鼓，替代件還在審核，庫存資料是舊的就提醒', 'Torque：15 和 40 N·m，還在審核的 TQ-2026 不引用', 'Hungarian：譯文加複製按鈕']],
+    ['單據頁的 AI 建議', 'Suggested fix', ['TK-26-11-7C2A 後花鼓項目：發票齊全，保固列寫 Service Ops confirms warranty', 'TK-26-11-512A 花鼓座項目：缺發票。按 Request information、模擬收到發票，或 Not needed，保固列跟著變', 'Ask a follow-up 從單據打開 AI，不用再問序號']]
+  ];
+  var SUB = { 3: FU.map(function (q, i) { return [q, ['Rounded teeth', 'Torque', 'Hungarian'][i]]; }), 4: [['ticket.html?as=ops', 'TK-26-11-7C2A'], ['ticket.html?id=TK-26-11-512A&as=ops', 'TK-26-11-512A']] };
+  var sel = 0;
+  var I_BOOK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>';
+  var I_X = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+  var I_CH = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg>';
+  var NOTE = ['回答是為提案寫好的範例，不是真的 AI；其他問題會照一般規則回答或說查不到', 'AI 只讀，不改任何資料，也不判定保固', '匈牙利文是 Claude 翻的，提案前要請懂的人看過', 'Dealer 問這題不會有這個回答（經銷商看不到內部指南）'];
+  var pill = document.createElement('button');
+  pill.type = 'button'; pill.className = 'gd-pill'; pill.setAttribute('aria-expanded', 'false'); pill.setAttribute('aria-controls', 'gdCard');
+  pill.innerHTML = '<span class="sp-ptag">Prototype</span>' + I_BOOK + 'AI 流程演練';
+  var card = document.createElement('section');
+  card.className = 'gd-card'; card.id = 'gdCard'; card.hidden = true; card.setAttribute('aria-labelledby', 'gdT');
+  card.innerHTML = '<div class="gd-h"><b id="gdT"><span class="sp-ptag">Prototype</span>AI 助理：後花鼓維修</b><button type="button" class="sp-x" data-gd="close" aria-label="關閉流程演練">' + I_X + '</button></div>' +
+    '<div class="gd-b"><p>維修人員問 AI 怎麼修，AI 用公告、指南、Service BOM 和庫存回答，每一句都附來源。</p>' +
+    '<div><div class="gd-k">流程</div><ol class="gd-flow" id="gdFlow"></ol></div><div id="gdDo"></div>' +
+    '<div class="gd-q"><button type="button" class="gd-qh" data-gd="note" aria-expanded="false" aria-controls="gdN">' + I_CH + '展示時要知道<i>' + NOTE.length + '</i></button><ul class="gd-note" id="gdN" hidden>' + NOTE.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
+  var bar = document.createElement('div'); bar.className = 'gd-bar';
+  var hideB = document.createElement('button'); hideB.type = 'button'; hideB.className = 'gd-hide'; hideB.setAttribute('aria-label', 'Hide guide. Press G or reload to bring it back'); hideB.setAttribute('data-tip', 'Hide guide · press G to show');
+  hideB.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+  bar.appendChild(pill); bar.appendChild(hideB); document.body.appendChild(bar); document.body.appendChild(card);
+  hideB.addEventListener('click', function () { bar.hidden = true; });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey && bar.hidden && !(e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'))) bar.hidden = false; });
+  function draw() {
+    document.getElementById('gdFlow').innerHTML = STEPS.map(function (s, i) {
+      return '<li class="gd-s' + (i === sel ? ' me' : '') + '"><button type="button" class="gd-step" data-step="' + i + '" aria-label="' + esc(s[0] + '：' + s[1]) + '"><i>' + (i + 1) + '</i><span>' + esc(s[0]) + '</span><small>' + esc(s[1]) + '</small></button></li>' +
+        (SUB[i] ? '<li class="gd-sub"><div class="gd-ends" style="grid-template-columns:repeat(' + SUB[i].length + ',minmax(0,1fr))">' + SUB[i].map(function (x, j) { return '<button type="button" class="gd-eb" data-sub="' + i + ':' + j + '"><span>' + esc(x[1]) + '</span></button>'; }).join('') + '</div></li>' : '');
+    }).join('');
+    document.getElementById('gdDo').innerHTML = '<div class="gd-k">這一步：' + esc(STEPS[sel][0]) + '</div><ul class="gd-do">' + STEPS[sel][2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+  function show(on, focus) { card.hidden = !on; pill.setAttribute('aria-expanded', String(on)); if (focus) (on ? card.querySelector('[data-gd="close"]') : pill).focus(); }
+  /* the step that needs a role switch reloads with ?as=ops&ask=…, which nav.js already opens in the AI panel */
+  function run(i) {
+    sel = i; draw();
+    if (i === 0) { if (OK.indexOf(N.getRole()) < 0) { sessionStorage.setItem('sp-aiguide-open', '0'); location.href = 'home.html?as=ops&ask=' + encodeURIComponent(HUB); return; } N.askAI(HUB); }
+    if (i === 1) N.askAI('G7GF06144');
+  }
+  pill.addEventListener('click', function () { show(true, true); });
+  card.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); show(false, true); } });
+  card.addEventListener('click', function (e) {
+    var st = e.target.closest('[data-step]'); if (st) { run(+st.getAttribute('data-step')); return; }
+    var sb = e.target.closest('[data-sub]'); if (sb) { var p = sb.getAttribute('data-sub').split(':'), i = +p[0], x = SUB[i][+p[1]]; sel = i; draw(); if (i === 3) N.askAI(x[0]); else location.href = x[0]; return; }
+    var b = e.target.closest('[data-gd]'); if (!b) return;
+    var a = b.getAttribute('data-gd');
+    if (a === 'close') { show(false, true); return; }
+    if (a === 'note') { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(o)); document.getElementById('gdN').hidden = !o; }
+  });
+  var back = sessionStorage.getItem('sp-aiguide-open'); if (back !== null) { sessionStorage.removeItem('sp-aiguide-open'); sel = +back; show(true); }
+  draw();
+})();
 </script>
 </body>
 </html>

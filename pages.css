@@ -350,3 +350,18 @@ input[type=checkbox]:disabled{opacity:.55;cursor:not-allowed}
 /* 2026-12-09 no reviewer yet: dashed grey circle, muted text */
 .sp-person.none i{background:none;border:1px dashed var(--line-hover);color:var(--ink-faint, var(--ink-muted))}
 .sp-person.none b{color:var(--ink-muted)}
+
+/* ===== 2026-12-15 Match the Service Management DS (review/report.html, Candace 「照 DS 全部改」). Rollback: delete this block and the 'sm' line in pages.js dialog(). ===== */
+.sp-btn{height:40px} /* Button README:7 — 40px */
+.sp-tr .sp-btn{height:36px} /* exception: toolbar button in the same row as the 36px search box */
+.sp-in,.ns-btn.sp-in{height:38px;border-radius:var(--radius-md)} /* TextField README:5, Dropdown README:7 — form fields 38px, radius-md. Filter and toolbar dropdowns opt back to 36px/radius-sm on their page. */
+.sp-tag{line-height:18px} /* Tag README:5 — 18px high */
+.sp-err{font-size:var(--text-xs)} /* README:89 — error text 12px */
+.sp-ptitle h1 .sp-tn{min-width:22px;height:20px;margin-left:8px;padding:0 7px;font-size:var(--text-xs)} /* README:70 — same grey count as SM .tk-gn (12px, 20px) */
+/* Dialog README:5 — 640px wide, 660px or viewport − 48px high, 12px corners. One-sentence confirms (.sm, set in pages.js) follow SM's Delete draft?: 440px, 16px title, height follows content. */
+.sp-dlg-c{width:min(640px,100%);height:min(660px,calc(100vh - 48px));max-height:none;border-radius:var(--radius-lg)}
+.sp-dlg-b{flex:1 1 auto;align-content:start}
+.sp-dlg-c.sm{width:min(440px,100%);height:auto;max-height:calc(100vh - 48px)}
+.sp-dlg-c.sm .sp-dlg-h h2{font-size:var(--text-lg)}
+@media (max-width:770px){.sp-dlg-c,.sp-dlg-c.sm{width:100%;height:auto;max-height:92vh;border-radius:var(--radius-sheet) var(--radius-sheet) 0 0}} /* phone stays a bottom sheet */
+/* ===== end 2026-12-15 DS match ===== */
