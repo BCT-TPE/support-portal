@@ -1333,6 +1333,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     { id: 'TQ-2026', prod: ['All models'], t: 'Torque values 2026', type: 'Guide', det: '2026', rev: '1', lang: 'Hungarian', st: 'In review', at: 'Nov 18, 2026', access: 'Everyone' /* 2026-12-09 was Draft: upload now goes straight to review */ },
     { id: 'GD-0150', prod: ['All models'], t: 'Hydraulic brake bleeding', type: 'Guide', det: '2025', rev: '4', lang: 'English', st: 'Withdrawn', at: 'Sep 30, 2026', access: 'Everyone', eff: 'May 12, 2026', withdrawn: 'Wrong torque value for the caliper bolts.', wby: 'Anna Kovács', wat: 'Sep 30, 2026' }
   ];
+  window.SP_DOCS = D; /* 12/15 the document reader (end of file) reads the same list */
   /* 2026-12-09 Applies to = picked models, then the optional detail: "TCR, Defy · 2024–2025". The detail never replaces the models. */
   var mText = function (pk, det) { return pk.join(', ') + (det ? ' · ' + det : ''); };
   D.forEach(function (d) { d.models = mText(d.prod, d.det); });
@@ -1424,7 +1425,8 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   var I_STORE = /* store icon, copied from Service Management (STORE_IC) */ '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"></path><path d="M3 4h18l-1.5 6h-15z"></path><path d="M10 20v-5h4v5"></path></svg>';
   var I_CHEV = '<svg class="sp-lchev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
   var I_ARR = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
-  var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  var I_PANEL = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>';
+var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   var I_SORT = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="u" d="m7 10 5-5 5 5"></path><path class="d" d="m7 14 5 5 5-5"></path></svg>';
   /* Values a filter offers: only what this role can see. One value only = no filter (nothing to choose). */
   function values(k, all) { var v = []; all.forEach(function (d) { fv(d, k).forEach(function (x) { if (v.indexOf(x) < 0) v.push(x); }); }); if (k === 'prod') return v.filter(function (x) { return x !== 'All models'; }).sort(); if (k === 'owner' && S.role() === 'content') { v.sort(); var mi = v.indexOf(ME); if (mi > 0) { v.splice(mi, 1); v.unshift(ME); } return v; } /* 2026-12-10 Content owner: own name first, with (you) (Candace) */ return k === 'st' ? ST_ORDER.filter(function (x) { return v.indexOf(x) > -1; }) : v.sort(); }
@@ -1560,7 +1562,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
       /* dealers have no Revisions list (Q22), so their line keeps the revision number */
       sub: d.id + (r === 'dealer' ? ' · Rev ' + d.rev : '') + ' · ' + d.type, subR: r !== 'dealer' ? S.personSm(d.owner, 'Owner') : '' /* 2026-12-09 the owner is the whole document's, so it sits in the header */, body:
       /* Revisions, newest first, staff only; shown even with one revision so the place never changes. First 5, then Show all. Picking one shows it in this panel. */
-      (r === 'dealer' ? '' : /* 2026-12-09 Show all keeps the box the height of 5 rows and scrolls inside it, so what is below never moves */ (function () { var all = cur.revAll === d.id + '|' + d.models || it.revs.indexOf(d) >= 5; return '<div class="dc-revs"><div class="dc-rh">Revisions</div><ul' + (all && it.revs.length > 5 ? ' class="dc-all"' : '') + '>' + it.revs.map(function (x, i) { var on = x === d; return '<li><button type="button" class="dc-rv' + (on ? ' on' : '') + '" data-rev="' + key(x) + '"' + (on ? ' aria-current="true"' : '') + '><b>Rev ' + esc(x.rev) + '</b><span><span class="sp-tag ' + TAG[x.st] + '">' + esc(x.st) + '</span></span><span class="dc-rd">' + esc(x.at) + '</span><span class="dc-rc">' + esc(x.changes || '') + '</span></button>' + '<button type="button" class="icon" data-dc="openpdf" data-tip="' + (x.link ? 'Open where it is kept' : 'Open PDF') + '" aria-label="' + (x.link ? 'Open where it is kept' : 'Open PDF') + ', Rev ' + esc(x.rev) + '">' + I_EXT + '</button></li>'; }).filter(function (h, i) { return all || i < 5; }).join('') + '</ul>' + (!all && it.revs.length > 5 ? '<button type="button" class="sp-more" data-dc="revall">Show all ' + it.revs.length + ' revisions</button>' : '') + '</div>'; })()) +
+      (r === 'dealer' ? '' : /* 2026-12-09 Show all keeps the box the height of 5 rows and scrolls inside it, so what is below never moves */ (function () { var all = cur.revAll === d.id + '|' + d.models || it.revs.indexOf(d) >= 5; return '<div class="dc-revs"><div class="dc-rh">Revisions</div><ul' + (all && it.revs.length > 5 ? ' class="dc-all"' : '') + '>' + it.revs.map(function (x, i) { var on = x === d; return '<li><button type="button" class="dc-rv' + (on ? ' on' : '') + '" data-rev="' + key(x) + '"' + (on ? ' aria-current="true"' : '') + '><b>Rev ' + esc(x.rev) + '</b><span><span class="sp-tag ' + TAG[x.st] + '">' + esc(x.st) + '</span></span><span class="dc-rd">' + esc(x.at) + '</span><span class="dc-rc">' + esc(x.changes || '') + '</span></button>' + '<button type="button" class="icon" data-dc="openpdf" data-read="' + (x.link ? '' : esc(x.id + '|' + x.rev)) + '" data-tip="' + (x.link ? 'Open where it is kept' : 'Open this revision') + '" aria-label="' + (x.link ? 'Open where it is kept' : 'Open') + ', Rev ' + esc(x.rev) + '">' + I_EXT + '</button></li>'; }).filter(function (h, i) { return all || i < 5; }).join('') + '</ul>' + (!all && it.revs.length > 5 ? '<button type="button" class="sp-more" data-dc="revall">Show all ' + it.revs.length + ' revisions</button>' : '') + '</div>'; })()) +
       /* notes about the picked revision, right under Revisions */
       (function () { /* 2026-12-08 Superseded: replaced by a newer revision for the same models. Published with a newer line for other models: say why both are published. */
         var nw = D.filter(function (x) { return x.id === d.id && +x.rev > +d.rev && x.st === 'Published'; });
@@ -1582,6 +1584,14 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   }
 
   var paneWas = false;
+  /* 12/15 Candace: the document reader (end of file) shows this same panel as its right column, for the revision it opens.
+     Returns the panel HTML and the revisions the role can see, or null when the role cannot see this document in the list. */
+  window.SP_DOC_PANE = function (id, rev) {
+    var r = S.role(), it = lines().filter(function (l) { return l.revs.some(function (x) { return x.id === id && String(x.rev) === String(rev); }); })[0];
+    if (!it) return null;
+    var d = it.revs.filter(function (x) { return String(x.rev) === String(rev); })[0];
+    return { html: docPane(it, d, r, false), revs: r === 'dealer' ? [] : it.revs.map(function (x) { return { rev: x.rev, st: x.st }; }) };
+  };
   /* 2026-12-09 Compared with Rev N (Candace): on a revision waiting for review or returned, the fields that differ from the revision it replaces, old struck through, then new.
      Nothing changed = no block. Type is not compared: a new revision keeps its type (the number starts with it). */
   function compared(d, staff) {
@@ -1655,7 +1665,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
       /* the panel opens on the revision this role acts on (Approver: In review, Content owner: Draft), otherwise on the row's revision */
       var nd = needOf(it), go = nd || h, dot = nd && (rd ? seen.indexOf(key(nd)) < 0 : W && !W.isRead(key(nd))), pn = pins.indexOf(lk(it)) > -1, ix = list.indexOf(it);
       var PINB = '<button type="button" class="icon dc-pin' + (pn ? ' on' : '') + '" data-dc="pin" data-l="' + esc(lk(it)) + '" aria-pressed="' + pn + '" data-tip="' + (pn ? 'Unpin' : 'Pin to top') + '" aria-label="' + (pn ? 'Unpin ' : 'Pin to top: ') + esc(h.t) + '">' + I_PIN + '</button>';
-      return '<tr class="dc-row' + (pn && ix === pinN - 1 && ix < list.length - 1 ? ' dc-pinlast' : '') + '" data-k="' + key(go) + '" data-revs="' + it.revs.map(key).join(' ') + '"' + (r === 'dealer' ? /* 2026-12-10 dealers: no panel and the row itself does nothing; only the open icon opens the PDF (Candace) */ '' : ' aria-expanded="' + open + '"') + (open ? ' aria-controls="dcPane"' : '') + (r === 'dealer' ? '' : ' tabindex="0"') + '><td class="dc-t"><div class="dc-tc">' + PINB + TICON(h.type, dot) + '<div>' + /* 2026-12-09 number on top, title below (Candace) */ '<span>' + esc(h.id) + (h.noText ? ' · <i class="dc-nt">Text not searchable</i>' : '') + '</span><b>' + esc(h.t) + '</b></div><button type="button" class="icon" data-dc="openpdf" data-tip="' + (h.link ? 'Open where it is kept' : 'Open PDF') + '" aria-label="' + (h.link ? 'Open where it is kept: ' : 'Open PDF: ') + esc(h.t) + ' Rev ' + esc(h.rev) + '">' + I_EXT + '</button></div></td>' + /* 2026-12-09 column order (Candace): Document, Revision, Status, Type, Applies to, Language, Effective, Updated */ '<td class="dc-rvc">Rev ' + esc(h.rev) + (RECENT(h) ? '<span class="dc-rn">' + (h.rev === '1' ? 'New' : 'Updated') + '</span>' : '') + '</td>' + (rd ? '' : '<td><span class="dc-sts"><span class="sp-tag ' + TAG[h.st] + '">' + esc(h.st) + '</span>' + (it.pend ? '<span class="sp-tag ' + TAG[it.pend.st] + '">Rev ' + esc(it.pend.rev) + ' ' + esc(it.pend.st) + '</span>' : '') + '</span></td>') + '<td>' + esc(h.type) + '</td><td>' + esc(h.models) + '</td><td>' + esc(h.lang) + '</td><td style="white-space:nowrap">' + (h.eff ? esc(h.eff) : '<span class="dc-none">—</span>') + '</td>' + (rd ? '' : '<td style="white-space:nowrap">' + esc(it.last.at) + '</td>') + '</tr>';
+      return '<tr class="dc-row' + (pn && ix === pinN - 1 && ix < list.length - 1 ? ' dc-pinlast' : '') + '" data-k="' + key(go) + '" data-revs="' + it.revs.map(key).join(' ') + '"' + (r === 'dealer' ? /* 2026-12-10 dealers: no panel and the row itself does nothing; only the open icon opens the PDF (Candace) */ '' : ' aria-expanded="' + open + '"') + (open ? ' aria-controls="dcPane"' : '') + (r === 'dealer' ? '' : ' tabindex="0"') + '><td class="dc-t"><div class="dc-tc">' + PINB + TICON(h.type, dot) + '<div>' + /* 2026-12-09 number on top, title below (Candace) */ '<span>' + esc(h.id) + (h.noText ? ' · <i class="dc-nt">Text not searchable</i>' : '') + '</span><b>' + esc(h.t) + '</b></div>' + (S.role() === 'dealer' ? '' : /* 12/15 Candace: the row opens the document; this button opens the Details panel beside the list */ '<button type="button" class="icon dc-det" data-dc="details" data-tip="Details" aria-label="Details: ' + esc(h.t) + '">' + I_PANEL + '</button>') + '</div></td>' + /* 2026-12-09 column order (Candace): Document, Revision, Status, Type, Applies to, Language, Effective, Updated */ '<td class="dc-rvc">Rev ' + esc(h.rev) + (RECENT(h) ? '<span class="dc-rn">' + (h.rev === '1' ? 'New' : 'Updated') + '</span>' : '') + '</td>' + (rd ? '' : '<td><span class="dc-sts"><span class="sp-tag ' + TAG[h.st] + '">' + esc(h.st) + '</span>' + (it.pend ? '<span class="sp-tag ' + TAG[it.pend.st] + '">Rev ' + esc(it.pend.rev) + ' ' + esc(it.pend.st) + '</span>' : '') + '</span></td>') + '<td>' + esc(h.type) + '</td><td>' + esc(h.models) + '</td><td>' + esc(h.lang) + '</td><td style="white-space:nowrap">' + (h.eff ? esc(h.eff) : '<span class="dc-none">—</span>') + '</td>' + (rd ? '' : '<td style="white-space:nowrap">' + esc(it.last.at) + '</td>') + '</tr>';
     }).join('');
     var sel = all.filter(function (it) { return it.revs.some(function (x) { return key(x) === cur.open; }); })[0];
     if (!sel) cur.open = null;
@@ -1685,7 +1695,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   var find = function (k) { return D.filter(function (d) { return key(d) === k; })[0]; };
   var field = function (id, label, input) { return '<div class="sp-f"><label id="' + id + '-l" for="' + id + '">' + label + ' <i>*</i></label>' + input + '<div class="sp-err"></div></div>'; };
   document.addEventListener('click', function (e) {
-    var t = e.target; if (!t.closest('#dc') && !t.closest('#spActs')) return;
+    var t = e.target; if (!t.closest('#dc') && !t.closest('#spActs') && !t.closest('.rd-side .sp-pane-ft')) return; /* 12/15 the reader's right column has the same action bar */
     if (t.closest('[data-pane-x]')) { var was = cur.open; cur.open = null; render(); var br = was && document.querySelector('.dc-row[data-revs~="' + was + '"]'); if (br) br.focus({ focusVisible: false }); return; }
     var tab = t.closest('[data-tab]'); if (tab) { cur.tab = tab.getAttribute('data-tab'); cur.open = null; render(); return; }
     var fb = t.closest('[data-fl]'); if (fb) { var fk = fb.getAttribute('data-fl'); if (fm.k === fk) fmClose(true); else fmOpen(fk); return; }
@@ -1695,7 +1705,12 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     var lt = t.closest('[data-dc-lt]'); if (lt) { cur.lt = lt.getAttribute('data-dc-lt'); var box = lt.closest('.dc-lists'); [].forEach.call(box.querySelectorAll('[data-dc-lt]'), function (b) { var y = b === lt; b.setAttribute('aria-selected', y); if (y) b.removeAttribute('tabindex'); else b.setAttribute('tabindex', '-1'); }); [].forEach.call(box.querySelectorAll('.dc-ls'), function (p) { p.hidden = p.getAttribute('data-ls') !== cur.lt; }); return; }
     if (t.closest('[data-dc="revall"]')) { var rb = t.closest('.dc-revs'), ru = rb.querySelector('ul'); cur.revH = rb.getBoundingClientRect().bottom - ru.getBoundingClientRect().top - 4 /* rows + the Show all line: the open box takes exactly this height */; var ok = D.filter(function (x) { return key(x) === cur.open; })[0]; cur.revAll = ok ? ok.id + '|' + ok.models : null; render(); return; }
     var rv = t.closest('[data-rev]'); if (rv) { cur.open = rv.getAttribute('data-rev'); render(); var nb2 = document.querySelector('#dc [data-rev="' + cur.open + '"]'); if (nb2) nb2.focus({ focusVisible: false }); return; }
-    if (!a) { var row = t.closest('.dc-row'); if (row && S.role() === 'dealer') return; if (row) { cur.open = row.getAttribute('aria-expanded') === 'true' ? null : row.getAttribute('data-k'); render(); if (cur.open && innerWidth <= 1200) { var px = document.querySelector('#dcPane .sp-x'); if (px) px.focus({ focusVisible: false }); } } return; }
+    /* 12/15 Candace: like the Claims list, a row opens the next level: the document reader at the revision the row shows.
+       A document kept as a link opens that link. The Details button (below) opens the panel instead. */
+    if (!a) { var row = t.closest('.dc-row'); if (row) { var rk2 = row.getAttribute('data-k'), rd = find(rk2); if (S.role() !== 'content' && S.role() !== 'admin' && S.role() !== 'approver') see(rk2);
+      if (rd && rd.link) { window.open(rd.link, '_blank', 'noopener'); setTimeout(render, 0); return; }
+      if (rd) location.href = 'docs.html?read=' + encodeURIComponent(rd.id) + '&rev=' + encodeURIComponent(rd.rev); } return; }
+    if (a.getAttribute('data-dc') === 'details') { var drow = a.closest('.dc-row'); cur.open = drow.getAttribute('aria-expanded') === 'true' ? null : drow.getAttribute('data-k'); render(); if (cur.open && innerWidth <= 1200) { var px = document.querySelector('#dcPane .sp-x'); if (px) px.focus({ focusVisible: false }); } else { var db = document.querySelector('#dc .dc-row[data-k="' + drow.getAttribute('data-k') + '"] .dc-det'); if (db) db.focus({ focusVisible: false }); } return; }
     var act = a.getAttribute('data-dc'), d = find(a.getAttribute('data-k'));
     if (act === 'need') { cur.need = !cur.need; cur.tab = 'all'; render(); var nb = document.querySelector('#dc [data-dc="need"]'); if (nb) nb.focus({ focusVisible: false }); }
     if (act === 'clear') { cur.need = false; cur.q = ''; cur.st = []; cur.lang = []; cur.prod = []; cur.type = []; cur.owner = []; cur.eff = { d: 0, from: '', to: '' }; render(); }
@@ -1703,7 +1718,9 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
       if (was2 > -1) pins.splice(was2, 1); else pins.unshift(pl); /* 2026-12-10 no toasts for pins and no limit (Candace): the pin turning blue and the row moving up are the feedback */
       sv(PINK, pins); render(); var pb = document.querySelector('#dc [data-dc="pin"][data-l="' + pl + '"]'); if (pb) pb.focus(); return; }
     if (act === 'openpdf' && S.role() !== 'content' && S.role() !== 'admin' && S.role() !== 'approver') { var orow = a.closest('.dc-row'); if (orow) { see(orow.getAttribute('data-k')); setTimeout(render, 0); } }
-    if (act === 'openpdf') S.toast('Files are not part of the prototype. The viewer opens the PDF at this revision.');
+    /* 12/15 Candace: Open PDF opens that revision in the document reader (docs.html?read=&rev=), the same viewer the
+       assistant's sources use. A document kept as a link still says so. */
+    if (act === 'openpdf') { var rk = (a.getAttribute('data-read') || '').split('|'); if (rk[1]) { location.href = 'docs.html?read=' + encodeURIComponent(rk[0]) + '&rev=' + encodeURIComponent(rk[1]); return; } S.toast('Opens where the document is kept. Not part of the prototype.'); }
     if (act === 'send') { d.st = 'In review'; delete d.returned; render(); S.toast(d.id + ' Rev ' + d.rev + ' sent for review.', 'ok'); }
     if (act === 'publish') S.dialog({ title: 'Publish ' + d.id + ' Rev ' + d.rev, ok: 'Publish', body: '<p style="margin:0">' + esc(d.t) + ' · ' + esc(d.models) + '</p>', onOk: function () { D.forEach(function (x) { if (x.id === d.id && x.st === 'Published' && x.models === d.models) x.st = 'Superseded'; }); d.st = 'Published'; d.eff = 'Nov 19, 2026'; d.rv = REVIEWER; d.rvAt = 'Nov 19, 2026'; render(); S.toast(d.id + ' Rev ' + d.rev + ' published.', 'ok'); } });
     if (act === 'return') S.dialog({ title: 'Return ' + d.id + ' Rev ' + d.rev, ok: 'Return', body: field('dcR', 'Reason', '<textarea class="sp-in" id="dcR" placeholder="What needs to change"></textarea>'), onOk: function (dl) { if (!S.need(dl, '#dcR', 'Write a reason.')) return false; d.st = 'Returned'; d.returned = dl.querySelector('#dcR').value.trim(); d.rv = REVIEWER; d.rvAt = 'Nov 19, 2026'; render(); S.toast(d.id + ' Rev ' + d.rev + ' returned to the content owner.', 'ok'); } });
@@ -2912,7 +2929,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     note.querySelector('.mi-note-v').addEventListener('click', function () { closeNote(); go({ id: LIVE[0], who: LIVE[1], phase: LIVE[2] }); });
     later();
   }
-  setTimeout(notify, 8000);
+  /* 12/15 Candace: the new-message card does not pop up by itself for now. Put back: setTimeout(notify, 8000); */
 
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
@@ -3143,6 +3160,239 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   show(askDrafts || start === 'drafts');
 })();
 /* wc-drafts:end */
+</script>
+<!-- 2026-12-15 Document reader (docs.html?read=GD-0207&at=4). Stands for the Vins document viewer: the assistant's sources
+     open here at the cited page, with the cited sentence marked and the cited figure framed. The list page is hidden in this mode.
+     Page text, figures, torque values and video chapters are made up. Delete this block to roll back.
+     Backup: scratchpad/bak-1208f/docs.html.before-reader -->
+<style>
+.rd{padding:0 var(--gutter,28px) 48px;font-family:var(--font-sans);color:var(--ink-strong)}
+.rd-crumb{display:flex;align-items:center;gap:6px;padding:20px 0 8px;font-size:var(--text-sm);color:var(--ink-muted)}
+.rd-crumb a{color:var(--brand-text);font-weight:600;text-decoration:none}.rd-crumb a:hover{text-decoration:underline}
+.rd-h{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 24px;padding-bottom:16px}
+.rd-h h1{flex:1 1 360px;margin:0;font-size:var(--text-2xl);font-weight:500;line-height:1.3;color:var(--ink)}
+.rd-h h1 .rd-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:24px;margin-top:2px;font-size:var(--text-sm);font-weight:500;color:var(--ink-muted)}
+.rd-use{padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--brand-text);cursor:pointer}.rd-use:hover{text-decoration:underline}
+.rd-h .acts{display:flex;gap:8px}
+.rd-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:inherit;font-size:var(--text-md);font-weight:500;color:var(--ink-strong);text-decoration:none;cursor:pointer}
+.rd-btn:hover{background:var(--surface-hover)}
+.rd-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:16px;font-size:var(--text-sm);color:var(--ink-body)}
+.rd-meta b{font-weight:600;color:var(--ink-muted);margin-right:4px}
+.rd-body{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:start}
+/* 12/15 Candace: right column = the Documents panel for this revision (no title, no X, no action bar). Only when the page is
+   wide enough (1180px of content: no assistant panel, 1201+); otherwise it folds into the line of details under the title. */
+.rd{container-type:inline-size}
+.rd-side{display:none}
+.rd-rev{display:inline-flex;align-items:center;gap:6px}.rd-rev select{height:30px;padding:0 28px 0 10px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:inherit;font-size:var(--text-sm);color:var(--ink-strong)}
+@container (min-width:1180px){
+  .rd.has-side .rd-body{grid-template-columns:168px minmax(0,1fr) 400px}
+  .rd.has-side .rd-side{display:block;position:sticky;top:calc(var(--sp-ai-top,64px) + 16px)}
+  .rd.has-side .rd-meta{display:none}
+  .rd.has-side .rd-pages{max-width:none} /* 12/15 Candace: the three columns sit 24px apart */
+}
+.rd-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.rd-info dl:first-child{grid-column:1/-1}
+.rd-side .sp-scrim,.rd-side .sp-pane-h,.rd-side [data-dc="openpdf"]{display:none!important} /* 12/15 Candace: in the reader a revision row already switches, so no open icon */
+.rd-side .sp-pane{position:static!important;width:auto!important;height:100%!important;max-height:none!important;border:1px solid var(--line-card)!important;border-radius:var(--radius-lg)!important;box-shadow:var(--shadow-card)!important;animation:none!important;display:flex;flex-direction:column}
+.rd-side .sp-pane-b{padding:16px 20px 20px;overflow:auto}.rd-side .sp-pane{overflow:hidden}
+.rd-nav{position:sticky;top:calc(var(--sp-ai-top,64px) + 16px);display:grid;gap:2px;padding:8px;border:1px solid var(--line-card);border-radius:var(--radius-lg);background:var(--surface)}
+.rd-nav b{padding:4px 10px 6px;font-size:var(--text-xs);font-weight:600;color:var(--ink-muted)}
+.rd-nav button{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:0;border-radius:var(--radius-sm);background:none;font:inherit;font-size:var(--text-sm);color:var(--ink-body);text-align:left;cursor:pointer}
+.rd-nav button:hover{background:var(--surface-hover)}
+.rd-nav button[aria-current="true"]{background:var(--surface-active);color:var(--brand-text);font-weight:600}
+.rd-nav button i{margin-left:auto;width:7px;height:7px;border-radius:var(--radius-round);background:var(--brand)}
+.rd-pages{display:grid;gap:16px;max-width:760px}
+.rd-sheet{scroll-margin-top:calc(var(--sp-ai-top,64px) + 16px);background:var(--surface);border:1px solid var(--line-card);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:20px 24px 24px;font-size:var(--text-md);line-height:1.6;color:var(--ink-body)}
+.rd-sheet .pm{display:flex;justify-content:space-between;margin-bottom:8px;font-size:var(--text-xs);color:var(--ink-faint)}
+.rd-sheet h2{margin:0 0 10px;font-size:var(--text-xl);font-weight:600;color:var(--ink-strong)}
+.rd-sheet p{margin:0 0 10px}.rd-sheet ol,.rd-sheet ul{margin:0 0 10px;padding-left:20px}
+.rd-sheet table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:var(--text-sm)}
+.rd-sheet th,.rd-sheet td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line-row)}
+.rd-sheet th{color:var(--ink-muted);font-weight:600;background:var(--surface-muted)}
+.rd-sk{display:none}
+.rd.loading .rd-sk{display:grid}.rd.loading .rd-sheet,.rd.loading .rd-nav button{display:none}
+.rd-sk.sheet{gap:12px;background:var(--surface);border:1px solid var(--line-card);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:20px 24px 24px}
+.rd-sk.nav{gap:14px;padding:8px 10px}
+.rd-sheet > :last-child,.rd-sheet > :last-child > :last-child{margin-bottom:0} /* 12/15 Candace: less empty space; the card's padding is the only bottom space */
+.rd-warn{padding:10px 14px;border-radius:var(--radius-md);background:var(--warn-bg);color:var(--warn-text);font-size:var(--text-sm)}
+.rd-fig{margin:14px 0;border:1px solid var(--line-card);border-radius:var(--radius-md);overflow:hidden}
+.rd-fig .im{display:flex;align-items:center;justify-content:center;height:220px;background:var(--surface-muted)}
+.rd-fig .pw{position:relative;display:inline-block}
+.rd-fig img{display:block;max-height:196px;max-width:100%;mix-blend-mode:multiply}
+.rd-fig .pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:var(--radius-round);background:var(--brand);color:var(--surface);font-size:var(--text-xs);font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--surface)}
+.rd-fig figcaption{padding:8px 12px;font-size:var(--text-sm);color:var(--ink-muted);border-top:1px solid var(--line-row)}
+.rd-fig figcaption b{color:var(--ink-body)}
+/* What the assistant cited: sentence on a light blue mark, figure in a blue frame, with a small label. */
+/* 12/15 Candace: every place the assistant cites uses one look, a very light blue with a thin blue line */
+.rd-sheet .c.on{background:var(--surface-selected);box-shadow:0 0 0 6px var(--surface-selected),0 0 0 7px var(--brand-line-soft);border-radius:var(--radius-xs)}
+.rd-sheet li.c.on{position:relative;z-index:0;background:none;box-shadow:none}
+.rd-sheet li.c.on::before{content:'';position:absolute;z-index:-1;inset:-6px -6px -6px -30px;background:var(--surface-selected);border:1px solid var(--brand-line-soft);border-radius:var(--radius-xs)}/* the frame reaches left so the step number sits inside it */ /* 12/15 Candace: light blue, same as Service BOM */
+.rd-fig.c.on{background:var(--surface-selected);box-shadow:0 0 0 1px var(--brand-line-soft);border-radius:var(--radius-md)}
+.rd-tag{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:0 8px;height:22px;border:1px solid var(--brand-line-soft);border-radius:var(--radius-pill);background:var(--surface-selected);color:var(--brand-text);font-size:var(--text-xs);font-weight:600;box-sizing:border-box}
+.rd-tag img{width:16px;height:16px}
+.rd-vid{background:var(--ink);color:var(--surface);border-radius:var(--radius-md);overflow:hidden}
+.rd-vid .vf{position:relative;height:300px;padding-top:36px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.rd-vid .vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.35}
+.rd-vid .play{position:relative;width:56px;height:56px;border:0;border-radius:var(--radius-round);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rd-vid .chap{position:absolute;left:12px;top:12px;padding:2px 8px;border-radius:var(--radius-xs);background:rgba(0,0,0,.55);font-size:var(--text-sm);font-weight:600}
+.rd-vid .bar{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:var(--text-xs)}
+.rd-vid .tl{position:relative;flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.rd-vid .tl i{position:absolute;top:-2px;height:8px;border-radius:4px;background:var(--brand-line)}
+.rd-ch{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:2px}
+.rd-ch button{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;width:100%;padding:8px 10px;border:0;border-radius:var(--radius-sm);background:none;font:inherit;font-size:var(--text-sm);color:var(--ink-body);text-align:left;cursor:pointer}
+.rd-ch button:hover{background:var(--surface-hover)}
+.rd-ch button span{color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.rd-ch button[aria-current="true"]{background:var(--surface-active);color:var(--brand-text);font-weight:600}
+.rd-ch li.c.on button{background:var(--surface-selected);box-shadow:inset 0 0 0 1px var(--brand-line-soft)}
+/* 12/15 Candace: on desktop only the pages scroll. Title, page list and the right column stay put. Cards all use radius-lg. */
+@media (min-width:1201px){
+  .rd{display:flex;flex-direction:column;height:calc(100vh - 64px);padding-bottom:16px;box-sizing:border-box}
+  .rd > *{flex:none}
+  .rd .rd-body{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .rd-nav{position:static;align-self:start}
+  .rd-pages{height:100%;overflow:auto;overscroll-behavior:contain;align-content:start;margin:0 -4px;padding:0 4px 4px}
+  .rd-sheet{scroll-margin-top:0}
+  .rd.has-side .rd-side{position:static;height:100%;min-height:0}
+}
+@media (max-width:770px){.rd{padding:0 16px 32px}.rd-body{grid-template-columns:1fr}.rd-nav{position:static;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}.rd-nav b{display:none}.rd-sheet{padding:20px}.rd-vid .vf{height:200px}}
+</style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('read'); if (!id) return;
+  var atQ = q.get('at'), at = atQ || '1', P = 'assets/parts/'; /* no at = opened from the list: page 1, nothing marked */
+  function fig(n, img, cap, pins, cite) { return '<figure class="rd-fig' + (cite ? ' c' : '') + '"><div class="im"><span class="pw"><img src="' + P + img + '" alt="">' + (pins || []).map(function (x, i) { return '<span class="pin" style="left:' + x[0] + '%;top:' + x[1] + '%">' + (i + 1) + '</span>'; }).join('') + '</span></div><figcaption><b>Figure ' + n + '</b> · ' + cap + '</figcaption></figure>'; }
+  var CH = [['00:00', 'Tools you need'], ['00:40', 'Remove the wheel and the cassette'], ['01:25', 'Remove the end caps and the freehub body'], ['02:14', 'Fit the new freehub body', 1], ['03:40', 'Replace the bearings'], ['04:50', 'Torque and final check']];
+  var DOCS = {
+    'GD-0207': {
+      t: 'Freehub service guide R29-R', kind: 'Guide', rev: 'Rev 3', date: 'Published Jun 02, 2026', lang: 'English', access: 'Internal only',
+      applies: 'Defy Advanced 3 2021, Trance X 29 2 2026 · bikes with the R29-R rear hub',
+      pages: [
+        '<h2>Freehub service guide R29-R</h2><p>For Giant service staff. This guide covers removing and fitting the freehub body and the bearings of the R29-R rear hub.</p><table><tr><th>Section</th><th>Page</th></tr><tr><td>1 Safety and tools</td><td>2</td></tr><tr><td>2 Before you start</td><td>3</td></tr><tr><td>3 Remove the freehub body</td><td>4</td></tr><tr><td>4 Fit the new freehub body</td><td>5</td></tr><tr><td>5 Check and test · Parts</td><td>6</td></tr></table>',
+        '<h2>1 Safety and tools</h2><p class="rd-warn">Do not use solvent on the hub seals. It removes the grease that keeps water out.</p><p>Tools: chain whip, lockring tool, 5 mm and 10 mm hex keys, torque wrench, light waterproof grease.</p><table><tr><th>Part</th><th>Torque</th></tr><tr><td>End caps</td><td>15 N·m</td></tr><tr><td>Cassette lockring</td><td>40 N·m</td></tr><tr><td>Disc rotor bolts</td><td>4 N·m</td></tr></table>',
+        '<h2>2 Before you start</h2><p>Read the whole procedure first. Work on a clean bench.</p><p class="c">Remove the rear wheel. Hold the cassette with a chain whip and undo the lockring. Lift the cassette off as one piece.</p>' + fig(2, '1520-r29r-0001.webp', 'R29-R rear hub with the cassette removed.') + '<p>Put the cassette aside in the order it came off.</p>',
+        '<h2>3 Remove the freehub body</h2><ol><li>Pull off both end caps by hand.</li><li class="c">Pull the freehub body straight off the axle. Do not twist it. Keep the pawl springs.</li></ol>' + fig(4, '152a-11sp12-01.webp', 'Pull the freehub body straight off (1). Keep the pawl springs (2).', [[18, 42], [80, 58]], 1) + '<p>Clean the ratchet ring with a dry cloth. If the teeth are rounded, replace the complete hub instead.</p>',
+        '<h2>4 Fit the new freehub body</h2><p>Grease the pawls lightly. Slide the freehub body on while pressing the pawls in.</p><p class="c">Fit the end caps and tighten to 15 N·m.</p>' + fig(5, '152c-acceso-02.webp', 'Bearing set R29-R. Press the bearings in evenly on the outer race.') + '<p>Video: chapter 4, 02:14–03:40, shows this step.</p>',
+        '<h2>5 Check and test</h2><p>Spin the wheel backwards: the freehub should click evenly with no grinding. Ride a short test with hard pedalling.</p><table><tr><th>Part number</th><th>Part</th><th>Qty</th></tr><tr><td>152A-11SP12-01</td><td>SHIMANO FREEHUB BODY FOR R29-R</td><td>1</td></tr><tr><td>152C-ACCESO-02</td><td>Bearing set R29-R</td><td>1</td></tr><tr><td>152A-1971BK-01</td><td>End Cap Left R29-R</td><td>1</td></tr><tr><td>152A-R29R12-01</td><td>R. Axle and End Cap Right R29-R</td><td>1</td></tr></table>'
+      ],
+      video: true
+    },
+    'SB-26-014': {
+      t: 'Rear hub R29-R: freehub skips under load', kind: 'Bulletin', rev: 'Rev 1', date: 'Published Oct 28, 2026', lang: 'English', access: 'Dealers and Giant staff',
+      applies: 'Defy Advanced 3 2021, Defy Advanced 2 2021',
+      pages: [
+        '<h2>Rear hub R29-R: freehub skips under load</h2><p>Applies to: Defy Advanced 3 2021, Defy Advanced 2 2021.</p><p class="c">Symptom: the freehub slips or skips when pedalling hard, often with a grinding noise. Cause: wear on the freehub pawls.</p><p>Action: replace the freehub body 152A-11SP12-01. Inspect the ratchet ring in the hub shell. If the teeth are rounded, replace the complete hub.</p><p class="cw">Warranty: this repair is covered for the bikes listed above.</p>',
+        '<h2>Claim handling</h2><p>Use problem type FR013-Loose. Add a photo of the pawls and the frame number.</p><p>Return the old freehub body with the claim for analysis. Quality reviews the returned parts every month.</p><table><tr><th>Part number</th><th>Part</th></tr><tr><td>152A-11SP12-01</td><td>SHIMANO FREEHUB BODY FOR R29-R</td></tr><tr><td>1520-R29R-0001</td><td>Rear hub R29-R (only if the ratchet ring is worn)</td></tr></table>'
+      ]
+    }
+  };
+  /* 12/15 Candace: every document opens here. SB-26-014 and GD-0207 have written pages; every other document gets
+     sample pages built from its list entry (type, title, models), made up for the prototype. */
+  var revQ = q.get('rev'), d;
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sample(e) {
+    var T = esc(e.t), M = esc((e.prod || []).join(', ') || 'the listed models'), ty = e.type || 'Guide';
+    if (ty === 'Bulletin') return [
+      '<h2>' + T + '</h2><p>Applies to: ' + M + (e.det ? ' · ' + esc(e.det) : '') + '.</p><p>Issue: ' + T + '. Dealers have reported this on bikes in service.</p><p>Action: check every bike listed above when it comes in, even for another job. Replace the affected part if it fails the check.</p><p class="cw">Warranty: this repair is covered for the bikes listed above.</p>',
+      '<h2>Claim handling</h2><p>Mention ' + esc(e.id) + ' in the claim and add a photo of the part and the frame number.</p><p>Return the replaced part with the claim. Quality reviews returned parts every month.</p>'];
+    if (ty === 'Service manual') return [
+      '<h2>' + T + '</h2><p>For Giant service staff and dealers. Covers ' + M + (e.det ? ' · ' + esc(e.det) : '') + '.</p><table><tr><th>Chapter</th><th>Page</th></tr><tr><td>1 Frame and fork</td><td>2</td></tr><tr><td>2 Drivetrain</td><td>3</td></tr><tr><td>3 Wheels and brakes</td><td>4</td></tr><tr><td>4 Torque values</td><td>5</td></tr></table>',
+      '<h2>1 Frame and fork</h2><p>Check the frame for cracks and paint damage before any work. Carbon parts: use a torque wrench for every bolt.</p><p class="rd-warn">Do not clamp a carbon frame by the top tube.</p>',
+      '<h2>2 Drivetrain</h2><p>Clean and check the chain, cassette and chainrings. Measure chain wear at every service.</p><p>Replace the chain at 0.5% wear on 12-speed drivetrains.</p>',
+      '<h2>3 Wheels and brakes</h2><p>Check spoke tension, hub play and rotor runout. Bleed hydraulic brakes once a year.</p>',
+      '<h2>4 Torque values</h2><table><tr><th>Part</th><th>Torque</th></tr><tr><td>Stem bolts</td><td>5 N·m</td></tr><tr><td>Seatpost clamp</td><td>6 N·m</td></tr><tr><td>Thru-axle</td><td>12 N·m</td></tr><tr><td>Disc rotor bolts</td><td>4 N·m</td></tr></table>'];
+    return [
+      '<h2>' + T + '</h2><p>For Giant service staff. Applies to ' + M + (e.det ? ' · ' + esc(e.det) : '') + '.</p><table><tr><th>Section</th><th>Page</th></tr><tr><td>1 Safety and tools</td><td>2</td></tr><tr><td>2 Procedure</td><td>3</td></tr><tr><td>3 Check and test</td><td>4</td></tr></table>',
+      '<h2>1 Safety and tools</h2><p class="rd-warn">Read the whole procedure before you start.</p><p>Tools: hex keys, torque wrench, clean cloth, light grease.</p>',
+      '<h2>2 Procedure</h2><ol><li>Put the bike in a stand and clean the work area.</li><li>Remove the parts in the order shown, and keep small parts together.</li><li>Fit the new parts and tighten every bolt to the value in the torque table.</li></ol>',
+      '<h2>3 Check and test</h2><p>Check the work by hand, then ride a short test. Write the work done in the claim or the service record.</p>'];
+  }
+  function resolve() {
+    var all = (window.SP_DOCS || []).filter(function (x) { return x.id === id; });
+    var e = all.filter(function (x) { return revQ ? String(x.rev) === revQ : x.st === 'Published'; })[0] || all[0];
+    var w = DOCS[id];
+    if (!e && !w) return null;
+    e = e || {}; revQ = revQ || (e.rev ? String(e.rev) : '');
+    var use = all.filter(function (x) { return x.st === 'Published'; })[0];
+    var r = { t: e.t || w.t, kind: e.type || w.kind, rev: e.rev ? 'Rev ' + e.rev : w.rev, date: e.st ? e.st + ' ' + (e.at || '') : w.date, lang: e.lang || w.lang, access: e.access || w.access,
+      applies: e.prod ? e.prod.join(', ') + (e.det ? ' · ' + e.det : '') : w.applies, pages: w ? w.pages : sample(e), video: w && w.video };
+    // A revision that is not the one in use says so, and names the one in use.
+    // 12/15 Candace: no note line. The line under the title shows this revision's status, and a link to the one in use when this is another one.
+    r.st = e.st || 'Published'; r.use = use && e.rev && String(use.rev) !== String(e.rev) ? String(use.rev) : '';
+    return r;
+  }
+  var THOUGHT = '<img src="assets/ai-thought.webp" alt="">';
+  function build() {
+    var dc = document.getElementById('dc'), pt = document.querySelector('.ptitle'); if (!dc) return;
+    d = resolve(); if (!d) return;
+    dc.style.display = 'none'; if (pt) pt.style.display = 'none'; /* pages.css sets display on these, so hidden alone is not enough */
+    var n = d.pages.length;
+    var cited = !atQ ? '' : at === 'video' ? 'video' : String(at);
+    var nav = '<b>Pages</b>' + d.pages.map(function (_, i) { var k = String(i + 1); return '<button type="button" data-rd="' + k + '" aria-current="false">Page ' + k + (k === cited ? '<i aria-label="Cited"></i>' : '') + '</button>'; }).join('') + (d.video ? '<button type="button" data-rd="video" aria-current="false">Video' + (cited === 'video' ? '<i aria-label="Cited"></i>' : '') + '</button>' : '');
+    var pages = d.pages.map(function (h, i) { return '<section class="rd-sheet" id="rd-' + (i + 1) + '" aria-label="Page ' + (i + 1) + '"><div class="pm"><span>' + id + ' · ' + d.rev + '</span><span>Page ' + (i + 1) + ' of ' + n + '</span></div>' + h + '</section>'; }).join('');
+    if (d.video) pages += '<section class="rd-sheet" id="rd-video" aria-label="Video"><div class="pm"><span>' + id + ' · ' + d.rev + '</span><span>Video · 06:20</span></div><h2>Video: Freehub service R29-R</h2><div class="rd-vid"><div class="vf"><img src="' + P + '1520-r29r-0001.webp" alt=""><span class="chap" id="rdChap">02:14 · Fit the new freehub body</span><button type="button" class="play" aria-label="Play">' + '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></button></div><div class="bar"><span id="rdT">02:14</span><span class="tl"><i id="rdTl" style="left:35%;width:23%"></i></span><span>06:20</span></div></div><ol class="rd-ch">' + CH.map(function (c) { return '<li' + (c[2] ? ' class="c"' : '') + '><button type="button" data-ch="' + c[0] + '" aria-current="' + (c[0] === '02:14') + '"><span>' + c[0] + '</span>' + c[1] + '</button></li>'; }).join('') + '</ol></section>';
+    var side = window.SP_DOC_PANE && revQ ? window.SP_DOC_PANE(id, revQ) : null;
+    // Narrow (or the assistant is open): the revisions become a dropdown in the details line.
+    var revPick = side && side.revs.length > 1 ? '<label class="rd-rev"><b>Revision</b><select data-rd-rev>' + side.revs.map(function (x) { return '<option value="' + x.rev + '"' + (String(x.rev) === revQ ? ' selected' : '') + '>Rev ' + x.rev + ' · ' + x.st + '</option>'; }).join('') + '</select></label>' : '';
+    /* 12/15 Candace: the file comes from the document system, so the pages and the page list show a skeleton first (SM: skeleton
+       whenever data comes from the back end). The title and the right column use data the list already has, so they show at once. */
+    var SK_NAV = '<div class="rd-sk nav" aria-hidden="true">' + [70, 60, 66, 58].map(function (w) { return '<span class="sk" style="height:12px;width:' + w + '%"></span>'; }).join('') + '</div>';
+    var SK_PAGE = '<div class="rd-sk sheet" aria-hidden="true"><span class="sk" style="height:10px;width:22%"></span><span class="sk" style="height:20px;width:55%;margin:6px 0 4px"></span>' + [92, 86, 64].map(function (w) { return '<span class="sk" style="height:12px;width:' + w + '%"></span>'; }).join('') + '<span class="sk" style="height:180px;width:100%;margin-top:6px"></span><span class="sk" style="height:12px;width:78%"></span></div>';
+    var main = document.createElement('main'); main.className = 'rd loading'; main.setAttribute('aria-busy', 'true'); main.id = 'rd'; main.setAttribute('aria-label', id);
+    main.innerHTML = '<div class="rd-crumb"><a href="docs.html">Documents</a><span>/</span><span>' + id + '</span></div>' +
+      '<div class="rd-h"><h1>' + d.t + '<span class="rd-sub">' + id + ' · ' + d.kind + ' · ' + d.rev + '<span class="sp-tag ' + ({ Published: 'ok', 'In review': 'info', Returned: 'bad', Superseded: 'line', Withdrawn: 'line' }[d.st] || 'line') + '">' + esc(d.st) + '</span>' + (d.use ? '<button type="button" class="rd-use" data-rd-go="' + d.use + '">Open Rev ' + d.use + ', in use</button>' : '') + '</span></h1><div class="acts"><button type="button" class="rd-btn" data-rd-pdf>Download PDF</button></div></div>' +
+      '<div class="rd-meta">' + revPick + '<span><b>Status</b>' + d.date + '</span><span><b>Applies to</b>' + d.applies + '</span><span><b>Language</b>' + d.lang + '</span><span><b>Access</b>' + d.access + '</span></div>' +
+      '<div class="rd-body"><nav class="rd-nav" aria-label="Pages">' + nav + SK_NAV + '</nav><div class="rd-pages">' + SK_PAGE + pages + '</div>' + (side ? '<aside class="rd-side" aria-label="About this document">' + side.html + '</aside>' : '') + '</div>';
+    if (side) {
+      main.classList.add('has-side');
+      // An action from the right column (Approve, Return, Withdraw...) re-renders the hidden list; then this column is rebuilt from it.
+      var redo = null; new MutationObserver(function () { clearTimeout(redo); redo = setTimeout(function () { var nw = window.SP_DOC_PANE(id, revQ), sd = main.querySelector('.rd-side'); if (!nw || !sd) return; var keep = sd.querySelector('.rd-info'); sd.innerHTML = nw.html; var b2 = sd.querySelector('.sp-pane-b'), rb2 = b2 && b2.querySelector('.dc-revs'); if (keep && b2) { if (rb2) rb2.insertAdjacentElement('afterend', keep); else b2.insertAdjacentElement('afterbegin', keep); } }, 60); }).observe(dc, { childList: true });
+
+      // What the details line says goes into the column too, so nothing is lost when the line is hidden: after Revisions, or first for dealers.
+      var pb = main.querySelector('.rd-side .sp-pane-b'), rvBox = pb && pb.querySelector('.dc-revs');
+      var info = '<dl><dt>Applies to</dt><dd>' + esc(d.applies) + '</dd></dl><dl><dt>Language</dt><dd>' + esc(d.lang) + '</dd></dl>' + (rvBox ? '' : '<dl><dt>Status</dt><dd>' + esc(d.date) + '</dd></dl>');
+      if (pb) { var wrap = document.createElement('div'); wrap.className = 'rd-info'; wrap.innerHTML = info; if (rvBox) rvBox.insertAdjacentElement('afterend', wrap); else pb.insertAdjacentElement('afterbegin', wrap); }
+    }
+    dc.insertAdjacentElement('afterend', main);
+    if (window.SP_NAV && window.SP_NAV.aiRepush) window.SP_NAV.aiRepush(); /* the assistant may already be open */
+    // Mark what the assistant cited, on that page only.
+    var target = document.getElementById('rd-' + cited) || document.getElementById('rd-1');
+    /* 12/15 Candace: &c=w marks the warranty sentence instead (from the assistant's "Covered by warranty" row) */
+    var CQ = new URLSearchParams(location.search).get('c') === 'w' ? '.cw' : '.c';
+    if (cited) target.querySelectorAll(CQ).forEach(function (c) { c.classList.add('on'); c.classList.add('c'); });
+    var first = cited ? target.querySelector(CQ) : null;
+    if (first) first.insertAdjacentHTML('beforebegin', '<span class="rd-tag">' + THOUGHT + 'Cited by the assistant</span>');
+    var LOAD = 500;
+    setTimeout(function () { main.classList.remove('loading'); main.removeAttribute('aria-busy'); var pg = main.querySelector('.rd-pages'); pg.scrollTop = 0; if (cited) (first || target).scrollIntoView({ block: first ? 'center' : 'start' }); current(); if (cited) setTimeout(function () { navBtns.forEach(function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-rd') === cited)); }); }, 80); /* the page list shows the cited page */ }, LOAD);
+    var navBtns = main.querySelectorAll('.rd-nav button');
+    function current() { var y = innerHeight * 0.35, cur = null; main.querySelectorAll('.rd-sheet').forEach(function (s) { if (s.getBoundingClientRect().top < y) cur = s.id.slice(3); }); navBtns.forEach(function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-rd') === (cur || '1'))); }); }
+    addEventListener('scroll', current, { passive: true }); main.querySelector('.rd-pages').addEventListener('scroll', current, { passive: true }); 
+    function goRev(v) { rdSwitch(v, true); }
+    main.addEventListener('change', function (e) { if (e.target.matches('[data-rd-rev]')) goRev(e.target.value); });
+    main.addEventListener('click', function (e) {
+      // The Documents panel in the right column: a revision opens that revision here; Show all and the Service BOM / Claims tabs work as in the list.
+      var rv = e.target.closest('.rd-side [data-rev]'); if (rv) { e.stopPropagation(); var k = rv.getAttribute('data-rev'); goRev(k.slice(k.lastIndexOf('-') + 1)); return; }
+      var ra = e.target.closest('.rd-side [data-dc="revall"]'); if (ra) { e.stopPropagation(); var ul = ra.closest('.dc-revs').querySelector('ul'); ul.classList.add('dc-all'); ra.hidden = true; return; }
+      var lt = e.target.closest('.rd-side [data-dc-lt]'); if (lt) { e.stopPropagation(); var bx = lt.closest('.dc-lists'), on = lt.getAttribute('data-dc-lt'); bx.querySelectorAll('[data-dc-lt]').forEach(function (x) { x.setAttribute('aria-selected', String(x === lt)); }); bx.querySelectorAll('.dc-ls').forEach(function (x) { x.hidden = x.getAttribute('data-ls') !== on; }); return; }
+      var ug = e.target.closest('[data-rd-go]'); if (ug) { goRev(ug.getAttribute('data-rd-go')); return; }
+      var b = e.target.closest('[data-rd]'); if (b) { document.getElementById('rd-' + b.getAttribute('data-rd')).scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+      var ch = e.target.closest('[data-ch]'); if (ch) { var i = CH.findIndex(function (c) { return c[0] === ch.getAttribute('data-ch'); }); main.querySelectorAll('[data-ch]').forEach(function (x) { x.setAttribute('aria-current', String(x === ch)); }); document.getElementById('rdChap').textContent = CH[i][0] + ' · ' + CH[i][1]; document.getElementById('rdT').textContent = CH[i][0]; var s = function (t) { var m = t.split(':'); return (+m[0] * 60 + +m[1]) / 380 * 100; }; var tl = document.getElementById('rdTl'); tl.style.left = s(CH[i][0]) + '%'; tl.style.width = (s(CH[i + 1] ? CH[i + 1][0] : '06:20') - s(CH[i][0])) + '%'; return; }
+      if (e.target.closest('.rd-vid .play')) { window.SP && window.SP.toast ? window.SP.toast('Placeholder: there is no real video in the prototype.') : 0; return; }
+      if (e.target.closest('[data-rd-pdf]')) { window.SP && window.SP.toast ? window.SP.toast('Files are not part of the prototype.') : 0; }
+    });
+    document.title = id + ' · Documents · Support Portal';
+  }
+  /* 12/15 Candace: switching revision redraws the reader in place (no page load, so nothing flashes); the address keeps the revision. */
+  function rdSwitch(v, push) {
+    var u = new URLSearchParams(location.search); u.set('rev', v); u.delete('at');
+    if (push) history.pushState({ rev: v }, '', 'docs.html?' + u.toString());
+    revQ = String(v); atQ = null; at = '1';
+    var old = document.getElementById('rd'), pad = old ? old.style.paddingRight : '', spr = old ? old.dataset.spPr : null;
+    if (old) old.remove();
+    build();
+    var nw = document.getElementById('rd'); if (nw && pad) { nw.style.paddingRight = pad; if (spr != null) nw.dataset.spPr = spr; }
+  }
+  addEventListener('popstate', function () { var r2 = new URLSearchParams(location.search).get('rev'); if (r2 && r2 !== revQ) rdSwitch(r2, false); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); }); else setTimeout(build, 0);
+})();
 </script>
 </body>
 </html>

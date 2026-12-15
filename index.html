@@ -888,6 +888,21 @@ thead th.col-drop-r{box-shadow:inset -2px 0 0 var(--brand)}
 .rt-pt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--text-sm);font-weight:600;color:var(--ink)}
 .rt-pt small{font-size:var(--text-sm);color:var(--ink-muted)}
 /* wc-ret:end */
+
+/* 12/15 Candace: the assistant panel narrows the list like the Conversation panel does, so the table scrolls inside its card instead of spilling past it */
+body.sp-ai-push .scroll{overflow-x:auto}
+body.sp-ai-push .t thead th{position:static}
+body.sp-ai-push .tools{flex-wrap:wrap}
+body.sp-ai-push .lt-tabs{flex:1 0 100%;margin:-12px -20px 4px;padding:0 20px;border-bottom:1px solid var(--line-divider)}
+body.sp-ai-push .lt-tab{height:48px;margin-bottom:-1px}
+body.sp-ai-push .tools .tool-acts{position:absolute;top:0;right:20px;height:48px;align-items:center;margin:0}
+body.sp-ai-push .lt-tabs{padding-right:280px}
+body.sp-ai-push .tools .search{flex:1 1 240px;max-width:none}
+body.sp-ai-push .t th:first-child,body.sp-ai-push .t td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);box-shadow:1px 0 0 var(--line-divider)}
+body.sp-ai-push .t th:last-child,body.sp-ai-push .t td:last-child{position:sticky;right:0;z-index:2;background:var(--surface);box-shadow:-1px 0 0 var(--line-divider)}
+body.sp-ai-push .t th:first-child,body.sp-ai-push .t th:last-child{top:auto;background:var(--surface-muted);z-index:3}
+body.sp-ai-push .t tbody tr:hover td:first-child,body.sp-ai-push .t tbody tr:hover td:last-child{background:var(--surface-hover)}
+body.sp-ai-push .t tbody tr.cv-cur td:first-child,body.sp-ai-push .t tbody tr.cv-cur td:last-child{background:var(--surface-selected)}
 </style>
 <style>
 /* wc-store:start 12/07 Store field in Create Claim (admin creates a claim for a store). Remove this block, the markup and the script to undo. */
@@ -2113,7 +2128,7 @@ input[type=checkbox]:disabled{opacity:.55;cursor:not-allowed}
     note.querySelector('.mi-note-v').addEventListener('click', function () { closeNote(); go({ id: LIVE[0], who: LIVE[1], phase: LIVE[2] }); });
     later();
   }
-  setTimeout(notify, 8000);
+  /* 12/15 Candace: the new-message card does not pop up by itself for now. Put back: setTimeout(notify, 8000); */
   /* 12/08: 打開對話框時先收起提示卡（不算看過），關掉後再出現 */
   new MutationObserver(function () { if (document.body.classList.contains('cv-on')) { if (tip) closeTip(false); } else setTimeout(showTip, 300); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 

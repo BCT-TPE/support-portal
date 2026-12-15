@@ -2194,7 +2194,7 @@ a.hp-row:hover{background:var(--surface-hover)}
     note.querySelector('.mi-note-v').addEventListener('click', function () { closeNote(); go({ id: LIVE[0], who: LIVE[1], phase: LIVE[2] }); });
     later();
   }
-  setTimeout(notify, 8000);
+  /* 12/15 Candace: the new-message card does not pop up by itself for now. Put back: setTimeout(notify, 8000); */
 
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;

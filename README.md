@@ -28,6 +28,13 @@ Giant 售後 Support Portal 的提案原型，依據 BRD Draft v0.1（`../Suppor
 
 例：`docs.html?as=approver`。
 
+其他網址參數：
+
+- `docs.html?read=GD-0207&at=4`：文件閱讀頁（代表 Vins 的閱讀器），`at` 是頁碼或 `video`，標出 AI 引用的地方；沒有 `at` 就從第 1 頁開始、不標。加 `rev=N` 打開指定版本，沒有就是現行版本。SB-26-014 和 GD-0207 有寫好的內容，其他文件用示意內容。
+- `bom.html?hl=152A-11SP12-01,152C-ACCESO-02#defy`：Service BOM 標出 AI 引用的零件列。
+- `docs.html?read=SB-26-014&at=1&c=w`：標出 Warranty 那一句（AI 結論卡的保固列）。
+- `parts.html?part=CODE#CODE`：Parts 打開那個零件（AI 結論卡的零件列；`?part=` 讓 Parts 換另一個零件時也會重新進頁）。
+
 ## Documents 要看的狀態
 
 - **Approver**：工具列 `Needs your review`；打開 GD-0241 看最完整的審核面板，裡面有 Compared with。
@@ -41,6 +48,7 @@ Giant 售後 Support Portal 的提案原型，依據 BRD Draft v0.1（`../Suppor
 | key | 內容 |
 |---|---|
 | `sp-role` | 目前角色 |
+| `sp-ai-chat`（sessionStorage） | 助理的對話、面板開著沒有、最後點的出處；換頁後接著顯示，重新整理就清空。`sp-ai-chat-handoff`（localStorage）只在單據頁開新分頁時用一次 |
 | `wc-msg-read-v1`、`wc-msg-live-v1`、`wc-msg-tip-v1` | 訊息的已讀、新訊息、提示卡 |
 | `dc-seen-v1` | Documents 打開過的文件。重新整理會清掉，藍點回來 |
 | `dc-pin-v1` | Documents 釘選的文件，會保留 |

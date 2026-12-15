@@ -2,6 +2,67 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-15 AI 助理：回答附出處、圖、影片，點出處就到那一頁
+
+依據：Dylan 12/14，Kevin 在意 AI 回答要有文件出處，最好直接給圖和影片。提案頁 `ai-assist-proposals.html`，Candace 12/15 選 A＋B，加上 C。
+
+- 全站 header 的助理（`nav.js`）
+  - 面板從 420px 改成 480px。
+  - 新問題：客人的 Defy Advanced 3 後花鼓異音、打滑。沒有序號時 AI 先問序號，序號 G7GF06144 才回答；其他序號回「找不到，不猜」。
+  - 回答改成三層（Candace 12/15 選提案頁 `ai-answer-proposals.html` 的 B）：
+    - 第一層結論卡：「Known issue」、要做的事（Replace the freehub body and the bearing set.）、保固（Covered by warranty，依 SB-26-014）、兩個零件和 EU Central 可用數量（Freehub body 11、Bearing set 24，照 Parts 頁的資料；原本寫的 24 和「3 left」對不上 Parts，12/15 改掉）。上方一行灰字寫查的是哪台車。
+    - 結論卡的三列可以點（Candace 12/15），右邊有箭頭：保固列打開 SB-26-014 並標出 Warranty 那一句（`docs.html?read=SB-26-014&at=1&c=w`）；零件列打開 Parts 頁的那個零件（`parts.html?part=…#…`），看各倉庫庫存。列裡的小數字照舊帶到出處。AI 不訂零件、不預留。
+    - 第二層步驟：一步一行。出處改成句尾的小數字，一份文件一個號碼（1 SB-26-014、2 GD-0207、3 Service BOM），滑過顯示文件和頁碼，點了照舊帶到那一頁並標出來。圖和影片收在「Show figure and video」，點了才展開。
+    - 第三層：「19 claims on R29-R hubs · 10 closed · 7 approved, 3 rejected」，Open 打開 Claims 列表只列這 19 張（數字照列表的範例資料算）；複製給客人的回覆；編號的 Sources；三個追問（點了直接問）；Was this right。
+    - 原本每句後面帶外框的出處標籤、另一張零件卡拿掉了。
+    - 單據頁的 Suggested fix 用同一套：結論卡一直顯示，「Show steps」展開步驟、圖和影片、Sources；沒有追問和回饋。
+  - 沒有「展開」（第二輪，Candace 12/15：展開後右邊和左邊重複）。點回答裡的出處、圖、「All chapters in GD-0207」，底下的頁面就換到那份資料，面板留在右邊，對話還在，被點的出處是藍色。
+    - SB-26-014、GD-0207：`docs.html?read=…&at=頁碼` 打開文件閱讀頁（代表 Vins 的閱讀器）：整份文件可以捲、左邊頁碼列、引用的那一頁標出那一句（淡藍底）、框出那張圖（藍框），上面寫「Cited by the assistant」。GD-0207 另有影片段落清單，引用的 02:14 那段標出來。
+    - Service BOM：`bom.html?hl=…#defy`，要換的兩個零件那兩列很淡的藍底加細藍框，Rear wheel 那一列寫「Cited by the assistant · 2 parts」。
+    - 在單據頁點出處開新分頁，審到一半的單不會被換掉；新分頁的面板帶著同一段對話。
+  - 文件閱讀頁也從其他地方進得去（Candace 12/15）：Documents 列表每一份文件、每一個版本的「Open PDF」都打開閱讀頁（`docs.html?read=ID&rev=N`），在同一頁；單據頁「Related documents」開新分頁。沒帶頁碼時從第 1 頁開始，不標任何地方。
+    - SB-26-014、GD-0207 有寫好的內容；其他文件依類型（Bulletin、Guide、Service manual）用標題和車款產生示意內容，是編的。
+    - 標題下那一行：`GD-0241 · Guide · Rev 2` 加狀態標籤；不是現行版本時再加「Open Rev 1, in use」連結。原本上方那一行提示（含 GD-0207 的「Rev 4 was returned…」）拿掉（Candace 12/15），退回的事看右欄 Revisions。
+    - 文件頁和頁碼列先顯示骨架約 0.5 秒（檔案來自文件系統），進頁和切版本都是；標題和右欄立刻顯示。
+    - 右欄的 Revisions 不再有開啟圖示（點一列就切換）；Documents 列表面板保留，提示從「Open PDF」改成「Open this revision」。
+    - 切換版本（右欄 Revisions、下拉選單、in use 連結）只重畫閱讀頁，不重新載入，畫面不閃、位置不跳；網址跟著換 `rev=`，瀏覽器上一頁回到前一個版本。
+    - 只有用連結存放的文件（新增時選連結）沒有 PDF，維持提示。
+  - 文件閱讀頁右欄（Candace 12/15）：放 Documents 列表的同一個詳細面板（這個版本的 Revisions、上傳與審核、Who can see it、What changed、Compared with、Service BOM／Claims），拿掉標題、X 和動作列；Applies to、Language 放在 Revisions 下面。點 Revisions 的一列，閱讀頁換到那個版本。經銷商只看到 Applies to、Language、Status。
+    - 三欄間距都是 24px；右欄的下緣一直停在視窗底部上方 16px，往下捲時上緣停在 header 下方 16px，內容在欄內捲動。
+    - 內容寬度不到 1180px（1200px 以下，或 AI 面板打開）時右欄收起，資訊回到標題下的一行，版本變成下拉選單。
+  - Documents 列表（Candace 12/15）：點一列直接進文件閱讀頁（和 Claims 列表一樣進下一層），用連結存放的文件打開連結。原本的 Open PDF 改成側欄圖示「Details」，點了在列表右邊打開原本的詳細面板；經銷商沒有這顆。
+  - 文件閱讀頁（1201px 以上）只有中間的文件頁面會捲動，標題、頁碼列、右欄固定不動。右欄底部有和列表面板一樣的動作列（Approve and publish、Return、Withdraw…），按了右欄跟著更新。
+  - 閱讀頁的卡片（頁碼列、文件頁、右欄）圓角統一 radius-lg；文件頁內距縮成 20／24px，頁與頁之間 16px，最後一段下面不再多留空。
+  - 面板照 Service Management 的 Conversation 面板（Candace 12/15）：1201px 以上是圓角卡片，header 下方 16px、右邊 28px、離底部 16px，頁面往左縮讓出位置；771–1200 是整個高度的抽屜加遮罩，點遮罩關閉。
+  - 面板旁邊的背景和左邊一樣（白色漸層、點點延伸到面板後面）：頁面各區塊維持全寬，只把內容往左讓出 508px。
+  - 新訊息通知在面板上面，不會被蓋住。
+  - 1200px 以下點出處，換頁後面板不自動打開，免得蓋住被標出來的地方。
+  - 手機：點出處直接換頁，面板不跟著打開，按 AI 圖示回到同一段對話。
+  - Dealer 不出現這題（GD-0207 只給內部）。
+- 單據頁（`ticket.html`）：Rear hub R29-R 在可以審核時，項目標題下方多一張「Suggested fix」。只有結論，「Show steps, figures and video」展開；出處開新分頁到那份資料；「Ask a follow-up」打開面板，已經帶入這張單。
+- 範例內容是編的：步驟、扭力 15 N·m、庫存、頁碼、影片時間。圖用零件照片，影片是佔位。
+- AI 的圖示換成 Gina 的 Thought（`assets/ai-thought.webp`，來自 gina-ui 的 `gina-thought-96.webp`）：header 按鈕、手機選單、面板標題、單據頁的 Suggested fix。原本的星星圖示不再使用。
+- 拿掉面板底部的「Prototype: answers are scripted from the sample data.」。
+- 輸入列：「Ask」改成藍色圓形的向上箭頭按鈕；左邊多一個麥克風按鈕，點了沒有作用（之後的語音輸入）。
+- 提示文字改短成「Ask about a part or a document」，390 寬一行放得下。
+- header 的 AI 按鈕拿掉外框和底色，只留 Thought 圖（34px）；滑過才出現淺藍圓底。
+- 麥克風和送出按鈕移進輸入框裡；送出按鈕縮成 32px，箭頭 16px。外框和聚焦的藍框畫在整個輸入框上，打多行時輸入框往上長，按鈕留在右下。
+- 拿掉面板標題旁的「Read only」標籤：開場句已經寫「I cannot change anything」，標籤看起來像權限狀態，不好懂。
+- header 的 AI、鈴鐺、W45、頭像統一 34px。
+- 助理面板打開時（1201px 以上，Candace 12/15）：
+  - Claims 列表、Firmware 的表格在卡片裡左右捲，不再超出卡片跑到面板旁邊（紅框那條色塊）。Claims 列表照 Conversation 面板打開時的排法：工具列換行、第一欄和最後一欄固定。
+  - 文件閱讀頁從 AI 出處進來（面板已經開著）時，頁面也會讓出面板的位置；原本文件跑到面板底下。
+  - Messages 選單、提示在面板上面。
+- 「New message on …」通知卡先不自己跳出來（Candace 12/15）。8 個頁面都只關掉計時，程式留著，搜尋 `Put back: setTimeout(notify, 8000)` 可以恢復。
+- 被引用的地方一律很淡的藍底（`--surface-selected`）加 1px 細藍框（`--brand-line-soft`），不用淡黃（Candace 12/15 兩次）。文件閱讀頁的句子、步驟（編號也框在裡面）、圖、影片章節，Service BOM 的零件列，以及「Cited by the assistant」標籤，都是同一個樣子。
+- 回答很長時，從你的問題開始顯示，不再把上面的字切一半；換頁回來從被點的那一步開始。面板上緣的字淡出，不是硬切。
+- 送出按鈕再縮成 28px、箭頭 14px，拿掉陰影，和麥克風看起來一樣份量。
+- 影片的播放鍵往下移，放在段落標籤下方空間的正中間；文件閱讀頁的影片也一樣。
+- 開場句縮短成「Ask about parts, documents or claims you can access. I show my sources and can’t change anything.」
+- 重新整理頁面就清空對話，回到第一句說明；換頁、點出處對話還在。不另外放 New chat 按鈕（Candace 12/15）。
+- AI 問序號時，輸入框的提示文字變成範例序號 `G7GF06144`，按 Tab 就填入；回答後恢復原本的提示。
+- 還沒決定：Vins 能不能給頁碼、圖的位置、影片段落（原型照理想狀態做）。
+
 ## 2026-12-10 Claims 同步 Service Management 最新版
 
 Portal 的 Claims 是 11/19 從 Service Management 複製的。這次把 Service Management 之後的五批改動（第十二到第十六批，到 12/10 的 QIR）合併進來，Portal 自己加的功能保留。Service Management 每一批的細節見它自己的 CHANGELOG。

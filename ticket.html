@@ -3818,7 +3818,8 @@ window.lkAfter = function () {
     var list = DOCS.filter(function (d) { return role !== 'dealer' || d[2]; });
     var box = document.createElement('div'); box.className = 'lk-docs';
     box.innerHTML = '<span class="tk-cap">Related documents</span><ul>' + list.map(function (d) {
-      return '<li><a class="lk-a" href="docs.html#' + d[0] + '">' + d[0] + '</a><span>' + d[1] + '</span></li>';
+      /* 12/15 Candace: opens the document reader in a new tab, so the claim under review stays open */
+      return '<li><a class="lk-a" href="docs.html?read=' + d[0] + '" target="_blank" rel="noopener">' + d[0] + '</a><span>' + d[1] + '</span></li>';
     }).join('') + '</ul>';
     pi.appendChild(box);
   });
@@ -5595,7 +5596,7 @@ function renderTemplate(tpl, data, host) {
     note.querySelector('.mi-note-v').addEventListener('click', function () { closeNote(); go({ id: LIVE[0], who: LIVE[1], phase: LIVE[2] }); });
     later();
   }
-  setTimeout(notify, 8000);
+  /* 12/15 Candace: the new-message card does not pop up by itself for now. Put back: setTimeout(notify, 8000); */
   /* 12/08: 打開對話框時先收起提示卡（不算看過），關掉後再出現 */
   new MutationObserver(function () { if (document.body.classList.contains('cv-on')) { if (tip) closeTip(false); } else setTimeout(showTip, 300); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
@@ -6201,5 +6202,47 @@ body:has(.qi-dlg){overflow:hidden}
 </script>
 <!-- wc-qir:end -->
 
+<!-- 2026-12-15 AI Suggested fix (proposal C): shown in the item review of the rear hub R29-R while the claim is editable.
+     The bike is known from the claim, so the AI does not ask for the serial. Source chips open the assistant at the cited page.
+     Delete this block to roll back. Backup: scratchpad/bak-1208f/ticket.html.before-aiab -->
+<style>
+.ai-sug{margin:4px 0 16px;border:1px solid var(--brand-line);border-radius:var(--radius-lg);background:var(--surface);container-type:inline-size}
+.ai-sug-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:12px 16px;border-bottom:1px solid var(--line-row);color:var(--brand)}
+.ai-sug-h b{font-size:var(--text-md);font-weight:600;color:var(--ink-strong)}
+.ai-sug-h span{font-size:var(--text-xs);color:var(--ink-muted)}
+.ai-sug-h .tg{margin-left:auto;font-weight:600;line-height:20px;padding:0 8px;border-radius:var(--radius-pill);background:var(--surface-muted)}
+.ai-sug-b{padding:12px 16px 4px;font-size:var(--text-md);line-height:1.5;color:var(--ink-strong)}
+.ai-sug-b .more{display:none;padding-top:4px}
+.ai-sug-b .ai-card{margin-bottom:12px}
+.ai-sug.open .ai-sug-b .more{display:block}
+.ai-sug-f{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:0 16px 14px}
+.ai-sug-f button{border:0;background:none;padding:0;font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--brand-text);cursor:pointer}
+.ai-sug-f button:hover{text-decoration:underline}
+.ai-sug-f .ask{margin-left:auto}
+</style>
+<script>
+(function () {
+  var AI = '<img class="sp-aiimg" src="assets/ai-thought.webp" alt="" aria-hidden="true">';
+  function claimId() { var m = /[?&]id=([^&]+)/.exec(location.search); return m ? decodeURIComponent(m[1]) : 'TK-26-11-7C2A'; }
+  function place() {
+    var N = window.SP_NAV; if (!N || !N.aiHubHtml || N.getRole() === 'dealer') return;
+    var it = document.querySelector('.tk-item[aria-label="Rear hub R29-R"]'); if (!it || !it.querySelector('.tk-res') || it.querySelector('.ai-sug')) return;
+    var ih = it.querySelector('.tk-ih'); if (!ih) return;
+    N.aiCss();
+    var id = claimId();
+    ih.insertAdjacentHTML('afterend', '<section class="ai-sug" data-ai-claim="' + id + '" aria-label="Suggested fix"><div class="ai-sug-h">' + AI + '<b>Suggested fix</b><span>from SB-26-014 and GD-0207 · Rev 3</span><span class="tg">AI · check before deciding</span></div>' +
+      '<div class="ai-sug-b">' + N.aiHubHtml({ inline: 'card' }) + '<div class="more">' + N.aiHubHtml({ inline: 'rest' }) + '</div></div>' +
+      '<div class="ai-sug-f"><button type="button" data-sug-more aria-expanded="false">Show steps</button><button type="button" class="ask" data-sug-ask>Ask a follow-up</button></div></section>');
+  }
+  document.addEventListener('click', function (e) {
+    var m = e.target.closest('[data-sug-more]');
+    if (m) { var s = m.closest('.ai-sug'), on = s.classList.toggle('open'); m.textContent = on ? 'Hide steps' : 'Show steps'; m.setAttribute('aria-expanded', String(on)); return; }
+    var a = e.target.closest('[data-sug-ask]'); if (a) window.SP_NAV.aiFromClaim(a.closest('.ai-sug').getAttribute('data-ai-claim'));
+  });
+  // The page re-renders items when fields change, so put the card back when it disappears.
+  new MutationObserver(function () { place(); }).observe(document.body, { childList: true, subtree: true });
+  place();
+})();
+</script>
 </body>
 </html>

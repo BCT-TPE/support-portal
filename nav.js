@@ -62,7 +62,8 @@
 
   var ICON = {
     menu: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>',
-    ai: '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.8 9a1.6 1.6 0 0 0 1.1 1.1l5.6 1.9-5.6 1.9a1.6 1.6 0 0 0-1.1 1.1L12 20.5 10.2 15a1.6 1.6 0 0 0-1.1-1.1L3.5 12l5.6-1.9A1.6 1.6 0 0 0 10.2 9z"></path><path d="M19 3v3M17.5 4.5h3"></path></svg>'
+    /* 2026-12-15 Candace: the assistant uses Gina's Thought avatar (from gina-ui assets/gina-thought-96.webp). Old sparkle icon: bak-1208f/nav.js.before-thought */
+    ai: '<img class="sp-aiimg" src="assets/ai-thought.webp" alt="" aria-hidden="true">'
   };
 
   var CSS =
@@ -72,8 +73,12 @@
     '.sp-nav a[aria-current="page"]{color:var(--brand-text);font-weight:600}' +
     '.sp-nav a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:var(--radius-xs);background:var(--brand)}' + /* 2026-12-08 was bottom:-12px (header edge, 20px below the text); now 8px below the text */
     '.sp-menu-btn{display:none}' +
-    '.top .sp-ai{border:1px solid var(--brand-line);color:var(--brand)}' +
+    '.top .sp-ai{border-color:transparent;box-shadow:none;background:transparent;color:var(--brand)}' + /* 2026-12-15 Candace: no outline around the Thought avatar */
     '.top .sp-ai:hover{background:var(--surface-active)}' +
+    '.sp-aiimg{width:24px;height:24px;flex:none;object-fit:contain;display:block}' +
+    '.top .me .round.sp-ai,.top .me .round.mi-btn{width:34px;height:34px;min-width:34px}' + /* 12/15 Candace: AI, bell, week and avatar all 34px */
+    '.top .sp-ai .sp-aiimg{width:34px;height:34px}' +
+    '.sp-pop .sp-ai-row .sp-aiimg{width:22px;height:22px}' +
     '.sp-pop{position:fixed;z-index:1200;min-width:240px;padding:6px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-menu);font-family:var(--font-sans)}' +
     '.sp-pop a,.sp-pop button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:var(--radius-sm);background:none;font-size:var(--text-md);color:var(--ink-strong);text-decoration:none;text-align:left}' +
     '.sp-pop a:hover,.sp-pop button:hover{background:var(--surface-muted)}' +
@@ -205,6 +210,14 @@
     var t = q.toLowerCase(), role = getRole(), C = window.SP_CLAIMS;
     var src = function (label, href, meta) { return { l: label, h: href, m: meta }; };
     if (role === 'dealer' && /all stores|other store|every store/.test(t)) return { p: ['I can only show claims from your own store, GOS store 1. Claims from other stores are not available to your account.'], s: [], refuse: true };
+    /* 2026-12-15 A+B: rear hub repair question. Without a serial, ask for it first (BRD: ask when information is missing). */
+    if (role !== 'dealer' && (aiPending === 'hub' || /grind|skip|slip/.test(t))) {
+      var ser = /\b(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]{7,12}\b/i.exec(q);
+      if (!ser) { aiPending = 'hub'; return { p: ['Which bike is it exactly? The serial number lets me check the right hub, the BOM revision and any bulletins.'], s: [], ask: true }; }
+      aiPending = '';
+      if (ser[0].toUpperCase() === 'G7GF06144') return { rich: true, p: [], s: [] };
+      return { p: ['I could not find serial ' + ser[0].toUpperCase() + ' in the product registry, so I will not guess which hub it has.', 'Check the number on the frame, under the bottom bracket.'], s: [], none: true };
+    }
     if (/512a/.test(t)) {
       if (role === 'dealer') return { p: ['TK-26-11-512A is with Giant’s service team. It was submitted on Nov 03, 2026 and nobody has picked it up yet.', 'Giant still needs the purchase receipt. You can add it in the claim conversation.'], s: [src('Claim TK-26-11-512A', 'ticket.html?id=TK-26-11-512A&phase=0', 'Updated today')] };
       return { p: ['TK-26-11-512A is a rear hub noise claim from GOS store 1 on a Defy Advanced 3 2021. It is in Verification & Judgement, nobody owns it, and the deadline of Nov 17 has passed.', 'Triage flags a missing purchase receipt and a possible duplicate on the same frame number. Service BOM Revision C is locked on the claim.', 'My reading: the bulletin SB-26-014 describes the same symptom, so the freehub body is the likely cause. Quality should confirm.'], s: [src('Claim TK-26-11-512A', 'ticket.html?id=TK-26-11-512A&phase=0', 'Updated today'), src('Bulletin SB-26-014', 'docs.html#SB-26-014', 'Rev 1 · Oct 28, 2026'), src('Service BOM · Defy Advanced 3', 'bom.html#defy', 'Revision C')] };
@@ -229,7 +242,6 @@
     '.sp-aip{position:fixed;top:0;right:0;bottom:0;z-index:1150;width:min(420px,100vw);display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow-dialog);font-family:var(--font-sans);color:var(--ink-strong)}' +
     '.sp-aih{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-divider)}' +
     '.sp-aih h2{margin:0;font-size:var(--text-lg);font-weight:600}' +
-    '.sp-aih .ro{font-size:var(--text-xs);font-weight:600;line-height:20px;padding:0 8px;border-radius:var(--radius-pill);background:var(--surface-muted);color:var(--ink-muted)}' +
     '.sp-aih .x{margin-left:auto;width:36px;height:36px;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink-muted);display:inline-flex;align-items:center;justify-content:center}' +
     '.sp-aih .x:hover{background:var(--surface-icon-hover)}' +
     '.sp-aib{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px}' +
@@ -253,24 +265,277 @@
     '.sp-aif{display:flex;gap:8px;align-items:flex-end;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line-divider)}' +
     '.sp-aif textarea{flex:1;min-height:40px;max-height:140px;resize:none;border:1px solid var(--line);border-radius:var(--radius-md);padding:9px 12px;font:inherit;font-size:var(--text-md);color:var(--ink-strong);background:var(--surface)}' +
     '.sp-aif textarea:focus{outline:none;border-color:var(--brand);box-shadow:var(--shadow-focus)}' +
-    '.sp-aif .send{flex:none;height:40px;padding:0 14px;border:0;border-radius:var(--radius-md);background:var(--brand);color:var(--surface);font-size:var(--text-md);font-weight:600}' +
-    '.sp-aif .send:hover{background:var(--brand-hover)}' +
-    '.sp-ainote{padding:0 16px 10px;font-size:var(--text-xs);color:var(--ink-faint)}' +
+    /* 2026-12-15 Candace: Ask becomes a round arrow button like Gina; a mic button sits beside it with no function yet. */
+    '.sp-aif .send{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:var(--radius-round);background:var(--brand);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px color-mix(in srgb,var(--brand) 28%,transparent)}' +
+    '.sp-aif .mic{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:var(--radius-round);background:none;color:var(--ink-body);display:inline-flex;align-items:center;justify-content:center}' +
+    '.sp-aif .mic:hover{background:var(--surface-icon-hover)}' +
+    /* Mic and send sit inside the input box (Candace 12/15); the box takes the border and the focus ring. */
+    '.sp-aibox{flex:1;min-width:0;display:flex;align-items:flex-end;gap:2px;padding:0 4px 0 0;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface)}' +
+    '.sp-aibox:focus-within{border-color:var(--brand);box-shadow:var(--shadow-focus)}' +
+    '.sp-aip .sp-aibox textarea{border:0;border-radius:var(--radius-md);background:none;min-height:38px!important;height:38px!important;max-height:138px!important;padding:9px 4px 9px 12px}' +
+    '.sp-aip .sp-aibox textarea:focus{border:0;box-shadow:none}' +
+    '.sp-aif .send,.sp-aif .mic{width:32px;height:32px;margin-bottom:3px}' +
+    '.sp-aif .send:hover{background:var(--brand-hover)}.sp-aif .send{width:28px;height:28px;margin:0 2px 5px;box-shadow:none}.sp-aif .send svg{width:14px;height:14px}/* 12/15 Candace: arrow button smaller, 28px, no shadow */' +
     '@media (prefers-reduced-motion:no-preference){.sp-aip{animation:spAiIn .14s ease-out}@keyframes spAiIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}}';
   var aiBusy = false, aiBack = null;
+  // ===== 2026-12-15 AI answers with sources, figures and video =====
+  // Candace 12/15 (second round): no Expand. The panel stays at the side and pushes the page over; a source takes the page
+  // underneath to that document (Documents reader) or to Service BOM, opens at the cited spot and marks it.
+  // Ideal state: Vins can link to a page and mark a sentence or a figure.
+  // Steps, torque, stock, page numbers and video times are made up for the proposal. Images reuse part photos.
+  // To roll back: restore scratchpad/bak-1208f/nav.js.before-aiab.
+  var HUB_Q = 'Customer says the rear hub on a Defy Advanced 3 grinds and the freehub skips. How do we fix it?';
+  ['ops', 'quality', 'approver', 'bom', 'logistics'].forEach(function (r) { if (AI_SUGG[r]) AI_SUGG[r] = [HUB_Q].concat(AI_SUGG[r].slice(0, 2)); });
+  var aiPending = '';
+  var AI_KEY = 'sp-ai-chat';
+  // 12/15 Candace: while the assistant waits for the serial, the sample serial is the placeholder and Tab types it in.
+  var AI_SERIAL = 'G7GF06144', AI_PH = 'Ask about a part or a document';
+  /* 12/15 Candace: the page's own backgrounds (white fade, dots) must run under the panel too, so each page block keeps
+     its full width and only its content moves left: padding-right grows by the panel width (480) plus its 28px edge. */
+  function aiPush(on) {
+    var app = document.querySelector('.app') || document.body;
+    [].forEach.call(app.children, function (el) {
+      if (/^(HEADER|SCRIPT|STYLE|ASIDE)$/.test(el.tagName)) return;
+      if (el.dataset.spPr != null) { el.style.paddingRight = el.dataset.spPr; delete el.dataset.spPr; }
+      if (!on || innerWidth <= 1200) return;
+      var cs = getComputedStyle(el); if (cs.position === 'fixed' || cs.position === 'absolute') return;
+      el.dataset.spPr = el.style.paddingRight; el.style.paddingRight = (parseFloat(cs.paddingRight) + 508) + 'px';
+    });
+  }
+  addEventListener('resize', function () { if (aiEl()) aiPush(true); });
+  function aiTopOf(box, el) { return Math.max(0, el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 16); }
+  function aiHint() { var ta = document.getElementById('spAiIn'); if (ta) ta.placeholder = aiPending === 'hub' ? AI_SERIAL : AI_PH; }
+  var AI_P = 'assets/parts/';
+  var AI_DOC = {
+    sb: { id: 'SB-26-014', pg: 'p.1', url: 'docs.html?read=SB-26-014&at=1' },
+    sbw: { id: 'SB-26-014', pg: 'p.1 · Warranty', url: 'docs.html?read=SB-26-014&at=1&c=w' },
+    pfh: { id: 'Parts', pg: '152A-11SP12-01', url: 'parts.html?part=152A-11SP12-01#152A-11SP12-01' },
+    pbs: { id: 'Parts', pg: '152C-ACCESO-02', url: 'parts.html?part=152C-ACCESO-02#152C-ACCESO-02' },
+    gd3: { id: 'GD-0207', pg: 'p.3', url: 'docs.html?read=GD-0207&at=3' },
+    gd4: { id: 'GD-0207', pg: 'p.4', url: 'docs.html?read=GD-0207&at=4' },
+    gd5: { id: 'GD-0207', pg: 'p.5', url: 'docs.html?read=GD-0207&at=5' },
+    vid: { id: 'GD-0207', pg: 'video', url: 'docs.html?read=GD-0207&at=video' },
+    bom: { id: 'Service BOM', pg: '', url: 'bom.html?hl=152A-11SP12-01,152C-ACCESO-02#defy' }
+  };
+  var AI_DOCI = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4"></path></svg>';
+  /* 12/15 Candace (answer B): a source is a small number at the end of the sentence, one number per document; the page shows on hover. */
+  var AI_NUM = { sbw: 1, sb: 1, gd3: 2, gd4: 2, gd5: 2, vid: 2, bom: 3 };
+  function aiCite(k) { var d = AI_DOC[k]; var tip = d.id + (d.pg ? ' · ' + d.pg : ''); return '<button type="button" class="ai-cite" data-ai-doc="' + k + '" data-tip="' + tip + '" aria-label="Source ' + AI_NUM[k] + ': ' + tip + '">' + AI_NUM[k] + '</button>'; }
+  var AI_FIG = function (hl) { return '<figure class="ai-fig' + (hl ? ' hl' : '') + '"' + (hl ? '' : ' data-ai-doc="gd4"') + '><div class="img"><span class="pw"><img src="' + AI_P + '152a-11sp12-01.webp" alt="Freehub body coming off the R29-R hub"><span class="pin" style="left:18%;top:42%">1</span><span class="pin" style="left:80%;top:58%">2</span></span></div><figcaption><span><b>Figure 4</b> · Pull the freehub body straight off (1). Keep the pawl springs (2).</span></figcaption></figure>'; };
+  var AI_VID = '<div class="ai-vid"><div class="vf"><img src="' + AI_P + '1520-r29r-0001.webp" alt=""><span class="chap">02:14–03:40 · Fit the new freehub body</span><button type="button" class="play" aria-label="Play from 02:14"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></button></div><div class="bar"><span>02:14</span><span class="tl"><i></i></span><span>06:20</span></div><div class="ph">Video · Freehub service R29-R · plays only the part this step needs</div><button type="button" class="vlink" data-ai-doc="vid">All chapters in GD-0207</button></div>';
+  /* The claims in the list whose part is an R29-R freehub body or bearing set (19; 10 closed, 3 of them rejected). */
+  var AI_SIM_IDS = 'TK-26-10-6DCC,TK-26-10-B8EE,TK-26-10-4AC8,TK-26-10-0D7E,TK-26-10-8FB8,TK-26-10-75D7,TK-26-10-B0F0,TK-26-10-F346,TK-26-10-C2B1,TK-26-09-2508,TK-26-09-90FF,TK-26-09-6D47,TK-26-09-C168,TK-26-09-89CB,TK-26-09-F216,TK-26-09-914E,TK-26-09-04D1,TK-26-09-04A1,TK-26-09-CF39';
+  var AI_SHIELD = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>';
+  var AI_GO = '<svg class="go" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>';
+  var AI_CHEV = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>';
+  /* Layer 1: the answer card. What to do, whether warranty covers it, and the parts with stock. */
+  function aiCard() {
+    return '<div class="ai-card"><div class="ai-top"><span class="ai-kind">Known issue</span><h4>Replace the freehub body and the bearing set.' + aiCite('sb') + '</h4><p>The hub shell can stay unless the ratchet teeth are rounded.</p></div>' +
+      '<div class="ai-fact" data-ai-doc="sbw" role="link" tabindex="0" aria-label="Covered by warranty. Open the warranty line in SB-26-014"><span class="ic">' + AI_SHIELD + '</span><div><b>Covered by warranty' + aiCite('sb') + '</b><span>Bulletin SB-26-014, 2021 Defy Advanced 3</span></div>' + AI_GO + '</div>' +
+      '<div class="ai-fact" data-ai-doc="pfh" role="link" tabindex="0" aria-label="Freehub body R29-R, 11 available in EU Central. Open in Parts"><span class="ic"><img src="' + AI_P + '152a-11sp12-01.webp" alt=""></span><div><b>Freehub body R29-R' + aiCite('bom') + '</b><span>152A-11SP12-01 · ×1</span></div><span class="stk"><i></i>11 available' + AI_GO + '</span></div>' +
+      '<div class="ai-fact" data-ai-doc="pbs" role="link" tabindex="0" aria-label="Bearing set R29-R, 24 available in EU Central. Open in Parts"><span class="ic"><img src="' + AI_P + '152c-acceso-02.webp" alt=""></span><div><b>Bearing set R29-R' + aiCite('bom') + '</b><span>152C-ACCESO-02 · ×1</span></div><span class="stk"><i></i>24 available' + AI_GO + '</span></div></div>';
+  }
+  /* Layer 2: steps, one line each; the figure and the video open on request. */
+  function aiSteps() {
+    return '<h5 class="ai-h">Steps</h5><ol class="ai-steps">' +
+        '<li><span>Remove the rear wheel and the cassette.' + aiCite('gd3') + '</span></li>' +
+        '<li><span>Remove both end caps and pull the freehub body straight off. Keep the pawl springs.' + aiCite('gd4') + '</span></li>' +
+        '<li><span>Check the ratchet ring. If the teeth are rounded, replace the whole hub.' + aiCite('sb') + '</span></li>' +
+        '<li><span>Fit the new parts, grease the pawls lightly, tighten the end caps to 15 N·m.' + aiCite('gd5') + '</span></li>' +
+      '</ol><button type="button" class="ai-more" aria-expanded="false" data-ai-media>' + AI_CHEV + '<span>Show figure and video</span></button>' +
+      '<div class="ai-media">' + AI_FIG(false) + AI_VID + '</div>' +
+      '<div class="ai-read"><b>My reading:</b> the grinding noise suggests dry bearings as well, so replace both in one visit. This is not in the documents.</div>';
+  }
+  var AI_SRC = '<h5 class="ai-h">Sources</h5><ol class="ai-src">' +
+      '<li><i>1</i><div><button type="button" data-ai-doc="sb">SB-26-014 · Rev 1</button><span>Bulletin · Oct 28, 2026</span></div></li>' +
+      '<li><i>2</i><div><button type="button" data-ai-doc="gd3">GD-0207 · Rev 3 · pages 3–5</button><span>Guide · Jun 02, 2026</span></div></li>' +
+      '<li><i>3</i><div><button type="button" data-ai-doc="bom">Service BOM Defy Advanced 3 2021 · Rev C</button><span>Stock from Parts, EU Central</span></div></li></ol>';
+  // opts.claim: opened from a claim, so the bike is known. opts.inline: 'card' or 'rest', the two halves shown in the claim's Suggested fix (no follow-ups, no feedback).
+  function aiHubHtml(opts) {
+    opts = opts || {};
+    if (opts.inline === 'card') return aiCard();
+    if (opts.inline) return aiSteps() + '<div class="ai-line"></div>' + AI_SRC;
+    return '<div class="ai-ctx">Checked against ' + (opts.claim ? '<b>' + opts.claim + '</b> · ' : '') + '<b>G7GF06144</b> · Defy Advanced 3 2021 · XL · Rear hub R29-R</div>' +
+      aiCard() + aiSteps() +
+      /* Layer 3: other claims on this part, the reply for the customer, sources, follow-ups. */
+      '<div class="ai-sim"><b>19 claims on R29-R hubs</b><a href="index.html?ids=' + AI_SIM_IDS + '&using=' + encodeURIComponent('R29-R hubs') + '">Open</a><span>10 closed · 7 approved, 3 rejected</span></div>' +
+      '<div class="ai-acts"><button type="button" class="ai-btn" data-ai-copy><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy reply for customer</button></div>' +
+      '<div class="ai-copied"><b>Copied. Paste it into your reply to the customer:</b>Thanks for the details. This is a known issue on 2021 Defy Advanced 3 bikes: the freehub inside the rear hub wears and slips under load. Your Giant dealer can replace the freehub body and the bearings in one visit, and this repair is covered by Giant bulletin SB-26-014.</div>' +
+      '<div class="ai-line"></div>' + AI_SRC +
+      '<div class="ai-next"><button type="button" data-ai-q>What if the ratchet teeth are rounded?</button><button type="button" data-ai-q>Show the torque values</button><button type="button" data-ai-q>Write the reply in Hungarian</button></div>' +
+      '<div class="fb">Was this right? <button type="button" data-ai-fb>Yes</button><button type="button" data-ai-fb>No</button></div>';
+  }
+  var AI_CSS2 =
+    '.sp-aip{width:min(480px,100vw);flex-direction:row}' +
+    '.sp-aib{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14px);mask-image:linear-gradient(to bottom,transparent 0,#000 14px)}' + /* text scrolled under the heading fades instead of being cut */
+    /* Below the header; from 1201px the page moves over instead of being covered, so a marked spot is not hidden. */
+    '/* 12/15 Candace: same as the Service Management Conversation panel. 1201+: a card below the header, rounded, 16px off the bottom; 771-1200: full-height drawer with a scrim */@media (min-width:1201px){.sp-aip{top:calc(var(--sp-ai-top,64px) + 16px);right:28px;bottom:16px;border:1px solid var(--line-card);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden}}.sp-aiscrim{display:none}@media (min-width:771px) and (max-width:1200px){.sp-aiscrim{display:block;position:fixed;z-index:1149;inset:0;background:color-mix(in srgb,var(--ink) 40%,transparent)}}' +
+    'body.sp-ai-push .sp-tw{overflow-x:auto}/* 12/15: a table narrowed by the panel scrolls inside its card */.mi-note,.mi-pop{z-index:1160!important}.mi-tip{z-index:1159!important}/* 12/15 Candace: notifications stay above the assistant */' +
+    '.sp-aip.still{animation:none!important}' +
+    '.ai-vid .vlink{display:block;margin:0 10px 10px;padding:0;border:0;background:none;font:inherit;font-size:var(--text-xs);font-weight:600;color:var(--surface);text-decoration:underline;cursor:pointer}' +
+    '.ai-fig[data-ai-doc]{cursor:pointer}' +
+    '.sp-aic{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;background:var(--surface)}' +
+    /* Answer pieces, shared with the claim page's Suggested fix. */
+    /* 12/15 Candace: answer B. Card first, steps one line each, figure and video on request, numbered sources. */
+    '.ai-ctx{margin-bottom:12px;font-size:var(--text-xs);color:var(--ink-muted)}.ai-ctx b{font-weight:600;color:var(--ink-body)}' +
+    '.ai-card{margin-bottom:12px;border:1px solid var(--line-card);border-radius:var(--radius-md);overflow:hidden;background:var(--surface)}' +
+    '.ai-top{padding:12px 14px;background:var(--surface-soft)}' +
+    '.ai-kind{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--radius-xs);background:var(--surface-active);color:var(--brand-text);font-size:var(--text-xs);font-weight:600}' +
+    '.ai-top h4{margin:8px 0 2px;font-size:var(--text-lg);line-height:1.35;font-weight:600;color:var(--ink-strong)}' +
+    '.ai-top p{margin:0;font-size:var(--text-sm);color:var(--ink-muted)}' +
+    '.ai-fact{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--line-row);font-size:var(--text-sm)}' +
+    /* 12/15 Candace: the warranty row opens the bulletin line, a part row opens the part in Parts */
+    '.ai-fact[data-ai-doc]{cursor:pointer}.ai-fact[data-ai-doc]:hover{background:var(--surface-hover)}.ai-fact .go{flex:none;color:var(--ink-icon-muted);margin-left:2px}.ai-fact[data-ai-doc]:hover .go{color:var(--ink-body)}.ai-fact>svg.go{justify-self:end}' +
+    '.ai-fact .ic{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--surface-muted);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--ok)}' +
+    '.ai-fact .ic img{width:30px;height:30px;object-fit:contain;mix-blend-mode:multiply}' +
+    '.ai-fact b{display:block;font-weight:600;color:var(--ink-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.ai-fact div>span{font-size:var(--text-xs);color:var(--ink-muted)}' +
+    '.ai-fact .stk{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-xs);font-weight:600;white-space:nowrap}' +
+    '.ai-fact .stk i{width:7px;height:7px;border-radius:var(--radius-round);background:var(--ok)}.ai-fact .stk.low{color:var(--warn-text)}.ai-fact .stk.low i{background:var(--warn)}' +
+    '.ai-h{margin:0 0 6px;font-size:var(--text-xs);font-weight:600;color:var(--ink-muted)}' +
+    '.ai-steps{list-style:none;display:grid;gap:6px;margin:0 0 8px;padding:0;counter-reset:s}' +
+    '.ai-steps>li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px;counter-increment:s}' +
+    '.ai-steps>li::before{content:counter(s);width:22px;height:22px;border-radius:var(--radius-round);background:var(--surface-muted);color:var(--ink-body);font-size:var(--text-xs);font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}' +
+    '.ai-cite{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;margin-left:3px;padding:0 4px;border:0;border-radius:var(--radius-round);background:var(--surface-active);font:inherit;font-size:11px;font-weight:700;line-height:1;color:var(--brand-text);vertical-align:3px;cursor:pointer}' +
+    '.ai-cite:hover,.ai-cite.on{background:var(--brand);color:var(--surface)}' +
+    '.ai-more{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:0;border:0;background:none;font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--ink-body);cursor:pointer}' +
+    '.ai-more:hover span{text-decoration:underline}.ai-more svg{transition:transform .14s}.ai-more[aria-expanded="true"] svg{transform:rotate(90deg)}' +
+    '.ai-media{display:none;gap:8px;margin:-4px 0 12px}.ai-media.on{display:grid}.ai-media .ai-fig,.ai-media .ai-vid{margin:0}' +
+    '.ai-sim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin-bottom:12px;padding:10px 14px;border:1px solid var(--line-card);border-radius:var(--radius-md);font-size:var(--text-sm)}' +
+    '.ai-sim b{font-weight:600;color:var(--ink-strong)}.ai-sim span{font-size:var(--text-xs);color:var(--ink-muted)}' +
+    '.ai-sim a{grid-row:span 2;font-weight:600;color:var(--brand-text);text-decoration:underline}' +
+    '.ai-line{height:1px;margin:4px 0 12px;background:var(--line-row)}' +
+    '.ai-src{display:grid;gap:4px;margin:0 0 12px;padding:0;list-style:none}' +
+    '.ai-src li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:baseline}' +
+    '.ai-src li>i{font-style:normal;font-size:11px;font-weight:700;line-height:16px;text-align:center;color:var(--brand-text);background:var(--surface-active);border-radius:var(--radius-round)}' +
+    '.ai-src button{padding:0;border:0;background:none;text-align:left;font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--brand-text);cursor:pointer}.ai-src button:hover{text-decoration:underline}' +
+    '.ai-src span{margin-left:6px;font-size:var(--text-xs);color:var(--ink-muted)}' +
+    '.ai-next{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}' +
+    '.ai-next button{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);font:inherit;font-size:var(--text-sm);color:var(--ink-body);cursor:pointer}.ai-next button:hover{background:var(--surface-hover)}' +
+    '.ai-fig{margin:8px 0 0;border:1px solid var(--line-card);border-radius:var(--radius-md);overflow:hidden;background:var(--surface)}' +
+    '.ai-fig .img{background:var(--surface-muted);display:flex;align-items:center;justify-content:center;height:180px}' +
+    '.ai-fig .pw{position:relative;display:inline-block;max-width:80%}' +
+    '.ai-fig .pw img{display:block;max-height:160px;max-width:100%;object-fit:contain;mix-blend-mode:multiply}' +
+    '.ai-fig .pin{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:var(--radius-round);background:var(--brand);color:var(--surface);font-size:var(--text-xs);font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--surface)}' +
+    '.ai-fig figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-size:var(--text-xs);color:var(--ink-muted);border-top:1px solid var(--line-row)}' +
+    '.ai-fig figcaption b{color:var(--ink-body);font-weight:600}' +
+    '.ai-vid{margin-top:8px;border-radius:var(--radius-md);overflow:hidden;background:var(--ink);color:var(--surface)}' +
+    '.ai-vid .vf{position:relative;height:160px;padding-top:32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}/* 12/15 Candace: play sits in the middle of the space under the chapter label */' +
+    '.ai-vid .vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.35}' +
+    '.ai-vid .play{position:relative;width:48px;height:48px;border:0;border-radius:var(--radius-round);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}' +
+    '.ai-vid .chap{position:absolute;left:10px;top:10px;font-size:var(--text-xs);font-weight:600;padding:2px 8px;border-radius:var(--radius-xs);background:rgba(0,0,0,.55)}' +
+    '.ai-vid .bar{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:var(--text-xs)}' +
+    '.ai-vid .tl{position:relative;flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}' +
+    '.ai-vid .tl i{position:absolute;top:-2px;height:8px;border-radius:4px;background:var(--brand-line);left:35%;width:23%}' +
+    '.ai-vid .ph{padding:0 10px 8px;font-size:var(--text-xs);color:rgba(255,255,255,.7)}' +
+    '.ai-read{margin:0 0 12px;padding:8px 10px;border-radius:var(--radius-md);background:var(--surface-muted);font-size:var(--text-sm);color:var(--ink-body)}' +
+    '.ai-read b{font-weight:600}' +
+    '.ai-acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}' +
+    '.ai-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:inherit;font-size:var(--text-md);font-weight:500;color:var(--ink-strong);white-space:nowrap;cursor:pointer}' +
+    '.ai-btn:hover{background:var(--surface-hover)}' +
+    '.ai-copied{display:none;margin:-4px 0 12px;padding:10px 12px;border:1px solid var(--line-card);border-radius:var(--radius-md);font-size:var(--text-sm);line-height:1.5;color:var(--ink-body)}' +
+    '.ai-copied.on{display:block}.ai-copied b{display:block;margin-bottom:4px;font-size:var(--text-xs);color:var(--ink-muted);font-weight:600}' +
+    '.sp-aim.rich{container-type:inline-size;max-width:100%;align-self:stretch}';
+  function aiCss() { if (!document.getElementById('sp-ai-css')) { var st = document.createElement('style'); st.id = 'sp-ai-css'; st.textContent = AI_CSS + AI_CSS2; document.head.appendChild(st); } }
+  // Conversation state survives page changes in this tab (sessionStorage), so a source can take you to its page
+  // while the panel stays open beside it with the same answer.
+  // 12/15 Candace: reloading the page starts a new conversation; moving between pages keeps it.
+  (function () { try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'reload') sessionStorage.removeItem(AI_KEY); } catch (e) {} })();
+  (function () { try { var h = JSON.parse(localStorage.getItem(AI_KEY + '-handoff') || 'null'); localStorage.removeItem(AI_KEY + '-handoff'); if (h && Date.now() - h.t < 15000 && !sessionStorage.getItem(AI_KEY)) sessionStorage.setItem(AI_KEY, JSON.stringify(h)); } catch (e) {} })();
+  function aiState() { try { return JSON.parse(sessionStorage.getItem(AI_KEY) || 'null') || {}; } catch (e) { return {}; } }
+  function aiSave(extra) {
+    var p = aiEl(), s = aiState();
+    if (p) { s.html = p.querySelector('.sp-aib').innerHTML; s.open = true; }
+    s.pending = aiPending;
+    for (var k in (extra || {})) s[k] = extra[k];
+    try { sessionStorage.setItem(AI_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  // A source opens its page and marks the cited spot. From a claim the page opens in a new tab, so review work is not lost.
+  function aiGo(k) {
+    var d = AI_DOC[k]; if (!d) return;
+    var onClaim = /ticket\.html$/.test(location.pathname);
+    aiSave({ on: k, open: innerWidth > 1200 }); /* below 1201 the panel covers the page, so the cited page opens with it closed */
+    if (onClaim) {
+      // The new tab does not share this tab's sessionStorage, so hand the conversation over through localStorage once.
+      try { var h = aiState(); h.open = true; h.t = Date.now(); localStorage.setItem(AI_KEY + '-handoff', JSON.stringify(h)); } catch (x) {}
+      window.open(d.url, '_blank'); aiSave({ open: !!aiEl() });
+    }
+    else location.href = d.url;
+  }
+  // From a claim: the bike is already known, so the answer comes without asking for the serial.
+  function aiSeedClaim(claim) {
+    return '<div class="sp-aim me">' + HUB_Q.replace('the rear hub on a', 'the rear hub on this') + '</div><div class="sp-aim bot rich">' + aiHubHtml({ claim: claim }) + '</div>';
+  }
+  function aiFromClaim(claim) {
+    aiOpen();
+    var b = aiEl().querySelector('.sp-aib');
+    if (!b.querySelector('.ai-steps')) { b.innerHTML = aiSeedClaim(claim); aiSave(); }
+    aiEl().querySelector('textarea').focus({ focusVisible: false });
+  }
+  window.SP_NAV.aiHubHtml = aiHubHtml; window.SP_NAV.aiCss = aiCss; window.SP_NAV.aiFromClaim = aiFromClaim;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var cp = t.closest('[data-ai-copy]'); if (cp) { var r = cp.closest('.sp-aim, .ai-wrap').querySelector('.ai-copied'); if (r) { r.classList.add('on'); aiSave(); } return; }
+    var md = t.closest('[data-ai-media]'); if (md) { var mo = md.getAttribute('aria-expanded') !== 'true'; md.setAttribute('aria-expanded', String(mo)); md.querySelector('span').textContent = mo ? 'Hide figure and video' : 'Show figure and video'; md.nextElementSibling.classList.toggle('on', mo); if (aiEl() && aiEl().contains(md)) aiSave(); return; }
+    var pl = t.closest('.ai-vid .play'); if (pl) { pl.closest('.ai-vid').querySelector('.ph').textContent = 'Placeholder: there is no real video in the prototype.'; return; }
+    var c = t.closest('[data-ai-doc]'); if (!c) return;
+    e.preventDefault();
+    var p = aiEl();
+    if (!(p && p.contains(c))) {
+      // A source in the claim's Suggested fix: the new tab gets the same answer in its panel.
+      var s = aiState(); if (!s.html || s.html.indexOf('ai-steps') < 0) { s.html = aiSeedClaim((c.closest('[data-ai-claim]') || { getAttribute: function () { return ''; } }).getAttribute('data-ai-claim')); try { sessionStorage.setItem(AI_KEY, JSON.stringify(s)); } catch (x) {} }
+    }
+    aiGo(c.getAttribute('data-ai-doc'));
+  });
+  // Arriving from a source: mark the cited rows on Service BOM (?hl=part,part). The document reader marks its own page.
+  (function () {
+    var hl = new URLSearchParams(location.search).get('hl'); if (!hl) return;
+    var codes = hl.split(',');
+    function mark() {
+      var first = null;
+      document.querySelectorAll('tr').forEach(function (tr) {
+        var txt = tr.textContent; if (tr.offsetParent && codes.some(function (c) { return txt.indexOf(c) > -1; }) && !tr.querySelector('tr')) { tr.classList.add('sp-cited'); first = first || tr; }
+      });
+      if (first && !mark.done) {
+        mark.done = 1;
+        // Same label as the document reader, on the group row above the cited parts (e.g. Rear wheel).
+        var g = first; while (g && !(g.classList.contains('grp') || g.querySelector('td[colspan]'))) g = g.previousElementSibling;
+        var n = document.querySelectorAll('tr.sp-cited').length;
+        if (g && !g.querySelector('.sp-cited-tag')) g.firstElementChild.insertAdjacentHTML('beforeend', '<span class="sp-cited-tag"><img src="assets/ai-thought.webp" alt="">Cited by the assistant · ' + n + ' parts</span>');
+        (g || first).scrollIntoView({ block: 'center' });
+      }
+    }
+    var css = document.createElement('style'); css.textContent = 'tr.sp-cited>td{background:var(--surface-selected)!important;box-shadow:inset 0 1px 0 var(--brand-line-soft),inset 0 -1px 0 var(--brand-line-soft)}tr.sp-cited>td:first-child{box-shadow:inset 1px 0 0 var(--brand-line-soft),inset 0 1px 0 var(--brand-line-soft),inset 0 -1px 0 var(--brand-line-soft)}tr.sp-cited>td:last-child{box-shadow:inset -1px 0 0 var(--brand-line-soft),inset 0 1px 0 var(--brand-line-soft),inset 0 -1px 0 var(--brand-line-soft)}tr.sp-cited+tr.sp-cited>td{box-shadow:inset 0 -1px 0 var(--brand-line-soft)}tr.sp-cited+tr.sp-cited>td:first-child{box-shadow:inset 1px 0 0 var(--brand-line-soft),inset 0 -1px 0 var(--brand-line-soft)}tr.sp-cited+tr.sp-cited>td:last-child{box-shadow:inset -1px 0 0 var(--brand-line-soft),inset 0 -1px 0 var(--brand-line-soft)}' + /* 12/15 Candace: light blue, not yellow */
+      '.sp-cited-tag{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:0 8px;height:22px;border:1px solid var(--brand-line-soft);box-sizing:border-box;border-radius:var(--radius-pill);background:var(--surface-selected);color:var(--brand-text);font-size:var(--text-xs);font-weight:600;vertical-align:1px}.sp-cited-tag img{width:16px;height:16px}';
+    document.head.appendChild(css);
+    [900, 1800, 3000].forEach(function (ms) { setTimeout(mark, ms); });
+  })();
+  // ===== end 2026-12-15 AI answers =====
+
   function aiEl() { return document.querySelector('.sp-aip'); }
-  function aiClose() { var p = aiEl(); if (!p) return; p.remove(); if (aiBack && aiBack.focus) aiBack.focus({ focusVisible: false }); }
-  function aiOpen(q) {
+  function aiClose() { var p = aiEl(); if (!p) return; aiSave({ open: false }); p.remove(); document.querySelectorAll('.sp-aiscrim').forEach(function (x) { x.remove(); }); document.body.classList.remove('sp-ai-push'); aiPush(false); if (aiBack && aiBack.focus) aiBack.focus({ focusVisible: false }); }
+  function aiOpen(q, still) {
     var p = aiEl();
     if (!p) {
       aiBack = document.activeElement;
-      if (!document.getElementById('sp-ai-css')) { var st = document.createElement('style'); st.id = 'sp-ai-css'; st.textContent = AI_CSS; document.head.appendChild(st); }
+      aiCss();
       p = document.createElement('aside'); p.className = 'sp-aip'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Assistant'); p.tabIndex = -1;
-      p.innerHTML = '<div class="sp-aih">' + ICON.ai + '<h2>Assistant</h2><span class="ro">Read only</span><button type="button" class="x" aria-label="Close assistant"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>' +
-        '<div class="sp-aib" aria-live="polite"><div class="sp-aim bot"><p>I can look up Service BOM, parts, documents, firmware and claims you have access to. I show where each answer comes from, and I cannot change anything.</p></div><div class="sp-ais">' + (AI_SUGG[getRole()] || AI_SUGG.ops).map(function (s) { return '<button type="button" data-ai-q>' + s + '</button>'; }).join('') + '</div></div>' +
-        '<div class="sp-aif"><textarea rows="1" id="spAiIn" aria-label="Ask the assistant" placeholder="Ask about a part, a document or a claim"></textarea><button type="button" class="send">Ask</button></div><div class="sp-ainote">Prototype: answers are scripted from the sample data.</div>';
+      p.innerHTML = '<div class="sp-aic"><div class="sp-aih">' + ICON.ai + '<h2>Assistant</h2><button type="button" class="x" aria-label="Close assistant"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>' +
+        '<div class="sp-aib" aria-live="polite"><div class="sp-aim bot"><p>Ask about parts, documents or claims you can access. I show my sources and can’t change anything.</p></div><div class="sp-ais">' + (AI_SUGG[getRole()] || AI_SUGG.ops).map(function (s) { return '<button type="button" data-ai-q>' + s + '</button>'; }).join('') + '</div></div>' +
+        '<div class="sp-aif"><div class="sp-aibox"><textarea rows="1" id="spAiIn" aria-label="Ask the assistant" placeholder="Ask about a part or a document"></textarea><button type="button" class="mic" aria-label="Voice input"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></svg></button><button type="button" class="send" aria-label="Ask"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5.5 11.5 6.5-6.5 6.5 6.5"></path></svg></button></div></div></div>' +
+        '';
+      var st = aiState();
+      if (st.html) { p.querySelector('.sp-aib').innerHTML = st.html; aiPending = st.pending || ''; if (st.on) p.querySelectorAll('.ai-cite[data-ai-doc="' + st.on + '"]').forEach(function (c) { c.classList.add('on'); }); }
+      if (still) p.classList.add('still');
+      document.documentElement.style.setProperty('--sp-ai-top', (function () { var h = document.querySelector('header.top'); return h ? Math.max(0, Math.round(h.getBoundingClientRect().bottom)) : 0; })() + 'px');
+      document.body.classList.add('sp-ai-push'); aiPush(true);
+      var sc = document.createElement('div'); sc.className = 'sp-aiscrim'; sc.addEventListener('click', function () { aiClose(); }); document.body.appendChild(sc);
       document.body.appendChild(p);
-      p.querySelector('textarea').focus({ focusVisible: false });
+      // Back on a page: start at the step whose source was opened, or at the last question; never mid-line.
+      if (st.html) { var b0 = p.querySelector('.sp-aib'), on = st.on && p.querySelector('.ai-cite.on'), mes = p.querySelectorAll('.sp-aim.me'); var tgt = on ? (on.closest('li, .ai-top, .ai-fact, figure') || on) : mes[mes.length - 1]; if (tgt) b0.scrollTop = aiTopOf(b0, tgt); }
+      aiHint();
+      if (!still) p.querySelector('textarea').focus({ focusVisible: false });
+      aiSave();
     }
     if (q) aiAsk(q);
   }
@@ -286,33 +551,40 @@
     aiBusy = true;
     setTimeout(function () {
       var a = aiAnswer(q), e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      if (a.rich) { wait.className = 'sp-aim bot rich'; wait.innerHTML = aiHubHtml(); } else
       wait.innerHTML = a.p.map(function (x) { return '<p>' + e(x) + '</p>'; }).join('') +
         (a.stale ? '<div class="lim warn">Some of this data is old. Check the time on each source.</div>' : '') +
         (a.none ? '<div class="lim">No answer without a source.</div>' : '') +
         (a.refuse ? '<div class="lim">Your access decides what I can search.</div>' : '') +
         (a.s.length ? '<div class="src"><b>Sources</b>' + a.s.map(function (s) { return '<a href="' + s.h + '">' + e(s.l) + (s.m ? '<span>' + e(s.m) + '</span>' : '') + '</a>'; }).join('') + '</div>' : '') +
         (a.s.length ? '<div class="fb">Was this right? <button type="button" data-ai-fb>Yes</button><button type="button" data-ai-fb>No</button></div>' : '');
-      aiBusy = false;
-      var top = wait.offsetTop - b.offsetTop, room = b.clientHeight;
-      if (wait.offsetHeight > room) b.scrollTo({ top: top - 8, behavior: 'smooth' }); else wait.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      aiBusy = false; aiSave(); aiHint();
+      /* 12/15: long answers start with the question at the top edge, so no line is cut in half */
+      var room = b.clientHeight;
+      if (wait.offsetHeight > room) b.scrollTo({ top: aiTopOf(b, me), behavior: 'smooth' }); else wait.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }, 700);
   }
   window.SP_NAV.askAI = function (q) { aiOpen(q); };
+  window.SP_NAV.aiRepush = function () { if (aiEl()) aiPush(true); }; /* 12/15: a page that builds its content later (the document reader) moves it beside the open panel */
   // ?ask=… opens the assistant with that question, so flow diagrams can link straight to an answer (2026-11-26).
   (function () { var q = new URLSearchParams(location.search).get('ask'); if (q) setTimeout(function () { aiOpen(q); }, 300); })();
+  // The panel was open on the previous page: open it again, without the slide-in, with the same conversation.
+  (function () { if (aiState().open && innerWidth > 1200 && !new URLSearchParams(location.search).get('ask')) { var go = function () { aiOpen(null, true); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); } })();
   document.addEventListener('click', function (e) {
     var t = e.target, p = aiEl(); if (!p || !p.contains(t)) return;
     if (t.closest('.x')) aiClose();
     else if (t.closest('.send')) aiAsk(p.querySelector('textarea').value);
     else if (t.closest('[data-ai-q]')) aiAsk(t.closest('[data-ai-q]').textContent);
-    else if (t.closest('[data-ai-fb]')) { var fb = t.closest('.fb'); fb.textContent = 'Thanks. Your feedback goes to the assistant team.'; }
+    else if (t.closest('[data-ai-fb]')) { var fb = t.closest('.fb'); fb.textContent = 'Thanks. Your feedback goes to the assistant team.'; aiSave(); }
   });
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('ai-fact') && e.target.hasAttribute('data-ai-doc')) { e.target.click(); return; }
     var p = aiEl(); if (!p) return;
     if (e.key === 'Escape' && !document.querySelector('.sp-pop')) aiClose();
     if (e.target.id === 'spAiIn' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); aiAsk(e.target.value); }
+    if (e.target.id === 'spAiIn' && e.key === 'Tab' && !e.shiftKey && !e.target.value && e.target.placeholder === AI_SERIAL) { e.preventDefault(); e.target.value = AI_SERIAL; }
   });
-  document.addEventListener('input', function (e) { if (e.target.id === 'spAiIn') { e.target.style.height = 'auto'; e.target.style.height = Math.min(140, e.target.scrollHeight) + 'px'; } });
+  document.addEventListener('input', function (e) { if (e.target.id === 'spAiIn') { e.target.style.setProperty('height', '38px', 'important'); e.target.style.setProperty('height', Math.min(138, e.target.scrollHeight) + 'px', 'important'); } });
   // ===== end AI assistant panel =====
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
