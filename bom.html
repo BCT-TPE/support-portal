@@ -1128,7 +1128,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     var groups = []; rows.forEach(function (o) { if (groups.indexOf(o.l[0]) < 0) groups.push(o.l[0]); });
     var subs = v.subs || {};
     return groups.map(function (g) {
-      return '<tr class="grp"><td colspan="' + (mode === 'edit' ? 6 : 5) + '">' + esc(g) + '</td></tr>' + rows.filter(function (o) { return o.l[0] === g; }).map(function (o) {
+      return '<tr class="grp"><td colspan="' + (mode === 'edit' ? 6 : 5) + '"><span class="grp-l">' + esc(g) + '</span></td></tr>' + rows.filter(function (o) { return o.l[0] === g; }).map(function (o) {
         var l = o.l, p = S.PM[l[1]], i = v.lines.indexOf(l), err = mode === 'edit' && (!(l[2] > 0) ? 'Quantity must be more than 0.' : '');
         var sub = subs[l[1]] || (p && p.sub ? [p.sub[0], ''] : null);
         var subHtml = (sub && (p && p.status === 'Obsolete') ? '<span>Substitute: <a href="parts.html#' + sub[0] + '">' + esc(sub[0]) + '</a>' + (sub[1] ? ' · ' + esc(sub[1]) : '') + (subs[l[1]] ? '' : ' (not approved in this revision)') + '</span>' : '') + (l[3] ? '<span>' + esc(l[3]) + '</span>' : '');

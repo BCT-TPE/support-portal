@@ -51,7 +51,8 @@
 - header 的 AI、鈴鐺、W45、頭像統一 34px。
 - 助理面板打開時（1201px 以上，Candace 12/15）：
   - Claims、Documents、Firmware、Service BOM、Admin、Parts 的表格在卡片裡左右捲，表頭停在表格上方，不再超出卡片跑到面板旁邊；Parts 的 Substitute 名稱太長時用「…」。全站 12 個畫面 × 4 個角色 × 1440／1280／1201 檢查過。
-  - （原本只修了 Claims 和 Firmware），不再超出卡片跑到面板旁邊（紅框那條色塊）。Claims 列表照 Conversation 面板打開時的排法：工具列換行、第一欄和最後一欄固定。
+  - （原本只修了 Claims 和 Firmware）
+  - 表格左右捲時，第一欄固定不動（Documents 的 Document、Firmware 的 Release、Service BOM 的 Service part、Parts 的 Warehouse），其他欄從它底下捲過；Service BOM 的分組名稱（Rear wheel）也停在左邊。，不再超出卡片跑到面板旁邊（紅框那條色塊）。Claims 列表照 Conversation 面板打開時的排法：工具列換行、第一欄和最後一欄固定。
   - 文件閱讀頁從 AI 出處進來（面板已經開著）時，頁面也會讓出面板的位置；原本文件跑到面板底下。
   - Messages 選單、提示在面板上面。
 - 「New message on …」通知卡先不自己跳出來（Candace 12/15）。8 個頁面都只關掉計時，程式留著，搜尋 `Put back: setTimeout(notify, 8000)` 可以恢復。
