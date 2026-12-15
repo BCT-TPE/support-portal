@@ -1130,6 +1130,20 @@ a.hp-row:hover{background:var(--surface-hover)}
     return Object.assign({ title: title, desc: desc, n: list.length, rows: list.slice(0, 4).map(map || function (c) { return claimRow(c); }), cta: { label: 'Open Claims', href: 'index.html' } }, extra || {});
   };
   var sample = function (title, desc, rows, cta) { return { title: title, desc: desc, n: rows.length, rows: rows, sample: true, cta: cta }; };
+  /* 2026-12-15 BOM revisions on Home come from the Service BOM page's tab state (bm-state-v1), so a release, return or new BOM shows here too.
+     Before the page is opened, the same starting data as bom.html. Each row opens that revision. */
+  var bomRows = function (sts, review) {
+    var ms = null; try { ms = JSON.parse(sessionStorage.getItem('bm-state-v1') || 'null'); } catch (e) {}
+    if (!ms) ms = [{ id: 'tcr', name: 'TCR Advanced Pro 1 2026', revs: [{ r: 'B', st: 'Returned', at: 'Nov 15, 2026', returned: 'Quantity on the chainwheel line is 0.' }] },
+                   { id: 'defy', name: 'Defy Advanced 3 2021', revs: [{ r: 'D', st: 'In review', at: 'Nov 18, 2026' }] }];
+    var order = { Returned: 0, Draft: 1, 'In review': 2 }, out = [];
+    ms.forEach(function (m) { m.revs.forEach(function (v) { if (sts.indexOf(v.st) > -1) out.push({ m: m, v: v }); }); });
+    out.sort(function (a, b) { return order[a.v.st] - order[b.v.st]; });
+    return out.map(function (o) { var v = o.v, short = o.m.name.replace(/ \d{4}$/, '');
+      return { t: short + ' · Revision ' + v.r, href: 'bom.html?rev=' + v.r + '#' + o.m.id,
+        s: v.st === 'Returned' ? 'Returned: ' + (v.returned || '').replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : v.st === 'In review' ? 'Sent for review ' + v.at.slice(0, 6) : 'Draft · saved ' + v.at.slice(0, 6),
+        c: review ? ['Review', 'info'] : [v.st, v.st === 'Returned' ? 'bad' : v.st === 'In review' ? 'info' : 'line'] }; });
+  };
 
   var ROLE = {
     ops: { hi: 'Coordinate claims from intake to close.', ask: ['Which unassigned claims are oldest?', 'Show claims waiting on the dealer', 'Has TK-26-11-512A been claimed before?'], go: ['claims', 'bom', 'parts', 'docs'], queues: function () {
@@ -1144,11 +1158,13 @@ a.hp-row:hover{background:var(--surface-hover)}
         q('Ready for review', 'Triage is done. Evidence is waiting for your decision.', C.filter(function (c) { return c[1] === 0 && own(c) && (has(c, 'Waiting for review') || has(c, 'Photos sent')); }), function (c) { return claimRow(c, ['Review', 'info']); }),
         q('Part on the way', 'You asked for the physical part. Review continues when it arrives.', C.filter(function (c) { return has(c, 'Waiting for receipt'); }), function (c) { return claimRow(c, ['In transit', 'warn']); })
       ]; } },
-    approver: { hi: 'Approve, partly approve or reject each line within your limit.', ask: ['Which approvals are over my limit?', 'Summarise TK-26-11-DF3D before I approve', 'How many credits did I approve this month?'], go: ['claims', 'docs'], queues: function () {
+    approver: { hi: 'Approve, partly approve or reject each line within your limit.', ask: ['Which approvals are over my limit?', 'Summarise TK-26-11-DF3D before I approve', 'How many credits did I approve this month?'], go: ['claims', 'bom', 'docs'], queues: function () {
       return [
         q('Awaiting your approval', 'Quality has recommended a decision.', C.filter(function (c) { return has(c, 'credit awaiting approval'); }), function (c) { return claimRow(c, late(c) ? ['Overdue', 'bad'] : ['Approve', 'info']); }),
-        q('Mixed decisions', 'Some lines approved, some rejected. Check before they go to ERP.', C.filter(function (c) { return c[1] === 1 && has(c, 'mixed lines'); }), function (c) { return claimRow(c, ['Mixed', 'warn']); })
-      ]; } },
+        q('Mixed decisions', 'Some lines approved, some rejected. Check before they go to ERP.', C.filter(function (c) { return c[1] === 1 && has(c, 'mixed lines'); }), function (c) { return claimRow(c, ['Mixed', 'warn']); }),
+        /* 12/15: BRD BOM 04, the approver reviews BOM revisions */
+        sample('BOM revisions to review', 'Sent by the BOM owner. Approve and release, or return.', bomRows(['In review'], true), { label: 'Open Service BOM', href: 'bom.html' })
+      ].filter(function (x) { return x.n; }); } },
     finance: { hi: 'Confirm amounts, post credits and reconcile them.', ask: ['Which credits failed to post?', 'Approved versus posted this month', 'Is there a credit for TK-26-11-86E5?'], go: ['claims'], queues: function () {
       return [
         q('Credits to post', 'Approved. Send to ERP and record the credit number.', C.filter(function (c) { return has(c, 'Approved, awaiting ERP'); }), function (c) { return claimRow(c, ['To post', 'warn']); }),
@@ -1163,11 +1179,7 @@ a.hp-row:hover{background:var(--surface-hover)}
     bom: { hi: 'Keep service parts, substitutes and revisions correct.', ask: ['Which BOMs use the discontinued rear hub?', 'What changed in Defy Advanced 3 Revision C?', 'Claims waiting for a technical decision'], go: ['bom', 'parts', 'docs'], queues: function () {
       return [
         q('Technical decision needed', 'The configuration is unclear. Pick the right part.', C.filter(function (c) { return c[1] === 0 && !/^2[17]/.test(c[3]); }).slice(0, 3), function (c) { return claimRow(c, ['Decide', 'warn']); }, { cta: { label: 'Open Claims', href: 'index.html' } }),
-        sample('BOM revisions', 'Drafts you own and revisions sent back by the reviewer.', [
-          { t: 'Defy Advanced 3 · Revision D', s: 'Adds the substitute rear hub · sent Nov 18', c: ['In review', 'info'] },
-          { t: 'TCR Advanced Pro 1 · Revision B', s: 'Returned: quantity on line 14', c: ['Returned', 'bad'] },
-          { t: 'Trance X 29 · Revision F', s: 'Sent for review on Nov 18', c: ['In review', 'info'] }
-        ], { label: 'Open Service BOM', href: 'bom.html' })
+        sample('BOM revisions', 'Drafts you own and revisions sent back by the reviewer.', bomRows(['Returned', 'Draft', 'In review']), { label: 'Open Service BOM', href: 'bom.html' })
       ]; } },
     content: { hi: 'Publish technical documents and firmware, and withdraw them when needed.', ask: ['Which documents have no Hungarian version?', 'Who downloaded RideControl Go 2.4.1?', 'Documents linked to open claims'], go: ['docs', 'fw'], queues: function () {
       return [

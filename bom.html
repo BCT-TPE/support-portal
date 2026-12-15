@@ -1052,6 +1052,110 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 /* 2026-12-08 .bm-rev select styles removed: nav.js draws the DS dropdown. */
 .bm-sub{display:grid;gap:2px;font-size:var(--text-xs);color:var(--ink-muted);max-width:280px}
 .bm-sub a{color:var(--brand-text);font-weight:600}
+/* 2026-12-15 draft: substitute and note fields in the Substitute and notes column; the hint line is always there so nothing jumps */
+.bm-ed{display:grid;gap:6px;min-width:220px;max-width:280px}
+.bm-ed .sp-in{width:100%}
+.bm-hint{min-height:16px;font-size:var(--text-xs);line-height:16px;color:var(--ink-muted);margin-top:-2px}
+.bm-hint.err{color:var(--danger)}
+.bm-hint .sp-link{font-size:inherit;font-weight:600}
+/* 2026-12-15 copied from docs.html (2026-12-08 Prototype guide, Candace): bottom-left, for people reviewing the prototype only, not a product feature.
+   Always starts collapsed. Shows this page's flow, what the current View as role does here, and links that set up a step.
+   Delete this CSS, the .gd-* markup and the guide script block to roll back. Backup: scratchpad/bak-1208d/docs.before-guide.html */
+/* 2026-12-08 always on the top layer, under dialogs (1100) and toasts */ .gd-pill{position:fixed;left:20px;bottom:20px;z-index:1000;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow-menu);font:600 var(--text-sm)/1 var(--font-sans);color:var(--ink);cursor:pointer}
+.gd-pill:hover{background:var(--surface-hover)}
+/* 2026-12-08 dark pill, same colour as the site's dark tooltip, so it reads as not part of the product. */
+.gd-pill{background:var(--ink);border-color:var(--ink);color:#fff}
+.gd-pill:hover{background:var(--ink-strong, var(--ink));filter:brightness(1.15)}
+.gd-pill .sp-ptag{border-color:rgba(255,255,255,.6);color:#fff}
+.gd-pill[aria-expanded="true"]{display:none}
+.gd-card{position:fixed;left:20px;bottom:20px;z-index:1000;width:360px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-menu);font-family:var(--font-sans);animation:gd-in .14s ease-out both}
+.gd-card[hidden]{display:none}
+@keyframes gd-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gd-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 8px 10px 16px;border-bottom:1px solid var(--line-divider)}
+.gd-h b{display:flex;align-items:center;gap:8px;font-size:var(--text-md);font-weight:600;color:var(--ink)}
+.gd-b{padding:14px 16px 16px;display:grid;gap:14px;overflow:auto}
+.gd-b p{margin:0;font-size:var(--text-sm);line-height:1.5;color:var(--ink-body)}
+.gd-k{font-size:var(--text-xs);font-weight:600;color:var(--ink-muted);margin-bottom:6px}
+.gd-flow{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.gd-flow li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--radius-sm);font-size:var(--text-sm);color:var(--ink-body)}
+.gd-flow li i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--line-row);font-size:var(--text-xs);font-weight:600;color:var(--ink-muted)}
+.gd-flow li small{font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-flow li.me{background:var(--surface-active)}
+.gd-flow li.me i,.gd-flow li.me .gd-step i{background:var(--brand);color:#fff}
+.gd-flow li.gd-s{display:block;padding:0}
+.gd-step{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:var(--radius-sm);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gd-step:hover{background:var(--surface-hover)}
+.gd-flow li.me .gd-step{background:var(--surface-active)}
+.gd-step span{display:flex;align-items:center;gap:6px;min-width:0}
+.gd-doc{font-style:normal;font-size:var(--text-xs);font-weight:600;line-height:18px;padding:0 6px;border:1px solid var(--brand);border-radius:var(--radius-xs);color:var(--brand-text);background:var(--surface);white-space:nowrap}
+.gd-flow li.me small{color:var(--brand-text);font-weight:600}
+.gd-card .gd-flow{display:flex;flex-direction:column;gap:4px}
+.gd-card .gd-flow li.gd-back{display:block;padding:0 8px 2px 38px;font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-do{margin:0;padding-left:18px;display:grid;gap:4px;font-size:var(--text-sm);line-height:1.5;color:var(--ink-body)}
+.gd-card .gd-flow li.gd-end{display:block;padding:6px 8px;background:none}
+.gd-card .gd-flow li.gd-sub{display:block;padding:0 8px 4px;background:none}
+.gd-end-h{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:8px}
+.gd-end-h i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--line-row);font-size:var(--text-xs);font-weight:600;color:var(--ink-muted)}
+.gd-end.me .gd-end-h i{background:var(--brand);color:#fff}
+.gd-ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 0 30px}
+.gd-eb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:inherit;font-size:var(--text-sm);color:var(--ink-body);text-align:left;cursor:pointer}
+.gd-eb:hover{background:var(--surface-hover);border-color:var(--line-hover)}
+.gd-eb span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gd-eb small{font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-eb.on{background:var(--surface-active);border-color:var(--brand-line)}
+.gd-eb.on small{color:var(--brand-text);font-weight:600}
+.gd-flow li.me .gd-eb:not(.on) small{color:var(--ink-muted);font-weight:400}
+.gd-qh{display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:600 var(--text-xs)/1.5 var(--font-sans);color:var(--ink-muted);cursor:pointer}
+.gd-qh:hover{text-decoration:underline}
+.gd-qh svg{transition:transform .14s ease-out}
+.gd-qh[aria-expanded="true"] svg{transform:rotate(90deg)}
+.gd-qh i{font-style:normal;min-width:20px;padding:0 6px;border-radius:999px;background:var(--line-row);text-align:center;color:var(--ink-muted)}
+.gd-ql[hidden],.gd-vl[hidden]{display:none}
+.gd-vl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.gd-vr{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;row-gap:2px;padding:6px 8px;border:0;border-radius:var(--radius-sm);background:none;font:inherit;text-align:left;cursor:pointer}
+.gd-vr:hover{background:var(--surface-hover)}
+.gd-vr.on{background:var(--surface-active);cursor:default}
+.gd-vn{font-size:var(--text-sm);font-weight:600;color:var(--ink)}
+.gd-vr small{grid-column:2;font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-vr.on small{color:var(--brand-text)}
+.gd-dots{display:inline-flex}
+.gd-dots b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:10px;font-weight:700;box-shadow:0 0 0 2px var(--surface)}
+.gd-dots b+b{margin-left:-6px}
+.gd-ql{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.gd-ql li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px;font-size:var(--text-sm);line-height:1.5;color:var(--ink-body)}
+.gd-ql small{display:block;font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-ql b{font-size:var(--text-xs);font-weight:600;color:var(--warn-text)}
+/* 2026-12-08 延伸功能 tag (not in the BRD, added by the prototype), role avatars next to role names, 「這一步」 block. */
+.gd-ext{display:inline-block;font-style:normal;font-size:var(--text-xs);font-weight:600;line-height:18px;padding:0 6px;border-radius:var(--radius-xs);background:var(--warn-bg);color:var(--warn-text);white-space:nowrap;vertical-align:middle}
+.gd-b p.gd-leg[hidden]{display:none}
+.gd-b p.gd-leg{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 0 8px;font-size:var(--text-xs);color:var(--ink-muted)}
+.gd-leg .sp-link{font-size:var(--text-xs)}
+.gd-av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:999px;font-size:10px;font-weight:700;line-height:1}
+.gd-av.sm{width:16px;height:16px;font-size:8px}
+.gd-step small,.gd-eb small{display:inline-flex;align-items:center;gap:6px}
+.gd-who{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gd-wh{display:flex;align-items:center;gap:6px;min-height:20px;font-size:var(--text-sm);font-weight:600;color:var(--ink)}
+.gd-who .gd-do{margin-top:4px;padding-left:44px;list-style:disc}
+.gd-ql li.gd-hl{background:var(--warn-bg);border-radius:var(--radius-sm)}
+.gd-ql li{transition:background .3s}
+.gd-flash td{animation:gd-flash 1.6s ease-out}
+@keyframes gd-flash{0%,40%{background:var(--surface-active)}}
+/* Desktop: the open guide docks on the left under the header and pushes the page, so it never covers the buttons it points to.
+   1200 and below: it floats (sheet on phones) and closes itself after taking you to a document. */
+@media (min-width:1201px){.gd-card{top:64px;left:0;bottom:0;width:360px;max-height:none;border-radius:0;border-width:0 1px 0 0;box-shadow:none}body.gd-dock .ptitle,body.gd-dock #bm{margin-left:360px}}
+.gd-bar{position:fixed;left:20px;bottom:20px;z-index:1000;display:flex;align-items:center;gap:6px} /* 2026-12-10 pill + hide (x) for clean screenshots; G or reload brings it back */
+.gd-bar .gd-pill{position:static}
+.gd-bar[hidden],.gd-bar:has(.gd-pill[aria-expanded="true"]){display:none}
+.gd-hide{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--ink);border-radius:999px;background:var(--ink);box-shadow:var(--shadow-menu);color:#fff;cursor:pointer}
+.gd-hide:hover{filter:brightness(1.15)}
+.gd-hide:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:770px){.gd-pill{left:12px;bottom:12px}.gd-bar{left:12px;bottom:12px}.gd-card{left:0;right:0;bottom:0;width:auto;max-height:70vh;border-radius:var(--radius-lg) var(--radius-lg) 0 0}}
+
+.gd-flash-c{animation:gd-flash-c 1.6s ease-out}@keyframes gd-flash-c{0%,40%{box-shadow:0 0 0 2px var(--brand-line-soft)}}
+
+/* group rows (Rear wheel) span the table: the cell itself does not pin, its label stays at the left while the table scrolls sideways */
+.sp-t td[colspan]{position:static!important;box-shadow:none!important}
+.sp-t td[colspan]>.grp-l{position:sticky;left:20px}
 .bm-hist{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .bm-hist li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line-row);font-size:var(--text-sm)}
 .bm-hist li:first-child{border-top:0}
@@ -1098,7 +1202,20 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     ] }
   ];
   var TAG = { 'Released': 'ok', 'In review': 'info', 'Draft': '', 'Returned': 'bad', 'Superseded': 'line' };
-  var cur = { m: 'defy', r: null, edit: null, q: '', st: 'all' };
+  /* 2026-12-15 gap fixes (BRD BOM 01, 05, 07). Changes are kept in this tab (sessionStorage) so Home and the claim page see a released revision.
+     To undo: restore bak bom.html.before-gap. */
+  var STK = 'bm-state-v1';
+  /* reload = back to the sample data, like Documents (also forgets claims moved to a newer revision) */
+  try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'reload') { sessionStorage.removeItem(STK); sessionStorage.removeItem('tk-bomrev-v1'); } } catch (e) {}
+  try { var saved = JSON.parse(sessionStorage.getItem(STK) || 'null'); if (saved) saved.forEach(function (sm) { var m0 = MODELS.filter(function (x) { return x.id === sm.id; })[0]; if (m0) m0.revs = sm.revs; else MODELS.push(sm); }); } catch (e) {}
+  var persist = function () { try { sessionStorage.setItem(STK, JSON.stringify(MODELS)); } catch (e) {} };
+  /* Models that have no Service BOM yet (sample data). The BOM owner starts one with New BOM. */
+  var NEW_MODELS = [{ id: 'revolt', name: 'Revolt Advanced 1 2026', group: 'Gravel · Adventure' }, { id: 'talon', name: 'Talon 29 1 2026', group: 'Mountain · Hardtail' }, { id: 'escape', name: 'Escape 2 City Disc 2026', group: 'City · Fitness' }];
+  var freeModels = function () { return NEW_MODELS.filter(function (n) { return !MODELS.some(function (x) { return x.id === n.id; }); }); };
+  /* BRD BOM 05 effective date: same ranges as the Documents Effective filter (no custom range here). Counts the released revision's effective date. */
+  var EFF_R = [[0, 'All dates'], [30, 'Last 30 days'], [90, 'Last 90 days'], [365, 'Last year']];
+  var effMatch = function (x, d) { if (!d) return true; var rl = x.revs.filter(function (v) { return v.st === 'Released'; })[0]; return !!rl && (new Date(TODAY) - new Date(rl.at)) / 864e5 <= d; };
+  var cur = { m: 'defy', r: null, edit: null, q: '', st: 'all', eff: 0 };
   /* 2026-12-08 BRD BOM 05: filter the model list by revision status. 'all' = every model (an empty value would be read as a placeholder by the dropdown). */
   var openRev = function (x) { return x.revs.filter(function (y) { return y.st !== 'Released' && y.st !== 'Superseded'; })[0]; };
   var ST_F = [['all', 'All models'], ['review', 'Revision in review'], ['draft', 'Draft or returned'], ['released', 'Released only']];
@@ -1106,6 +1223,10 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   var model = function () { return MODELS.filter(function (m) { return m.id === cur.m; })[0]; };
   var released = function (m) { return m.revs.filter(function (v) { return v.st === 'Released'; })[0]; };
   var rev = function () { var m = model(); return m.revs.filter(function (v) { return v.r === cur.r; })[0] || released(m) || m.revs[0]; };
+  /* Substitute typed in a draft: '' when fine, else the error shown under the field. */
+  var subErr = function (code, sc) { if (!sc) return ''; var sp = S.PM[sc]; return !sp ? 'No part found for "' + sc + '".' : sc === code ? 'Pick a different part.' : sp.status === 'Obsolete' ? 'This part is obsolete too.' : ''; };
+  var subHint = function (code) { var es = (cur.edit.subs || {})[code] || ['', ''], er = subErr(code, es[0]), p = S.PM[code];
+    return er ? esc(er) : es[0] ? esc(S.PM[es[0]].name) : p && p.sub ? 'Parts suggests ' + esc(p.sub[0]) + '. <button type="button" class="sp-link" data-act="usesub" data-code="' + esc(code) + '">Use it</button>' : ''; };
   var role = S.role;
   var ICON = {
     x: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>',
@@ -1124,7 +1245,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   }
 
   function lineRows(v, mode) {
-    var rows = mode === 'diff' ? diff(v) : v.lines.map(function (l) { return { l: l, k: '' }; });
+    var rows = (mode === 'diff' && diff(v)) || v.lines.map(function (l) { return { l: l, k: '' }; });
     var groups = []; rows.forEach(function (o) { if (groups.indexOf(o.l[0]) < 0) groups.push(o.l[0]); });
     var subs = v.subs || {};
     return groups.map(function (g) {
@@ -1136,7 +1257,11 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
           '<td>' + S.partCell(l[1]) + '</td>' +
           '<td class="num">' + (mode === 'edit' ? '<input class="sp-in sp-qty' + (err ? ' bad' : '') + '" type="text" inputmode="numeric" value="' + l[2] + '" data-qty="' + i + '" aria-label="Quantity for ' + esc(l[1]) + '"><div class="sp-err">' + esc(err) + '</div>' : l[2] + ' ' + esc(p ? p.unit : 'pcs')) + '</td>' +
           '<td>' + (p && p.status === 'Obsolete' ? '<span class="sp-tag bad">Obsolete</span>' : '<span class="sp-tag line">Active</span>') + '</td>' +
-          '<td><div class="bm-sub">' + (subHtml || '<span>—</span>') + '</div></td>' +
+          (mode === 'edit' ? '<td>' + (p && p.status === 'Obsolete'
+            ? (function () { var es = (cur.edit.subs || {})[l[1]] || ['', ''], er = subErr(l[1], es[0]);
+                return '<div class="bm-ed"><input class="sp-in' + (er ? ' bad' : '') + '" data-sub="' + esc(l[1]) + '" value="' + esc(es[0]) + '" placeholder="Substitute part (optional)" aria-label="Substitute for ' + esc(l[1]) + '"><div class="bm-hint' + (er ? ' err' : '') + '" data-hint="' + esc(l[1]) + '">' + subHint(l[1]) + '</div><input class="sp-in" data-cond="' + esc(l[1]) + '" value="' + esc(es[1]) + '" placeholder="When to use it (optional)" aria-label="When to use the substitute for ' + esc(l[1]) + '"></div>'; })()
+            : '<div class="bm-ed"><input class="sp-in" data-note="' + i + '" value="' + esc(l[3]) + '" placeholder="Note (optional)" aria-label="Note for ' + esc(l[1]) + '"></div>') + '</td>'
+          : '<td><div class="bm-sub">' + (subHtml || '<span>—</span>') + '</div></td>') +
           '<td>' + (role() === 'dealer' ? '' : '<a href="parts.html#' + l[1] + '" style="text-decoration:none">' + S.stockTag(l[1]) + '</a>') + '</td>' +
           (mode === 'edit' ? '<td><button type="button" class="bm-x" data-del="' + i + '" aria-label="Remove ' + esc(l[1]) + '">' + ICON.x + '</button></td>' : '') + '</tr>';
       }).join('');
@@ -1154,42 +1279,58 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
       else if (!draft) h = '<button type="button" class="sp-btn pri" data-act="new">Start a new revision</button>';
       else h = '<button type="button" class="sp-btn" data-act="open" data-r="' + draft.r + '">Open Revision ' + draft.r + ' (' + draft.st.toLowerCase() + ')</button>';
     } else if (r === 'approver' && v.st === 'In review') h = '<button type="button" class="sp-btn" data-act="return">Return</button><button type="button" class="sp-btn pri" data-act="approve">Approve and release</button>';
+    /* BRD BOM 01: the first BOM of a model. Secondary, left of the model's own button. */
+    if (r === 'bom' && !cur.edit && freeModels().length) h = '<button type="button" class="sp-btn" data-act="newbom"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New BOM</button>' + h;
     document.getElementById('spActs').innerHTML = h;
   }
 
   function render() {
     var root = document.getElementById('bm'), r = role();
     if (r === 'dealer') { root.innerHTML = '<div class="sp-bar">' + ICON.info + '<span>Dealers do not see Service BOM in this proposal (Q8). Switch the role on <a class="sp-link" href="home.html">Home</a> to look around.</span></div>'; document.getElementById('spActs').innerHTML = ''; return; }
-    var m = model(), v = cur.edit || rev(), q = cur.q.toLowerCase();
-    var list = MODELS.filter(stMatch).filter(function (x) { return !q || (x.name + ' ' + x.group).toLowerCase().indexOf(q) > -1 || x.revs.some(function (y) { return y.lines.some(function (l) { return l[1].toLowerCase().indexOf(q) > -1 || ((S.PM[l[1]] || {}).name || '').toLowerCase().indexOf(q) > -1; }); }); });
-    var side = '<aside class="sp-card sp-side" aria-label="Models"><div class="sp-sh"><div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="bmQ" type="search" aria-label="Search models or part numbers" placeholder="Model or part number" value="' + esc(cur.q) + '"></div>' +
-      '<select class="sp-in bm-stf" id="bmSt" aria-label="Revision status">' + ST_F.map(function (o) { var n = MODELS.filter(function (x) { var k = cur.st; cur.st = o[0]; var r = stMatch(x); cur.st = k; return r; }).length; return '<option value="' + o[0] + '"' + (o[0] === cur.st ? ' selected' : '') + '>' + o[1] + ' (' + n + ')</option>'; }).join('') + '</select></div>' +
+    /* a new model whose first revision was cancelled or discarded has nothing to show: take it out again */
+    if (!cur.edit) { for (var di = MODELS.length - 1; di >= 0; di--) if (!MODELS[di].revs.length) { if (MODELS[di].id === cur.m) { cur.m = MODELS[0].id; cur.r = null; } MODELS.splice(di, 1); } }
+    persist();
+    var m = model(), v = cur.edit || rev(), q = cur.q.toLowerCase(), base = released(m);
+    /* search: model, part number or name, and the component group (Rear wheel) */
+    var list = MODELS.filter(stMatch).filter(function (x) { return effMatch(x, cur.eff); }).filter(function (x) { return !q || (x.name + ' ' + x.group).toLowerCase().indexOf(q) > -1 || x.revs.some(function (y) { return y.lines.some(function (l) { return l[1].toLowerCase().indexOf(q) > -1 || l[0].toLowerCase().indexOf(q) > -1 || ((S.PM[l[1]] || {}).name || '').toLowerCase().indexOf(q) > -1; }); }); });
+    /* the open model was filtered out: open the first one that matches (not while editing) */
+    if (!cur.edit && list.length && !list.some(function (x) { return x.id === cur.m; })) { cur.m = list[0].id; cur.r = null; m = model(); v = rev(); base = released(m); }
+    var side = '<aside class="sp-card sp-side" aria-label="Models"><div class="sp-sh"><div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="bmQ" type="search" aria-label="Search models, parts or components" placeholder="Model, part or component" value="' + esc(cur.q) + '"></div>' +
+      '<select class="sp-in bm-stf" id="bmSt" aria-label="Revision status">' + ST_F.map(function (o) { var n = MODELS.filter(function (x) { var k = cur.st; cur.st = o[0]; var r = stMatch(x); cur.st = k; return r; }).length; return '<option value="' + o[0] + '"' + (o[0] === cur.st ? ' selected' : '') + '>' + o[1] + ' (' + n + ')</option>'; }).join('') + '</select>' +
+      '<select class="sp-in bm-stf" id="bmEf" aria-label="Effective date">' + EFF_R.map(function (o) { var n = MODELS.filter(function (x) { return effMatch(x, o[0]); }).length; return '<option value="' + o[0] + '"' + (o[0] === cur.eff ? ' selected' : '') + '>' + (o[0] ? 'Effective in the ' + o[1].toLowerCase() : 'Effective on any date') + ' (' + n + ')</option>'; }).join('') + '</select></div>' +
       (list.length ? '<ul class="sp-pick">' + list.map(function (x) {
         var rl = released(x), open = x.revs.filter(function (y) { return y.st !== 'Released' && y.st !== 'Superseded'; })[0];
-        return '<li><button type="button" data-m="' + x.id + '" aria-current="' + (x.id === cur.m) + '"><b>' + esc(x.name) + '</b><span>' + esc(x.group) + ' · Rev ' + (rl ? rl.r : '—') + '</span>' + (open ? '<span class="sp-tag ' + TAG[open.st] + '">Rev ' + open.r + ' ' + esc(open.st.toLowerCase()) + '</span>' : '') + '</button></li>';
-      }).join('') + '</ul>' : '<div class="sp-none">No model matches. <button type="button" class="sp-link" data-act="clearf">Clear search and status</button></div>') + '</aside>';
+        return '<li><button type="button" data-m="' + x.id + '" aria-current="' + (x.id === cur.m) + '"><b>' + esc(x.name) + '</b><span>' + esc(x.group) + (rl ? ' · Rev ' + rl.r : '') + '</span>' + (open ? '<span class="sp-tag ' + TAG[open.st] + '">Rev ' + open.r + ' ' + esc(open.st.toLowerCase()) + '</span>' : '') + '</button></li>';
+      }).join('') + '</ul>' : '<div class="sp-none">No model matches. <button type="button" class="sp-link" data-act="clearf">Clear search and filters</button></div>') + '</aside>';
     var mode = cur.edit ? 'edit' : (v.st === 'In review' || v.st === 'Draft' || v.st === 'Returned') ? 'diff' : 'view';
     var bars = '';
-    if (v.st === 'Superseded') bars += '<div class="sp-bar">' + ICON.info + '<span>Revision ' + v.r + ' was replaced by Revision ' + released(m).r + '. Claims that locked Revision ' + v.r + ' still show it.</span></div>';
+    if (v.st === 'Superseded' && base) bars += '<div class="sp-bar">' + ICON.info + '<span>Revision ' + v.r + ' was replaced by Revision ' + base.r + '. Claims that locked Revision ' + v.r + ' still show it.</span></div>';
     if (v.st === 'Returned' && !cur.edit) bars += '<div class="sp-bar bad">' + ICON.info + '<span>Returned by the reviewer: ' + esc(v.returned) + '</span></div>';
-    if (v.st === 'In review') bars += '<div class="sp-bar info">' + ICON.info + '<span>' + (role() === 'approver' ? 'Waiting for your review. Check the highlighted lines against Revision ' + released(m).r + '.' : 'Waiting for the reviewer. The released Revision ' + released(m).r + ' stays in use until this one is approved.') + '</span></div>';
+    if (v.st === 'In review') bars += '<div class="sp-bar info">' + ICON.info + '<span>' + (!base ? (role() === 'approver' ? 'Waiting for your review. This is the first revision of this BOM.' : 'Waiting for the reviewer. This is the first revision of this BOM.') : role() === 'approver' ? 'Waiting for your review. Check the highlighted lines against Revision ' + base.r + '.' : 'Waiting for the reviewer. The released Revision ' + base.r + ' stays in use until this one is approved.') + '</span></div>';
     if (mode === 'view' && v.lines.some(function (l) { return (S.PM[l[1]] || {}).status === 'Obsolete'; })) bars += '<div class="sp-bar warn">' + ICON.info + '<span>One part in this revision is obsolete. Pick the substitute only if its note fits the bike.</span></div>';
-    var diffKey = mode !== 'view' ? '<div class="bm-diffkey"><span><i style="background:var(--ok-bg-soft);box-shadow:inset 0 0 0 1px var(--ok-line)"></i>Added</span><span><i style="background:var(--warn-bg);box-shadow:inset 0 0 0 1px var(--warn-line)"></i>Changed</span><span><i style="background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-line)"></i>Removed</span><span>Compared with Revision ' + released(m).r + '</span></div>' : '';
+    var diffKey = mode !== 'view' && base ? '<div class="bm-diffkey"><span><i style="background:var(--ok-bg-soft);box-shadow:inset 0 0 0 1px var(--ok-line)"></i>Added</span><span><i style="background:var(--warn-bg);box-shadow:inset 0 0 0 1px var(--warn-line)"></i>Changed</span><span><i style="background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-line)"></i>Removed</span><span>Compared with Revision ' + base.r + '</span></div>' : '';
+    /* claims moved to a newer revision on the claim page (tk-bomrev-v1) are listed under that revision */
+    var mv = {}; try { mv = JSON.parse(sessionStorage.getItem('tk-bomrev-v1') || '{}'); } catch (e) {}
+    var allCl = []; m.revs.forEach(function (x) { (x.claims || []).forEach(function (c) { allCl.push([c, x.r]); }); });
+    Object.keys(mv).forEach(function (c) { if (mv[c].m === m.id && !allCl.some(function (y) { return y[0] === c; })) allCl.push([c, mv[c].r]); });
+    var vcl = allCl.filter(function (y) { return (mv[y[0]] && mv[y[0]].m === m.id ? mv[y[0]].r : y[1]) === v.r; }).map(function (y) { return y[0]; });
     var main = '<section class="sp-card" aria-label="' + esc(m.name) + '">' +
       '<div class="sp-head">' + (m.img ? '<img src="' + m.img + '" alt="">' : '') + '<div class="sp-hm"><h2>' + esc(m.name) + '</h2><div class="sp-meta"><span>' + esc(m.group) + '</span><span>Owner <b>' + esc(m.owner) + '</b></span>' + (v.ok ? '<span>Approved by <b>' + esc(v.ok) + '</b></span><span>Effective from <b>' + esc(v.at) + '</b></span>' : '<span>Changed by <b>' + esc(v.by) + '</b> · ' + esc(v.at) + '</span>') + '</div></div>' +
-      '<div class="bm-rev"><label for="bmRev" class="sp-sub">Revision</label><select id="bmRev"' + (cur.edit ? ' disabled' : '') + '>' + m.revs.map(function (x) { return '<option value="' + x.r + '"' + (x.r === v.r ? ' selected' : '') + '>Revision ' + x.r + ' · ' + x.st + '</option>'; }).join('') + '</select><span class="sp-tag ' + TAG[cur.edit ? 'Draft' : v.st] + '">' + (cur.edit ? 'Editing' : esc(v.st)) + '</span></div></div>' +
+      '<div class="bm-rev"><label for="bmRev" class="sp-sub">Revision</label><select id="bmRev"' + (cur.edit ? ' disabled' : '') + '>' + (cur.edit && cur.edit.isNew ? [cur.edit] : []).concat(m.revs).map(function (x) { return '<option value="' + x.r + '"' + (x.r === v.r ? ' selected' : '') + '>Revision ' + x.r + ' · ' + x.st + '</option>'; }).join('') + '</select><span class="sp-tag ' + TAG[cur.edit ? 'Draft' : v.st] + '">' + (cur.edit ? 'Editing' : esc(v.st)) + '</span></div></div>' +
       (bars ? '<div class="sp-sec">' + bars + '</div>' : '') +
       (mode !== 'view' ? '<div class="sp-sec"><h3>Reason for this revision</h3>' + (cur.edit ? '<div class="sp-f"><textarea class="sp-in" id="bmReason" aria-label="Reason for this revision" placeholder="What changed and why">' + esc(v.reason || '') + '</textarea><div class="sp-err" id="bmReasonE"></div></div>' : '<p style="margin:0">' + esc(v.reason) + '</p>') + diffKey + '</div>' : '') +
       '<div class="sp-tw"><table class="sp-t"><thead><tr><th>Service part</th><th class="num">Qty</th><th>Status</th><th>Substitute and notes</th><th>' + (role() === 'dealer' ? '' : 'Stock') + '</th>' + (cur.edit ? '<th><span style="position:absolute;left:-9999px">Remove</span></th>' : '') + '</tr></thead><tbody>' + lineRows(v, mode) + '</tbody></table></div>' +
       (cur.edit ? '<div class="sp-sec"><h3>Add a service part</h3><div class="bm-add"><div class="sp-f"><label for="bmPn">Part number</label><input class="sp-in" id="bmPn" placeholder="For example 1529-165DQ2-03"><div class="sp-err" id="bmPnE"></div></div><div class="sp-f bm-q"><label for="bmQty">Qty</label><input class="sp-in sp-qty" id="bmQty" inputmode="numeric" value="1"><div class="sp-err" id="bmQtyE"></div></div><div class="sp-f bm-q"><label for="bmGrp">Group</label><select class="sp-in" id="bmGrp"><option>Rear wheel</option><option>Front wheel</option><option>Drivetrain</option></select></div><button type="button" class="sp-btn" data-act="add">Add</button></div></div>' : '') +
-      (v.claims ? '<div class="sp-sec"><h3>Claims that locked Revision ' + v.r + ' <span class="sp-n">' + v.claims.length + '</span></h3><div class="bm-claims">' + v.claims.map(function (c) { return '<a href="ticket.html?id=' + c + '&phase=0">' + c + '</a>'; }).join('') + '</div></div>' : '') +
+      (vcl.length ? '<div class="sp-sec"><h3>Claims that locked Revision ' + v.r + ' <span class="sp-n">' + vcl.length + '</span></h3><div class="bm-claims">' + vcl.map(function (c) { return '<a href="ticket.html?id=' + c + '&phase=0">' + c + '</a>'; }).join('') + '</div></div>' : '') +
       '<div class="sp-sec"><h3>Revision history</h3><ul class="bm-hist">' + m.revs.map(function (x) { return '<li><span><b>Revision ' + x.r + '</b><br><span class="sp-tag ' + TAG[x.st] + '">' + esc(x.st) + '</span></span><span>' + esc(x.reason) + '<br><span class="sp-sub">' + esc(x.by) + ' · ' + esc(x.at) + (x.ok ? ' · approved by ' + esc(x.ok) + ' · effective from ' + esc(x.at) : '') + '</span></span></li>'; }).join('') + '</ul></div>' +
       '</section>';
     root.innerHTML = '<div class="sp-split">' + side + main + '</div>';
+    /* 2026-12-15 same as Documents and Firmware: every model with a BOM, not changed by search or filters */
+    var h1 = document.querySelector('.sp-ptitle h1'); if (h1) h1.innerHTML = 'Service BOM<span class="sp-tn" aria-label="' + MODELS.length + ' models">' + MODELS.length + '</span>';
     acts(v);
   }
 
-  var snapOf = function (ed) { return JSON.stringify([ed.lines, ed.reason || '']); };
+  var snapOf = function (ed) { return JSON.stringify([ed.lines, ed.reason || '', ed.subs || {}]); };
   /* A new revision counts as changed as soon as it exists only in the editor: leaving it would lose it. */
   var dirty = function () { return !!cur.edit && (cur.edit.isNew || snapOf(cur.edit) !== cur.edit.snap); };
   function leaveEdit(then) {
@@ -1199,9 +1340,9 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   function startEdit(base, isNew) {
     var m = model();
     if (isNew) {
-      var next = String.fromCharCode(Math.max.apply(null, m.revs.map(function (x) { return x.r.charCodeAt(0); })) + 1);
-      cur.edit = { r: next, st: 'Draft', lines: clone(base.lines), by: m.owner, at: TODAY, reason: '', subs: {} , isNew: true };
-    } else cur.edit = { r: base.r, st: 'Draft', lines: clone(base.lines), by: base.by, at: TODAY, reason: base.reason, subs: base.subs, src: base };
+      var next = m.revs.length ? String.fromCharCode(Math.max.apply(null, m.revs.map(function (x) { return x.r.charCodeAt(0); })) + 1) : 'A';
+      cur.edit = { r: next, st: 'Draft', lines: clone(base.lines), by: m.owner, at: TODAY, reason: '', subs: JSON.parse(JSON.stringify(base.subs || {})), isNew: true };
+    } else cur.edit = { r: base.r, st: 'Draft', lines: clone(base.lines), by: base.by, at: TODAY, reason: base.reason, subs: JSON.parse(JSON.stringify(base.subs || {})), src: base };
     cur.edit.snap = snapOf(cur.edit);
     render();
   }
@@ -1212,15 +1353,33 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     var mb = t.closest('[data-m]'); if (mb) { var mid = mb.getAttribute('data-m'); if (cur.edit && mid === cur.m) return; leaveEdit(function () { cur.m = mid; cur.r = null; render(); }); return; }
     var a = t.closest('[data-act]'); if (!a) { var del = t.closest('[data-del]'); if (del && cur.edit) { cur.edit.lines.splice(+del.getAttribute('data-del'), 1); render(); } return; }
     var act = a.getAttribute('data-act'), m = model(), v = rev();
-    if (act === 'clearf') { cur.q = ''; cur.st = 'all'; render(); return; }
+    if (act === 'clearf') { cur.q = ''; cur.st = 'all'; cur.eff = 0; render(); return; }
+    if (act === 'usesub' && cur.edit) { var uc = a.getAttribute('data-code'), up = S.PM[uc]; cur.edit.subs = cur.edit.subs || {}; cur.edit.subs[uc] = [up.sub[0], (cur.edit.subs[uc] || ['', ''])[1]]; render(); var cf = document.querySelector('[data-cond="' + uc + '"]'); if (cf) cf.focus(); return; }
+    if (act === 'newbom') {
+      var fm0 = freeModels();
+      S.dialog({ title: 'New BOM', ok: 'Create draft', body:
+        '<div class="sp-f"><label for="bmNm">Model <i>*</i></label><select class="sp-in" id="bmNm"><option value="">Select a model</option>' + fm0.map(function (n) { return '<option value="' + n.id + '">' + esc(n.name) + '</option>'; }).join('') + '</select><div class="sp-err"></div></div>' +
+        '<div class="sp-f"><label for="bmFrom">Start from</label><select class="sp-in" id="bmFrom"><option value="">An empty BOM</option>' + MODELS.filter(function (x) { return released(x); }).map(function (x) { return '<option value="' + x.id + '">Parts of ' + esc(x.name) + ' · Revision ' + released(x).r + '</option>'; }).join('') + '</select></div>',
+        onOk: function (d) {
+          if (!S.need(d, '#bmNm', 'Select a model.')) return false;
+          var nid = d.querySelector('#bmNm').value, src = d.querySelector('#bmFrom').value, nm = fm0.filter(function (n) { return n.id === nid; })[0];
+          var srcM = MODELS.filter(function (x) { return x.id === src; })[0];
+          leaveEdit(function () {
+            MODELS.push({ id: nm.id, name: nm.name, group: nm.group, owner: 'Dániel Horváth', revs: [] });
+            cur.m = nm.id; cur.r = null; cur.q = ''; cur.st = 'all'; cur.eff = 0;
+            startEdit(srcM ? released(srcM) : { lines: [], subs: {} }, true);
+          });
+        } });
+      return;
+    }
     if (act === 'open') { cur.r = a.getAttribute('data-r'); render(); }
     if (act === 'new') startEdit(released(m), true);
     if (act === 'edit') startEdit(v, false);
     if (act === 'cancel') leaveEdit(render);
     if (act === 'save') {
       var ed0 = cur.edit; ed0.reason = document.getElementById('bmReason').value.trim(); cur.edit = null;
-      if (ed0.src) { ed0.src.lines = ed0.lines; ed0.src.reason = ed0.reason; ed0.src.at = TODAY; cur.r = ed0.src.r; }
-      else { m.revs.unshift({ r: ed0.r, st: 'Draft', lines: ed0.lines, by: ed0.by, at: TODAY, reason: ed0.reason, subs: {} }); cur.r = ed0.r; }
+      if (ed0.src) { ed0.src.lines = ed0.lines; ed0.src.reason = ed0.reason; ed0.src.subs = ed0.subs; ed0.src.at = TODAY; cur.r = ed0.src.r; }
+      else { m.revs.unshift({ r: ed0.r, st: 'Draft', lines: ed0.lines, by: ed0.by, at: TODAY, reason: ed0.reason, subs: ed0.subs }); cur.r = ed0.r; }
       render(); S.toast('Revision ' + cur.r + ' saved as a draft.', 'ok');
     }
     if (act === 'discard') S.dialog({ title: 'Discard Revision ' + v.r, ok: 'Discard draft', danger: true, body: '<p style="margin:0">' + esc(m.name) + '. This can\'t be undone.</p>', onOk: function () { m.revs.splice(m.revs.indexOf(v), 1); cur.r = null; render(); S.toast('Revision ' + v.r + ' discarded.', 'ok'); } });
@@ -1235,26 +1394,34 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     }
     if (act === 'submit') {
       var reason = document.getElementById('bmReason').value.trim(); cur.edit.reason = reason;
-      var bad = cur.edit.lines.some(function (l) { return !(l[2] > 0); });
+      var bad = cur.edit.lines.some(function (l) { return !(l[2] > 0) || subErr(l[1], ((cur.edit.subs || {})[l[1]] || [''])[0]); });
       document.getElementById('bmReasonE').textContent = reason ? '' : 'Write what changed and why.';
       document.getElementById('bmReason').classList.toggle('bad', !reason);
-      if (bad) { S.toast('Fix the highlighted lines before sending.'); return; }
+      if (bad) { render(); S.toast('Fix the highlighted lines before sending.'); return; }
       if (!reason) return;
       var ed = cur.edit; cur.edit = null;
-      if (ed.src) { ed.src.lines = ed.lines; ed.src.reason = ed.reason; ed.src.st = 'In review'; ed.src.at = TODAY; delete ed.src.returned; cur.r = ed.src.r; }
-      else { m.revs.unshift({ r: ed.r, st: 'In review', lines: ed.lines, by: ed.by, at: TODAY, reason: ed.reason, subs: {} }); cur.r = ed.r; }
+      if (ed.src) { ed.src.lines = ed.lines; ed.src.reason = ed.reason; ed.src.subs = ed.subs; ed.src.st = 'In review'; ed.src.at = TODAY; delete ed.src.returned; cur.r = ed.src.r; }
+      else { m.revs.unshift({ r: ed.r, st: 'In review', lines: ed.lines, by: ed.by, at: TODAY, reason: ed.reason, subs: ed.subs }); cur.r = ed.r; }
       render(); S.toast('Revision ' + cur.r + ' sent for review.', 'ok');
     }
     if (act === 'withdraw') { v.st = 'Draft'; render(); S.toast('Revision ' + v.r + ' is a draft again.', 'ok'); }
     if (act === 'return') S.dialog({ title: 'Return Revision ' + v.r, ok: 'Return', body: '<div class="sp-f"><label for="bmRet">Reason <i>*</i></label><textarea class="sp-in" id="bmRet" placeholder="What needs to change"></textarea><div class="sp-err"></div></div>', onOk: function (d) { if (!S.need(d, '#bmRet', 'Write a reason.')) return false; v.st = 'Returned'; v.returned = d.querySelector('#bmRet').value.trim(); render(); S.toast('Revision ' + v.r + ' returned to ' + m.owner + '.', 'ok'); } });
-    if (act === 'approve') S.dialog({ title: 'Approve and release Revision ' + v.r, ok: 'Approve and release', body: '<div class="sp-f"><label for="bmEff">Effective from <i>*</i></label><input class="sp-in" id="bmEff" value="' + TODAY + '"><div class="sp-err"></div></div>', onOk: function (d) { if (!S.need(d, '#bmEff', 'Enter a date.')) return false; var old = released(m); old.st = 'Superseded'; v.st = 'Released'; v.ok = 'Gábor Tóth'; v.at = d.querySelector('#bmEff').value.trim(); render(); S.toast('Revision ' + v.r + ' released. New claims use it from ' + v.at + '.', 'ok'); } });
+    if (act === 'approve') S.dialog({ title: 'Approve and release Revision ' + v.r, ok: 'Approve and release', body: '<div class="sp-f"><label for="bmEff">Effective from <i>*</i></label><input class="sp-in" id="bmEff" value="' + TODAY + '"><div class="sp-err"></div></div>', onOk: function (d) { if (!S.need(d, '#bmEff', 'Enter a date.')) return false; var old = released(m); if (old) old.st = 'Superseded'; v.st = 'Released'; v.ok = 'Gábor Tóth'; v.at = d.querySelector('#bmEff').value.trim(); render(); S.toast('Revision ' + v.r + ' released. New claims use it from ' + v.at + '.', 'ok'); } });
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'bmRev') { cur.r = e.target.value; render(); }
     if (e.target.id === 'bmSt') { cur.st = e.target.value; render(); var nb = document.getElementById('bmSt-btn'); if (nb) nb.focus(); }
+    if (e.target.id === 'bmEf') { cur.eff = +e.target.value; render(); var eb = document.getElementById('bmEf-btn'); if (eb) eb.focus(); }
+    /* substitute: checked when the field is left; only the hint under it changes, so focus stays where the user went */
+    if (e.target.dataset && e.target.dataset.sub != null && cur.edit) { var sc = e.target.dataset.sub, hv = document.querySelector('[data-hint="' + sc + '"]'); e.target.value = e.target.value.trim().toUpperCase(); var er = subErr(sc, e.target.value); e.target.classList.toggle('bad', !!er); if (hv) { hv.innerHTML = subHint(sc); hv.classList.toggle('err', !!er); } }
     if (e.target.dataset && e.target.dataset.qty != null && cur.edit) { var v = e.target.value.trim(); cur.edit.lines[+e.target.dataset.qty][2] = /^\d+$/.test(v) ? +v : 0; render(); }
   });
   document.addEventListener('input', function (e) { if (e.target.id === 'bmReason' && cur.edit) cur.edit.reason = e.target.value; });
+  document.addEventListener('input', function (e) {
+    var t = e.target, d = t.dataset; if (!cur.edit || !d) return;
+    if (d.note != null) cur.edit.lines[+d.note][3] = t.value;
+    if (d.sub != null || d.cond != null) { var c0 = d.sub != null ? d.sub : d.cond; cur.edit.subs = cur.edit.subs || {}; var es = cur.edit.subs[c0] || ['', '']; if (d.sub != null) es[0] = t.value.trim().toUpperCase(); else es[1] = t.value; if (es[0] || es[1]) cur.edit.subs[c0] = es; else delete cur.edit.subs[c0]; }
+  });
   document.addEventListener('input', function (e) { if (e.target.id === 'bmQ') { cur.q = e.target.value; var pos = e.target.selectionStart; render(); var n = document.getElementById('bmQ'); n.focus(); n.setSelectionRange(pos, pos); } });
   // Deep link: bom.html#defy opens that model; the Approver role lands on the revision waiting for review.
   var h = (location.hash || '').slice(1); if (MODELS.some(function (x) { return x.id === h; })) cur.m = h;
@@ -1262,6 +1429,138 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
   // bom.html?rev=C#defy opens that revision (used by the claim's locked BOM link). It wins over the role default.
   var qr = (location.search.match(/[?&]rev=([A-Z])/) || [])[1]; if (qr && model().revs.some(function (x) { return x.r === qr; })) cur.r = qr;
   render();
+  /* ===== 2026-12-15 Prototype guide (Candace: 「像 doc 一樣寫 demo tip」). Same pill, card and rules as the Documents guide, for reviewers only.
+     Steps: Draft (BOM owner) → In review (Approver: release or return) → Released → after a newer release: Superseded, or a claim moves to it.
+     Each step switches View as to that step's role and opens a revision in that status. To roll back: delete this block and the .gd-* CSS. ===== */
+  (function () {
+    var N = window.SP_NAV, r = S.role();
+    var VIS = [[['bom'], 'BOM owner', '全部版本；New BOM、編輯草稿、送審'], [['approver'], 'Approver', '全部版本；審核 In review'],
+      [['ops', 'quality', 'finance', 'logistics', 'content', 'admin'], '其他內部角色', '全部版本，只能看'], [['dealer'], 'Dealer', '看不到 Service BOM（Q8）']];
+    var QS = [['Q8', '經銷商看得到 Service BOM 嗎？', '目前假設：看不到'],
+      ['Q9', 'BOM 由平台自己編，還是從 PLM 同步？審核人是誰？', '目前假設：平台自己編，BOM owner 改、Approver 審。如果由 PLM 同步，編輯和審核都不用做'],
+      ['Q28', '誰擁有正式的 BOM？', '目前假設：每個車款一位 BOM owner（範例 Dániel Horváth）'],
+      ['Q29', '替代件要另外核准嗎？', '目前：跟著整個 revision 一起審；替代件沒有自己的生效日期和核准參考'],
+      ['Q30', '新車款的第一份 BOM 從哪裡來？', '目前：BOM owner 按 New BOM 選車款，可以複製別的車款的已發布版。車款清單之後應該來自產品主檔', 1],
+      ['Q31', '單據改用新版 BOM，誰可以改？要再審嗎？', '目前假設：處理單據的人選原因就改，不用再審，Activity 有紀錄', 1],
+      ['Q32', '需要多層 BOM、匯入、匯出嗎？', '目前：只有一層（Rear wheel 等是分組），沒有匯入匯出；BRD 寫是選用'],
+      ['Q33', '適用範圍會重疊嗎？例如同一車款不同年份或地區', '目前：一個車款一份已發布 BOM，條件寫在備註']];
+    var STEPS = [['Draft', 'BOM owner', 'bom'], ['In review', 'Approver', 'approver'], ['Released', '所有內部角色閱讀']];
+    /* what each role does at a step: 0 Draft, 1 In review, 2 Released, 4 Superseded, 5 Returned, 6 claim moves. A line with 1 is a 延伸功能 (not in the BRD). */
+    var DO = {
+      0: [['bom', ['New BOM：選還沒有 BOM 的車款，可以複製別的車款的零件', '已發布的車款按 Start a new revision', '改數量、刪列，或用 Add a service part 加零件', '停產零件填替代件和使用條件，其他零件可以寫 Note', '寫 Reason for this revision，按 Send for review', ['Save draft 先存，Discard draft 不要了', 1]]]],
+      1: [['approver', ['Home 的 BOM revisions to review，或左邊篩 Revision in review', '看 Added、Changed、Removed 色塊', 'Approve and release，填 Effective from', 'Return 寫原因退回 → Returned']], ['bom', [['Withdraw from review 拉回草稿', 1]]]],
+      2: [['all', ['搜尋車款、零件或組件（Rear wheel），篩狀態和生效日期', '停產零件看替代件和使用條件', '點 Stock 打開 Parts 看庫存', 'Claims that locked 看哪些單據鎖住這一版']], ['bom', ['Start a new revision 改版，回到第 1 步']]],
+      4: [['auto', ['新版核准時，舊版自動變成 Superseded']], ['all', ['Revision 下拉仍可打開舊版', '鎖住舊版的單據不受影響']]],
+      5: [['bom', ['Home 的 BOM revisions，或左邊篩 Draft or returned', '看退回原因', 'Edit Revision 改完再送審', ['Discard draft 不再送審', 1]]]],
+      6: [['ops', ['先由 Approver 核准 Revision D（第 2 步）', '打開單據 TK-26-11-7C2A，Triage 的 Service BOM 寫新版已發布', ['Use Revision D，選原因就改（Q31）', 1], 'Activity 有紀錄，Service BOM 的 Claims that locked 跟著搬']]]
+    };
+    var SNAME = { 0: 'Draft', 1: 'In review', 2: 'Released', 4: 'Superseded', 5: 'Returned', 6: '單據改用新版' };
+    var EXT = '<em class="gd-ext">延伸功能</em>';
+    var G = { bom: { me: [0, 5] }, approver: { me: [1] }, ops: { me: [6] }, dealer: { me: [] } };
+    var g = G[r] || { me: [2] }, M = N.meta || {};
+    var nameOf = function (id) { return id === 'all' ? '所有內部角色' : id === 'auto' ? '系統自動' : ((N.roles.filter(function (x) { return x.id === id; })[0] || {}).name || id); };
+    var av = function (id, sm) { var m = M[id]; return m ? '<b class="gd-av' + (sm ? ' sm' : '') + '" style="background:' + m[1] + ';color:' + m[2] + '" aria-hidden="true">' + m[0] + '</b>' : ''; };
+    var I_BOOK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>';
+    var I_X = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+    var I_CH = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg>';
+    var pill = document.createElement('button');
+    pill.type = 'button'; pill.className = 'gd-pill'; pill.setAttribute('aria-expanded', 'false'); pill.setAttribute('aria-controls', 'gdCard');
+    pill.innerHTML = '<span class="sp-ptag">Prototype</span>' + I_BOOK + '流程演練';
+    var card = document.createElement('section');
+    card.className = 'gd-card'; card.id = 'gdCard'; card.hidden = true; card.setAttribute('aria-labelledby', 'gdT');
+    card.innerHTML = '<div class="gd-h"><b id="gdT"><span class="sp-ptag">Prototype</span>Service BOM 改版流程</b><button type="button" class="sp-x" data-gd="close" aria-label="關閉流程演練">' + I_X + '</button></div>' +
+      '<div class="gd-b">' +
+        '<p>每個車款的維修零件清單。改已發布的 BOM 會產生新版本，單據仍然鎖住當時的版本。</p>' +
+        '<div><div class="gd-k">流程</div><ol class="gd-flow" id="gdFlow"></ol><p class="gd-leg" id="gdLeg" hidden>' + EXT + 'BRD 沒寫、原型補上的</p></div>' +
+        '<div id="gdDo"></div>' +
+        '<div class="gd-q"><button type="button" class="gd-qh" data-gd="vis" aria-expanded="false" aria-controls="gdV">' + I_CH + '各角色看得到什麼</button><ul class="gd-vl" id="gdV" hidden>' + VIS.map(function (v) {
+          var mine = v[0].indexOf(r) > -1;
+          return '<li><button type="button" class="gd-vr' + (mine ? ' on' : '') + '" data-gd="as:' + v[0][0] + '"' + (mine ? ' aria-current="true"' : '') + ' aria-label="' + esc(v[1]) + '：' + esc(v[2]) + (mine ? '（目前角色）' : '，切換成這個角色') + '"><span class="gd-dots">' + v[0].map(function (id) { var m = M[id] || ['?', '#e9edf2', '#334155']; return '<b style="background:' + m[1] + ';color:' + m[2] + '">' + m[0] + '</b>'; }).join('') + '</span><span class="gd-vn">' + esc(v[1]) + '</span><small>' + esc(v[2]) + '</small></button></li>';
+        }).join('') + '</ul></div>' +
+        '<div class="gd-q"><button type="button" class="gd-qh" data-gd="q" aria-expanded="false" aria-controls="gdQ">' + I_CH + '待決事項<i>' + QS.length + '</i></button><ul class="gd-ql" id="gdQ" hidden>' + QS.map(function (q) { return '<li id="gd' + q[0] + '"><b>' + q[0] + '</b><span>' + esc(q[1]) + (q[3] ? ' ' + EXT : '') + '<small>' + esc(q[2]) + '</small></span></li>'; }).join('') + '</ul></div>' +
+      '</div>';
+    var bar = document.createElement('div'); bar.className = 'gd-bar';
+    var hideB = document.createElement('button'); hideB.type = 'button'; hideB.className = 'gd-hide'; hideB.setAttribute('aria-label', 'Hide guide. Press G or reload to bring it back'); hideB.setAttribute('data-tip', 'Hide guide · press G or reload to bring it back');
+    hideB.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+    bar.appendChild(pill); bar.appendChild(hideB); document.body.appendChild(bar); document.body.appendChild(card);
+    hideB.addEventListener('click', function () { bar.hidden = true; var t = document.querySelector('.tip, [role="tooltip"]'); if (t) t.hidden = true; });
+    document.addEventListener('keydown', function (e) { if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey && bar.hidden && !(e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'))) { bar.hidden = false; pill.focus(); } });
+    /* the revision you last changed is followed: its chip sits on its step */
+    var GK = 'sp-bm-flow', sel = null, flowK = sessionStorage.getItem(GK);
+    var findK = function (k) { if (!k) return null; var p = k.split('-'), m = MODELS.filter(function (x) { return x.id === p[0]; })[0]; var v = m && m.revs.filter(function (y) { return y.r === p[1]; })[0]; return v ? { m: m, v: v } : null; };
+    var stepOf = function (st) { return st === 'Draft' ? 0 : st === 'In review' ? 1 : st === 'Released' ? 2 : st === 'Superseded' ? 4 : st === 'Returned' ? 5 : -1; };
+    function draw() {
+      var fd = findK(flowK), at = fd ? stepOf(fd.v.st) : -1, on = sel !== null ? [sel] : g.me;
+      var chip = function (i) { return at === i ? '<em class="gd-doc">' + esc(fd.m.name.replace(/ \d{4}$/, '').split(' ')[0] + ' Rev ' + fd.v.r) + '</em>' : ''; };
+      var END = [[4, 'Superseded', '舊版自動'], [6, '單據改用新版', av('ops', 1) + 'Service Ops']];
+      document.getElementById('gdFlow').innerHTML = STEPS.map(function (st, i) {
+        return '<li class="gd-s' + (on.indexOf(i) > -1 ? ' me' : '') + '"><button type="button" class="gd-step" data-step="' + i + '" aria-label="' + st[0] + '：' + (i === 2 ? '不切換角色' : '切換成 ' + st[1]) + (i === 0 ? '，打開 New BOM' : '，打開這個狀態的版本') + '"><i>' + (i + 1) + '</i><span>' + st[0] + chip(i) + '</span><small>' + (st[2] ? av(st[2]) : '') + st[1] + '</small></button></li>' + (i === 1 ? '<li class="gd-sub"><div class="gd-ends">' + [[2, '核准', '→ 3 Released'], [5, 'Returned', '退回 · Edit 或 Discard']].map(function (e) {
+          return '<button type="button" class="gd-eb' + (sel === 5 && e[0] === 5 ? ' on' : '') + '" data-step="' + e[0] + '" aria-label="' + e[1] + '：' + (e[0] === 5 ? '切換成 BOM owner，打開被退回的版本' : '不切換角色，打開已發布的版本') + '"><span>' + e[1] + (e[0] === 5 ? chip(5) : '') + '</span><small>' + e[2] + '</small></button>';
+        }).join('') + '</div></li>' : '');
+      }).join('') +
+      '<li class="gd-end' + (on.indexOf(4) > -1 || on.indexOf(6) > -1 ? ' me' : '') + '"><div class="gd-end-h"><i>4</i><span>新版核准之後</span></div><div class="gd-ends">' + END.map(function (e) {
+        return '<button type="button" class="gd-eb' + (on.indexOf(e[0]) > -1 ? ' on' : '') + '" data-step="' + e[0] + '" aria-label="' + e[1] + '：' + (e[0] === 4 ? '不切換角色，打開被取代的舊版' : '切換成 Service Ops，打開單據 TK-26-11-7C2A') + '"><span>' + e[1] + chip(e[0]) + '</span><small>' + e[2] + '</small></button>';
+      }).join('') + '</div></li>';
+      var cs = sel !== null ? sel : g.me.length ? g.me[0] : at > -1 ? at : 2;
+      var hasExt = DO[cs].some(function (w) { return w[1].some(function (x) { return typeof x !== 'string'; }); });
+      document.getElementById('gdLeg').hidden = !hasExt;
+      document.getElementById('gdDo').innerHTML = '<div class="gd-k">這一步：' + SNAME[cs] + '</div><ul class="gd-who">' + DO[cs].map(function (w) {
+        return '<li><div class="gd-wh">' + av(w[0]) + esc(nameOf(w[0])) + '</div><ul class="gd-do">' + w[1].map(function (x) { var ext = typeof x !== 'string'; return '<li>' + esc(ext ? x[0] : x) + (ext ? ' ' + EXT : '') + '</li>'; }).join('') + '</ul></li>';
+      }).join('') + '</ul>';
+    }
+    function pick(ok, k0) { var fd = findK(flowK); if (fd && ok(fd.v)) return fd.m.id + '-' + fd.v.r; if (k0) { var s0 = findK(k0); if (s0 && ok(s0.v)) return k0; } var out = null; MODELS.forEach(function (m) { m.revs.forEach(function (v) { if (!out && ok(v)) out = m.id + '-' + v.r; }); }); return out; }
+    function target(i) {
+      if (i === 0) return { role: 'bom', k: pick(function (v) { return v.st === 'Draft'; }), newbom: !pick(function (v) { return v.st === 'Draft'; }) };
+      if (i === 1) return { role: 'approver', k: pick(function (v) { return v.st === 'In review'; }, 'defy-D') };
+      if (i === 2) return { role: S.role() === 'dealer' ? 'ops' : S.role(), k: pick(function (v) { return v.st === 'Released'; }, 'defy-C') };
+      if (i === 4) return { role: S.role() === 'dealer' ? 'ops' : S.role(), k: pick(function (v) { return v.st === 'Superseded'; }, 'defy-B') };
+      if (i === 5) return { role: 'bom', k: pick(function (v) { return v.st === 'Returned'; }, 'tcr-B') };
+      return { role: 'ops', claim: true };
+    }
+    function goStep(i) {
+      var t = target(i);
+      if (t.claim) { N.setRole('ops'); location.href = 'ticket.html?id=TK-26-11-7C2A&as=ops'; return; }
+      if (t.role !== S.role()) { sessionStorage.setItem('sp-bm-guide-go', JSON.stringify({ i: i })); N.setRole(t.role); location.href = location.pathname + '?as=' + t.role; return; }
+      sel = i; if (t.k) openRev(t.k); else draw();
+      if (t.newbom) { var nb = document.querySelector('[data-act="newbom"]'); if (nb) nb.click(); }
+    }
+    function openRev(k) {
+      var fd = findK(k); if (!fd) { draw(); return; }
+      leaveEdit(function () {
+        cur.m = fd.m.id; cur.r = fd.v.r; cur.q = ''; cur.st = 'all'; cur.eff = 0; render();
+        if (innerWidth <= 1200 && !card.hidden) show(false);
+        var sec = document.querySelector('#bm .sp-split > .sp-card:not(.sp-side)'); if (sec) { sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); sec.classList.add('gd-flash-c'); setTimeout(function () { sec.classList.remove('gd-flash-c'); }, 1700); }
+      });
+    }
+    /* follow the revision whose status changed in the last render */
+    var snap = function () { var o = {}; MODELS.forEach(function (m) { m.revs.forEach(function (v) { o[m.id + '-' + v.r] = v.st; }); }); return o; }, prev = snap(), render0 = render;
+    render = function () {
+      render0(); var now = snap();
+      Object.keys(now).forEach(function (k) { if (!(k in prev) || (prev[k] !== now[k] && now[k] !== 'Superseded')) flowK = k; });
+      prev = now; try { if (flowK) sessionStorage.setItem(GK, flowK); } catch (e) {}
+      draw();
+    };
+    draw();
+    function show(on, focus) {
+      card.hidden = !on; pill.setAttribute('aria-expanded', String(on)); document.body.classList.toggle('gd-dock', on);
+      if (focus) (on ? card.querySelector('[data-gd="close"]') : pill).focus();
+    }
+    pill.addEventListener('click', function () { show(true, true); });
+    card.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); show(false, true); } });
+    card.addEventListener('click', function (e) {
+      var stp = e.target.closest('[data-step]'); if (stp) { goStep(+stp.getAttribute('data-step')); return; }
+      var b = e.target.closest('[data-gd]'); if (!b) return;
+      var a = b.getAttribute('data-gd');
+      if (a === 'close') { show(false, true); return; }
+      if (a === 'q' || a === 'vis') { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(o)); document.getElementById(a === 'q' ? 'gdQ' : 'gdV').hidden = !o; return; }
+      if (b.classList.contains('on')) return;
+      if (a.indexOf('as:') === 0) { sessionStorage.setItem('sp-guide-open', '1'); sessionStorage.setItem('sp-guide-vis', '1'); N.setRole(a.slice(3)); location.href = location.pathname + '?as=' + a.slice(3); }
+    });
+    if (sessionStorage.getItem('sp-guide-open')) { sessionStorage.removeItem('sp-guide-open'); show(true); }
+    if (sessionStorage.getItem('sp-guide-vis')) { sessionStorage.removeItem('sp-guide-vis'); var vb = card.querySelector('[data-gd="vis"]'); vb.setAttribute('aria-expanded', 'true'); document.getElementById('gdV').hidden = false; }
+    var go = null; try { go = JSON.parse(sessionStorage.getItem('sp-bm-guide-go') || 'null'); } catch (e) {}
+    if (go) { sessionStorage.removeItem('sp-bm-guide-go'); show(true); goStep(go.i); }
+  })();
 })();
 </script>
 <!-- ===== end Support Portal: Service BOM ===== -->

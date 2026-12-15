@@ -3515,14 +3515,21 @@ textarea:not(.tk-cin){resize:none!important;height:88px!important;min-height:88p
     else if (t.dup === 'related') r += row('dup', 'ok', 'Possible duplicate', '<span class="tg-done">Linked as related.</span> Both claims show the link.' + dup, ro ? '' : '<button type="button" class="btn" data-tg="undodup">Undo</button>');
     else if (t.dup === 'notdup') r += row('dup', 'ok', 'Possible duplicate', '<span class="tg-done">Not a duplicate.</span> Reason recorded in Activity.', ro ? '' : '<button type="button" class="btn" data-tg="undodup">Undo</button>');
     else r += row('dup', 'ok', 'Possible duplicate', '<span class="tg-done">None found.</span>');
-    r += row('bom', 'ok', 'Service BOM', '<span class="tg-done">All parts are on the BOM.</span> <a class="lk-a" href="bom.html?rev=C#defy">Defy Advanced 3 2021 · Revision C</a><span class="tg-lock">' + IC.lock + 'Locked</span><small>Released Jul 01, 2026. This claim keeps revision C even if the BOM changes later.</small>');
+    /* 2026-12-15 BRD BOM 07: the claim keeps its revision; once a newer one is released on Service BOM, it can be moved with a reason. */
+    var R = t.bom ? t.bom.r : 'C', nw = bomNewer(R);
+    r += row('bom', 'ok', 'Service BOM', '<span class="tg-done">All parts are on the BOM.</span> <a class="lk-a" href="bom.html?rev=' + R + '#defy">Defy Advanced 3 2021 · Revision ' + R + '</a><span class="tg-lock">' + IC.lock + 'Locked</span>' +
+      (nw ? '<small>Revision ' + nw.r + ' was released ' + esc(nw.at) + '. This claim keeps Revision ' + R + ' until you move it.</small>'
+        : t.bom ? '<small>Moved from Revision ' + t.bom.from + '. ' + esc(t.bom.why) + '.</small>'
+        : '<small>Released Jul 01, 2026. This claim keeps revision C even if the BOM changes later.</small>'),
+      nw ? '<button type="button" class="btn" data-tg="bomuse">Use Revision ' + nw.r + '</button>' : '');
     return r;
   }
   function summary(t) {
     var bits = [person(t.owner) ? 'Owner ' + person(t.owner).name : 'Unassigned'];
     bits.push(t.info === 'received' ? 'Receipt received' : t.info === 'notneeded' ? 'Receipt not needed' : 'Information complete');
     bits.push(t.dup === 'related' ? 'Linked to TK-26-10-288B' : t.dup === 'notdup' ? 'Not a duplicate' : 'No duplicates');
-    bits.push('BOM revision C');
+    var R = t.bom ? t.bom.r : 'C', nw = bomNewer(R);
+    bits.push('BOM revision ' + R + (nw ? ' · Revision ' + nw.r + ' released' : ''));
     return bits.join(' · ');
   }
 
@@ -3668,6 +3675,23 @@ textarea:not(.tk-cin){resize:none!important;height:88px!important;min-height:88p
       toast('Required information is complete.', 'ok');
     });
   }
+  /* Newest Defy revision released on Service BOM after R (read from the Service BOM page's tab state), or null. */
+  function bomNewer(R) {
+    try { var ms = JSON.parse(sessionStorage.getItem('bm-state-v1') || 'null'); if (!ms) return null;
+      var d = ms.filter(function (m) { return m.id === 'defy'; })[0]; if (!d) return null;
+      var v = d.revs.filter(function (x) { return x.st === 'Released' && x.r > R; })[0]; return v ? { r: v.r, at: v.at, reason: v.reason } : null;
+    } catch (e) { return null; }
+  }
+  function bomUse() {
+    var t = T(), R = t.bom ? t.bom.r : 'C', nw = bomNewer(R); if (!nw) return;
+    dialog('Use Revision ' + nw.r, '<p class="tg-hint">Defy Advanced 3 2021 · Revision ' + nw.r + ', released ' + esc(nw.at) + '. ' + esc(nw.reason) + '</p>' + reasonField('tg-bm', ['The new revision has the part this claim needs', 'Substitute approved in the new revision', 'Other']), 'Use Revision ' + nw.r, function (d) {
+      var v = needReason(d, 'tg-bm'); if (!v) return false;
+      put({ bom: { r: nw.r, from: R, on: H.host.now.slice(0, 12), why: v } });
+      try { var mv = JSON.parse(sessionStorage.getItem('tk-bomrev-v1') || '{}'); mv[H.host.ticket.id] = { m: 'defy', r: nw.r }; sessionStorage.setItem('tk-bomrev-v1', JSON.stringify(mv)); } catch (e) {}
+      log('<b>Admin</b> moved the claim from Service BOM Revision ' + R + ' to Revision ' + nw.r + '.<q>' + esc(v) + '</q>');
+      toast('This claim now uses Revision ' + nw.r + '.', 'ok');
+    });
+  }
   function notDup() {
     dialog('Not a duplicate', '<p class="tg-hint">TK-26-10-288B stays as it is. This claim continues on its own.</p>' + reasonField('tg-nd', ['Different failure', 'Repeat failure after repair', 'Different unit on the same serial', 'Other']), 'Confirm', function (d) {
       var v = needReason(d, 'tg-nd'); if (!v) return false;
@@ -3693,6 +3717,7 @@ textarea:not(.tk-cin){resize:none!important;height:88px!important;min-height:88p
         toast('Purchase receipt received.', 'ok'); break;
       case 'related': ensureOwner(); put({ dup: 'related' }); log('<b>Admin</b> linked TK-26-10-288B as a related claim.'); toast('Linked as related.', 'ok'); break;
       case 'notdup': notDup(); break;
+      case 'bomuse': bomUse(); break;
       case 'undodup': put({ dup: 'open' }); log('<b>Admin</b> reopened the duplicate check.'); break;
       case 'others': var oc = document.querySelector('.tk-claims'); if (oc) oc.click(); break;
       case 'unfold': put({ fold: false }); setTimeout(function () { var b = document.getElementById('tg-fold'); if (b) b.focus(); }, 0); break;

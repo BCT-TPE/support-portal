@@ -2,6 +2,29 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-15 Service BOM 補上 BRD 缺口
+
+依據：BRD BOM 01、05、07（`brd-trace.md`），Candace 12/15「照建議改」。
+
+- 編輯草稿時，Substitute and notes 欄可以改：
+  - 停產零件：替代件料號，加選填的「When to use it」。離開欄位時檢查，錯誤寫在欄位下方：「No part found for …」「Pick a different part.」「This part is obsolete too.」；對的話顯示零件名稱。Parts 有建議替代件時，欄位下方有「Parts suggests … Use it」。
+  - 其他零件：選填的 Note。
+  - 替代件有錯時不能送審（「Fix the highlighted lines before sending.」），存草稿可以。
+- `New BOM`（只有 BOM owner，在頁首按鈕最左邊，次要按鈕）：選還沒有 BOM 的車款（範例：Revolt Advanced 1、Talon 29 1、Escape 2 City Disc），可以從某個車款的已發布版複製零件，或從空白開始。建立後直接進 Revision A 的編輯；取消就不留下這個車款。第一版沒有比對色塊，送審的提示寫「This is the first revision of this BOM.」
+- 左邊搜尋也找組件（Rear wheel、Front wheel、Drivetrain），提示改成「Model, part or component」。
+- 左邊多一個生效日期下拉：Effective on any date／in the last 30 days／last 90 days／last year（跟 Documents 的 Effective 篩選同一組區間，沒有自訂區間），看的是已發布版的生效日。
+- 篩選把目前打開的車款篩掉時，右邊改開第一個符合的車款。
+- 頁面標題旁加車款總數（跟 Documents、Firmware 一樣，不跟搜尋和篩選變）。
+- 車款沒有已發布版時，左邊清單不寫「Rev —」。
+- 分組列（Rear wheel）在任何寬度左右捲時，名稱都停在左邊。
+- 改動留在這個分頁（`bm-state-v1`），換頁回來還在；在 Service BOM 重新整理就回到範例資料。
+- 單據頁 Triage 的 Service BOM（BOM 07）：Service BOM 核准了更新的版本後，這一列寫「Revision D was released … This claim keeps Revision C until you move it.」，右邊 `Use Revision D`。按了要選原因（The new revision has the part this claim needs／Substitute approved in the new revision／Other），之後顯示 Revision D Locked 和「Moved from Revision C.」，Activity 有紀錄。收合時的摘要也寫「Revision D released」。Service BOM 的「Claims that locked Revision X」跟著搬。
+- Home 的 BOM 待辦讀同一份資料：核准後 Approver 的「BOM revisions to review」就不見，BOM owner 也只剩還沒處理的版本。
+- 左下角「流程演練」（跟 Documents 同一個樣子，Candace 12/15）：Draft → In review（核准，或 Returned 退回）→ Released → 新版核准之後（Superseded，或單據改用新版）。
+  - 點一步就切換成那一步的角色、打開那個狀態的版本；Draft 打開 New BOM；「單據改用新版」打開單據 TK-26-11-7C2A。
+  - 「這一步」列出每個角色要做什麼，BRD 沒寫的標「延伸功能」。
+  - 「各角色看得到什麼」和 8 個待決事項：Q8、Q9，加上新的 Q28–Q33（BOM owner、替代件核准、第一份 BOM、單據改用新版、多層和匯入匯出、適用範圍重疊）。
+
 ## 2026-12-15 AI 助理：回答附出處、圖、影片，點出處就到那一頁
 
 依據：Dylan 12/14，Kevin 在意 AI 回答要有文件出處，最好直接給圖和影片。提案頁 `ai-assist-proposals.html`，Candace 12/15 選 A＋B，加上 C。
@@ -50,11 +73,16 @@
 - 拿掉面板標題旁的「Read only」標籤：開場句已經寫「I cannot change anything」，標籤看起來像權限狀態，不好懂。
 - header 的 AI、鈴鐺、W45、頭像統一 34px。
 - 助理面板打開時（1201px 以上，Candace 12/15）：
-  - Claims、Documents、Firmware、Service BOM、Admin、Parts 的表格在卡片裡左右捲，表頭停在表格上方，不再超出卡片跑到面板旁邊；Parts 的 Substitute 名稱太長時用「…」。全站 12 個畫面 × 4 個角色 × 1440／1280／1201 檢查過。
-  - （原本只修了 Claims 和 Firmware）
-  - 表格左右捲時，第一欄固定不動（Documents 的 Document、Firmware 的 Release、Service BOM 的 Service part、Parts 的 Warehouse），其他欄從它底下捲過；Service BOM 的分組名稱（Rear wheel）也停在左邊。，不再超出卡片跑到面板旁邊（紅框那條色塊）。Claims 列表照 Conversation 面板打開時的排法：工具列換行、第一欄和最後一欄固定。
+  - Claims、Documents、Firmware、Service BOM、Admin、Parts 的表格在卡片裡左右捲，表頭停在表格上方，不再超出卡片跑到面板旁邊。全站 12 個畫面 × 4 個角色 × 1440／1280／1201 檢查過。
+  - Claims 列表照 Conversation 面板打開時的排法：工具列換行、第一欄和最後一欄固定。
+  - 其他表格左右捲時，第一欄固定不動（Documents 的 Document、Firmware 的 Release、Service BOM 的 Service part、Parts 的 Warehouse），其他欄從它底下捲過；Service BOM 的分組名稱（Rear wheel）也停在左邊。
+  - Parts 的 Substitute 名稱太長時用「…」。
   - 文件閱讀頁從 AI 出處進來（面板已經開著）時，頁面也會讓出面板的位置；原本文件跑到面板底下。
   - Messages 選單、提示在面板上面。
+- Home 的 Service BOM 待辦（12/15）：
+  - BOM owner 的待辦和 Service BOM 頁一致：拿掉 Trance X 29 Revision F（頁面上是 Released），TCR 退回原因改成和頁面同一句。
+  - Approver 多一張「BOM revisions to review」（BRD BOM 04）。
+  - 每一列點了直接開那一版（`bom.html?rev=B#tcr`）。
 - 「New message on …」通知卡先不自己跳出來（Candace 12/15）。8 個頁面都只關掉計時，程式留著，搜尋 `Put back: setTimeout(notify, 8000)` 可以恢復。
 - 被引用的地方一律很淡的藍底（`--surface-selected`）加 1px 細藍框（`--brand-line-soft`），不用淡黃（Candace 12/15 兩次）。文件閱讀頁的句子、步驟（編號也框在裡面）、圖、影片章節，Service BOM 的零件列，以及「Cited by the assistant」標籤，都是同一個樣子。
 - 回答很長時，從你的問題開始顯示，不再把上面的字切一半；換頁回來從被點的那一步開始。面板上緣的字淡出，不是硬切。

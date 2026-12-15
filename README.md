@@ -32,6 +32,14 @@ Giant 售後 Support Portal 的提案原型，依據 BRD Draft v0.1（`../Suppor
 
 - `docs.html?read=GD-0207&at=4`：文件閱讀頁（代表 Vins 的閱讀器），`at` 是頁碼或 `video`，標出 AI 引用的地方；沒有 `at` 就從第 1 頁開始、不標。加 `rev=N` 打開指定版本，沒有就是現行版本。SB-26-014 和 GD-0207 有寫好的內容，其他文件用示意內容。
 - `bom.html?hl=152A-11SP12-01,152C-ACCESO-02#defy`：Service BOM 標出 AI 引用的零件列。
+- `bom.html?rev=B#tcr`：Service BOM 打開那個車款的那一版（Home 的 BOM 待辦、單據頁的 BOM 連結）。
+
+## Service BOM 要看的狀態
+
+- **BOM owner**：`New BOM` 建新車款的第一份 BOM；Defy 按 `Open Revision D` → `Withdraw from review` → `Edit Revision D`，在 Substitute and notes 欄改替代件和備註。
+- **Approver**：Home 的「BOM revisions to review」→ `Approve and release` Revision D。之後打開單據 TK-26-11-7C2A，Triage 的 Service BOM 有 `Use Revision D`。
+- 左邊搜尋可以打組件（Rear wheel）；第二個下拉是生效日期。
+- **左下角流程演練**：Service BOM 改版的每一步誰做什麼，還有待決事項 Q8、Q9、Q28–Q33。按 × 可以藏起來，重新整理或按 G 叫回來。
 - `docs.html?read=SB-26-014&at=1&c=w`：標出 Warranty 那一句（AI 結論卡的保固列）。
 - `parts.html?part=CODE#CODE`：Parts 打開那個零件（AI 結論卡的零件列；`?part=` 讓 Parts 換另一個零件時也會重新進頁）。
 
@@ -55,6 +63,8 @@ Giant 售後 Support Portal 的提案原型，依據 BRD Draft v0.1（`../Suppor
 | `wc-qir` | Claims 建立的 QIR，每張單一個清單，範例一定在 |
 | `wc-store` | Create Claim 選的店（只留在這個分頁） |
 | `wc-cols-claims` | Claims 列表的欄寬和欄位順序 |
+| `bm-state-v1`（sessionStorage） | Service BOM 的改動（草稿、送審、核准、新 BOM）。Home 的 BOM 待辦、單據頁的「Use Revision D」都讀它。在 Service BOM 重新整理就回到範例資料 |
+| `tk-bomrev-v1`（sessionStorage） | 單據改用的 BOM revision；Service BOM 的「Claims that locked Revision X」跟著它 |
 
 Documents 裡送審、核准、退回這些改動只留在目前的分頁，重新整理就回到範例資料。
 
