@@ -1054,7 +1054,8 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .pa-t tfoot td:first-child{padding-left:20px}.pa-t tfoot td:last-child{padding-right:20px}
 .pa-links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:var(--text-sm)}
 .pa-links a{color:var(--brand-text);font-weight:600}
-.pa-sub{display:grid;gap:8px}
+.pa-sub{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pa-sub a>.sp-pt,.pa-sub a>.sp-pt>div{min-width:0}.pa-sub a .sp-pt b{overflow:hidden;text-overflow:ellipsis} /* 12/15: a narrow card (assistant open) shortens the name instead of pushing out */
 .sp-pick button.pa-pk{grid-template-columns:40px minmax(0,1fr) auto;column-gap:10px}
 .pa-pk img{grid-row:1/span 2;width:40px;height:40px;border-radius:var(--radius-sm);object-fit:contain;background:var(--surface-muted)}
 .sp-pick .pa-pk span{grid-column:2}
