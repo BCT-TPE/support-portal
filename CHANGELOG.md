@@ -33,6 +33,11 @@
   - 點標籤的名稱，就打開車款樹、展開到那一層並捲到最上面，那一列會亮一下。點 × 移除整組。
   - 搜尋框的 placeholder 固定是「Model, frame or part number」，不再換成「Add a model」。
 - 備份：`docs.html.before-mtgroup`
+- **整列都可以點**（Candace：「點擊範圍應該要整列，不要只勾 checkbox」）：
+  - 原因：按在名稱上時，焦點會移到彈窗本身，車款樹以為是點到外面就收起來，所以勾不到。
+  - 現在點一列的任何地方都會勾選或取消，包括右邊的數字和空白處。左邊的箭頭還是只負責展開和收合。
+  - 滑過整列時，游標是手指。
+- 備份：`docs.html.before-rowhit`
 - 備份：`docs.html.before-tagfix`
 
 ## 2026-12-16 Documents：Applies to note（選填備註）

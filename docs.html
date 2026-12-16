@@ -1134,6 +1134,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .dc-mp.bad .mt-tree{border-color:var(--danger)}
 .mt-r{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 calc(8px + var(--l,0) * 16px);border-bottom:1px solid var(--line-row);font-size:var(--text-sm);color:var(--ink-strong)}
 .mt-r:hover{background:var(--surface-hover)}
+.mt-r{cursor:pointer}
 .mt-r label{display:flex;align-items:center;gap:8px;min-width:0;flex:1;cursor:pointer}
 .mt-r input{margin:0;width:16px;height:16px;flex:none;accent-color:var(--brand)}
 .mt-r strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1866,7 +1867,11 @@ var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
       document.addEventListener('pointerdown', function (e) { if (isOpen() && !box.contains(e.target)) closeP(); }, true);
       box.addEventListener('focusout', function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) closeP(); });
       window.addEventListener('scroll', place, true); window.addEventListener('resize', place);
+      /* 2026-12-16 (Candace: 點擊範圍應該要整列) pressing a row's text must not move focus to the dialog card, which read as a click outside and closed the tree */
+      pop.addEventListener('mousedown', function (e) { if (!e.target.matches('input')) e.preventDefault(); });
     }
+    /* the whole row ticks: the count and the padding too, not only the box and the name (Candace 2026-12-16) */
+    box.addEventListener('click', function (e) { var r = e.target.closest('.mt-r'); if (!r || e.target.closest('label, button, input')) return; var x = r.querySelector('input'); if (x) x.click(); });
     var tagsEl = box.querySelector('.mt-tags'), treeEl = box.querySelector('.mt-tree');
     /* 2026-12-16 (Candace: 照這兩個建議改) a tag stands for the highest level that is fully picked: "All 2026 models (17)", "2026 Giant (13)", "2026 Liv Road (2)";
        a level picked only in part lists its models. Clicking a tag's name opens the tree at that level; × removes the whole group. */
