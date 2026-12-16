@@ -225,6 +225,7 @@ input[type=checkbox]:disabled{opacity:.55;cursor:not-allowed}
 .sp-rd{display:inline-flex;align-items:center;gap:8px;font-size:var(--text-md);color:var(--ink-body);cursor:pointer}
 .sp-rd input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin:0;border:1.5px solid var(--line-hover);border-radius:50%;background:var(--surface);cursor:pointer;transition:border-color .12s,box-shadow .12s}
 .sp-rd input:hover{border-color:var(--ink-faint)}
+.sp-rg.bad .sp-rd input{border-color:var(--danger)} /* 2026-12-16 a required radio group left empty */
 .sp-rd input:checked{border-color:var(--brand);background:var(--surface);box-shadow:inset 0 0 0 4px var(--brand)}
 .sp-rd input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.sp-rd input{transition:none}}

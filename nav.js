@@ -112,7 +112,7 @@
     if (f === 'index.html' || f === 'ticket.html' || f === '') return 'claims';
     return '';
   }
-  function toast(msg, kind) {
+  function toast(msg, kind, act) {
     if (window.tkToast) { window.tkToast(msg, kind); return; }
     var el = document.getElementById('wc-toast');
     if (!el) {
@@ -128,7 +128,9 @@
     el.innerHTML = ok ? '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--ok)"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 2.7 2.7L16 9.8"></path></svg><span></span>'
       : '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 4 3 20h18L12 4z"></path><path d="M12 10v4M12 17h.01"></path></svg><span></span>';
     el.lastChild.textContent = msg;
-    clearTimeout(window.__wcToastT); window.__wcToastT = setTimeout(function () { var e = document.getElementById('wc-toast'); if (e) e.remove(); }, 4000);
+    /* 2026-12-16 an action after the message (Documents: Next to review). Same as a link in a sentence: brand, bold, underlined. */
+    if (act) { var ab = document.createElement('button'); ab.type = 'button'; ab.textContent = act.label; ab.style.cssText = 'flex:none;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--brand-text);text-decoration:underline;cursor:pointer'; ab.addEventListener('click', function () { el.remove(); act.fn(); }); el.appendChild(ab); }
+    clearTimeout(window.__wcToastT); window.__wcToastT = setTimeout(function () { var e = document.getElementById('wc-toast'); if (e) e.remove(); }, act ? 7000 : 4000);
   }
   window.SP_NAV.toast = toast;
   function notYet(label) { toast(label + ' is not designed yet.'); }
@@ -590,7 +592,9 @@
     if (onClaim) {
       // The new tab does not share this tab's sessionStorage, so hand the conversation over through localStorage once.
       try { var h = aiState(); h.open = true; h.t = Date.now(); localStorage.setItem(AI_KEY + '-handoff', JSON.stringify(h)); } catch (x) {}
-      window.open(d.url, '_blank'); aiSave({ open: !!aiEl() });
+      /* 2026-12-16 the document knows which claim it came from, so it can say whether the claim's bike is covered */
+      var cid = new URLSearchParams(location.search).get('id') || 'TK-26-11-7C2A', u = /^docs\.html\?read=/.test(d.url) ? d.url.replace(/(#|$)/, '&claim=' + encodeURIComponent(cid) + '$1') : d.url;
+      window.open(u, '_blank'); aiSave({ open: !!aiEl() });
     }
     else location.href = d.url;
   }

@@ -1130,7 +1130,12 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     if (cur.open && W) { var so = visible().filter(function (f) { return f.id === cur.open; })[0]; if (so && mine(so)) W.read(so.id); }
     var needN = visible().filter(mine).length; if (!needN) cur.need = false;
     var needTx = r === 'approver' ? ' need your review' : ' returned to you';
-    var list = visible().filter(function (f) { return (!cur.need || mine(f)) && (!q || (f.p + ' ' + f.v + ' ' + f.hw).toLowerCase().indexOf(q) > -1); });
+    /* 2026-12-16 search also takes a model name or frame number: releases for the components that model carries (SP.PARTS_ON). Rollback: bak-1208f/firmware.html.before-fwmodel */
+    var qt = q.trim(), qMods = qt ? S.CATALOG.filter(function (c) { return (c.name + ' ' + c.frame).toLowerCase().indexOf(qt) > -1; }) : [];
+    var onModel = function (f) { return qMods.some(function (c) { return (S.PARTS_ON[f.p] || []).indexOf(c.id) > -1; }); };
+    var list = visible().filter(function (f) { return (!cur.need || mine(f)) && (!qt || (f.p + ' ' + f.v + ' ' + f.hw).toLowerCase().indexOf(qt) > -1 || onModel(f)); });
+    /* one model found: say what the releases are for */
+    var qOne = qMods.length === 1 && !cur.need && !H.active() && list.length && list.every(onModel) ? list.length + (list.length === 1 ? ' release works with ' : ' releases work with ') + qMods[0].name : '';
     var thCh = H.th('ch', CH);
     var dlr = r === 'dealer'; /* 2026-12-09 dealers only see Published releases for all dealers: no Channel or Who can download column */
     list = H.apply(list, { ch: CH.get }, { at: function (f) { return new Date(f.at).getTime(); } });
@@ -1146,9 +1151,9 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
     }).join('');
     var sel = cur.open && visible().filter(function (f) { return f.id === cur.open; })[0]; if (!sel) cur.open = null;
     var paneH = sel ? fwPane(sel, r, !paneWas) : ''; paneWas = !!sel;
-    document.getElementById('fw').innerHTML = '<div class="sp-pw' + (sel ? ' has-pane' : '') + '"><div class="sp-card"><div class="sp-sec"><div class="fw-tools"><div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="fwQ" type="search" aria-label="Search firmware" placeholder="Search firmware" value="' + esc(cur.q) + '"></div>' + (TR ? '<div class="sp-tr">' + TR + '</div>' : '') + '</div>' +
+    document.getElementById('fw').innerHTML = '<div class="sp-pw' + (sel ? ' has-pane' : '') + '"><div class="sp-card"><div class="sp-sec"><div class="fw-tools"><div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="fwQ" type="search" aria-label="Search firmware" placeholder="Search firmware or model" value="' + esc(cur.q) + '"></div>' + (TR ? '<div class="sp-tr">' + TR + '</div>' : '') + '</div>' +
       (S.role() === 'dealer' ? '<div class="sp-bar">' + ICON + '<span>You see the releases your store is allowed to download. Pilot releases appear only for pilot stores.</span></div>' : '') +
-      (filtered && list.length ? '<div class="sp-res" role="status"><span>' + (cur.need ? list.length + needTx : list.length + (list.length === 1 ? ' release matches ' : ' releases match ') + (cur.q ? '“' + esc(cur.q) + '”' + (H.active() ? ' and the filters' : '') : 'the filters')) + '</span><button type="button" class="sp-res-x" data-fw="clear">Clear</button></div>' : '') /* 2026-12-10 same line as the Claims list */ +
+      (filtered && list.length ? '<div class="sp-res" role="status"><span>' + (qOne ? esc(qOne) : cur.need ? list.length + needTx : list.length + (list.length === 1 ? ' release matches ' : ' releases match ') + (cur.q ? '“' + esc(cur.q) + '”' + (H.active() ? ' and the filters' : '') : 'the filters')) + '</span><button type="button" class="sp-res-x" data-fw="clear">Clear</button></div>' : '') /* 2026-12-10 same line as the Claims list */ +
       '</div>' + /* 2026-12-10 the need-your-review line moved to the right of the search (TR) */
       (list.length ? '<div class="sp-tw"><table class="sp-t"><thead><tr><th>Release</th><th>Hardware</th>' + (dlr ? '' : thCh + '<th>Who can download</th>') + H.sortTh('at', 'Released') + '<th class="num">Size</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="sp-none" style="padding:24px 20px">No release matches. ' + (H.active() ? '<button type="button" class="sp-link" data-fw="clear">Clear search and filters</button>' : 'Try the product name or hardware version.') + '</div>') + '</div>' + paneH + '</div>';
     S.fitCols(document.querySelector('#fw .sp-t')); S.clampTip();

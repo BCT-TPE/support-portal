@@ -1320,21 +1320,7 @@ td.num .bm-was{white-space:nowrap}
   /* Models that have no Service BOM yet (sample data). The BOM owner starts one with New BOM. */
   /* 2026-12-15 model catalog for the tree (DCF console frame list). Made up for the proposal: names, years, frame numbers (FR-0xx) and sizes.
      Only defy, tcr and trance have a Service BOM; the BOM owner starts the others with New BOM. Whether the frame number identifies a BOM is open (ask Dylan). */
-  var SZ_R = ['XS', 'S', 'M', 'ML', 'L', 'XL'], SZ_M = ['S', 'M', 'L', 'XL'], SZ_L = ['XXS', 'XS', 'S', 'M', 'L'], SZ_C = ['S', 'M', 'L', 'XL'];
-  var CATALOG = [
-    ['defy26p', 'Defy Advanced Pro 1 2026', 2026, 'Giant', 'Road', 'Endurance', SZ_R], ['defy26', 'Defy Advanced 2 2026', 2026, 'Giant', 'Road', 'Endurance', SZ_R],
-    ['tcr', 'TCR Advanced Pro 1 2026', 2026, 'Giant', 'Road', 'Race', SZ_R], ['tcr26', 'TCR Advanced 2 2026', 2026, 'Giant', 'Road', 'Race', SZ_R],
-    ['propel26', 'Propel Advanced 1 2026', 2026, 'Giant', 'Road', 'Aero', SZ_R],
-    ['trance', 'Trance X 29 2 2026', 2026, 'Giant', 'Mountain', 'Trail', SZ_M], ['trance26', 'Trance X 29 1 2026', 2026, 'Giant', 'Mountain', 'Trail', SZ_M],
-    ['anthem26', 'Anthem Advanced 29 2026', 2026, 'Giant', 'Mountain', 'Cross-country', SZ_M], ['talon', 'Talon 29 1 2026', 2026, 'Giant', 'Mountain', 'Hardtail', SZ_M],
-    ['revolt', 'Revolt Advanced 1 2026', 2026, 'Giant', 'Gravel', 'Adventure', SZ_R], ['revolt26', 'Revolt 2 2026', 2026, 'Giant', 'Gravel', 'Adventure', SZ_R],
-    ['escape', 'Escape 2 City Disc 2026', 2026, 'Giant', 'City', 'Fitness', SZ_C], ['fastroad26', 'FastRoad AR 2 2026', 2026, 'Giant', 'City', 'Fitness', SZ_C],
-    ['avail26', 'Avail Advanced 1 2026', 2026, 'Liv', 'Road', 'Endurance', SZ_L], ['langma26', 'Langma Advanced 2 2026', 2026, 'Liv', 'Road', 'Race', SZ_L],
-    ['intrigue26', 'Intrigue X 29 1 2026', 2026, 'Liv', 'Mountain', 'Trail', ['XS', 'S', 'M', 'L']], ['devote26', 'Devote Advanced 2026', 2026, 'Liv', 'Gravel', 'Adventure', SZ_L],
-    ['defy25', 'Defy Advanced 2 2025', 2025, 'Giant', 'Road', 'Endurance', SZ_R], ['tcr25', 'TCR Advanced 1 2025', 2025, 'Giant', 'Road', 'Race', SZ_R],
-    ['trance25', 'Trance X 29 2 2025', 2025, 'Giant', 'Mountain', 'Trail', SZ_M], ['avail25', 'Avail AR 2 2025', 2025, 'Liv', 'Road', 'Endurance', SZ_L],
-    ['defy', 'Defy Advanced 3 2021', 2021, 'Giant', 'Road', 'Endurance', SZ_R], ['trance21', 'Trance 29 2 2021', 2021, 'Giant', 'Mountain', 'Trail', SZ_M]
-  ].map(function (c, i) { return { id: c[0], name: c[1], year: c[2], brand: c[3], cat: c[4], type: c[5], sizes: c[6], group: c[4] + ' · ' + c[5], frame: 'FR-' + ('00' + (i + 1)).slice(-3), img: c[0] === 'defy' ? 'assets/defy.webp' : '' }; });
+  var CATALOG = S.CATALOG; /* 2026-12-16 the catalog is shared with Documents (Applies to), see pages.js */
   var catOf = function (id) { return CATALOG.filter(function (c) { return c.id === id; })[0]; };
   var bomOf = function (id) { return MODELS.filter(function (x) { return x.id === id; })[0]; };
   var freeModels = function () { return CATALOG.filter(function (n) { return !bomOf(n.id); }); };

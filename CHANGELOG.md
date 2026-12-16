@@ -2,6 +2,176 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-16 Documents：Applies to note（選填備註）
+
+Candace 說「加回選填備註」，規格見 `docs-applies-to-model-tree.md` 的「補充」一節。
+
+**做了什麼**
+- **表單**：上傳表單和新增版本，車款樹下方多一個選填的「Applies to note」欄位。
+  - 單行，最多 80 字，placeholder 寫「Optional, e.g. Tubeless-ready wheels only」。
+  - 新增版本時帶入上一版的備註。
+- **只用來顯示**：備註不參與搜尋，也不參與「同語言、同車款」的取代規則。
+- **列表**：Applies to 欄寫「All models · Tubeless-ready wheels only」，一行放不下就截斷，滑過顯示全文。
+- **閱讀頁**：備註顯示在車款清單下方，是一行灰字。
+- **從單據打開時**：「Your claim’s bike」下方改寫「Check: Bikes with the R29-R rear hub」，只是提醒，不會自動判斷。
+- **What changed**：前後兩版的備註不同時，也會列出來。
+
+**放回的資料**
+- GD-0233：Tubeless-ready wheels only
+- GD-0207：Bikes with the R29-R rear hub
+- GD-0177：All claims，先照原文，要改成更清楚的字等確認。
+- 原本的年份寫進備註：
+  - GD-0260：2024–2026 models
+  - GD-0098：2021–2026 models
+  - MAN-0342：2022–2024 models
+  - GD-0190：2022–2026 models
+  - GD-0118：2023–2026 models
+
+**檢查**
+- 列表上 GD-0233、GD-0207、MAN-0342 的備註都顯示出來，滑過會顯示全文。
+- 搜尋備註裡的字不會命中。
+- 新增版本會帶入備註；全新上傳時，備註是空的。
+- GD-0207 從單據打開時，顯示「Check: …」。
+- 都沒有錯誤。
+
+**備份**：`docs.html.before-apnote`
+
+## 2026-12-16 Firmware：用車款搜尋
+
+Candace 選了「只讓搜尋認得車款」，表單不加欄位。
+
+**原因**：Firmware 沒有 Applies to 欄位。一個版本是用 Product（RideControl Go、SyncDrive Pro motor、EnergyPak battery）和 Hardware 來定義，能不能裝，看的是零件和硬體版本，不是哪一台車。
+
+**做了什麼**
+- 搜尋框可以輸入車名或車架編號，列出這台車上的零件可以用的韌體。
+- 只搜到一台車時，結果行寫「7 releases work with Trance X 29 2 2026」。
+- 搜尋框的 placeholder 改成「Search firmware or model」。
+- 「哪台車用哪個零件」的對照表放在 `pages.js`（`SP.PARTS_ON`），是編的：
+  - SyncDrive Pro motor：Trance X 29 2 2026、Trance X 29 1 2026，和 GD-0241 一致。
+  - RideControl Go、EnergyPak battery：Trance 的 2025、2026 年車款，和 SB-26-009 一致。
+- 表單、表格、面板都沒有改。
+
+**檢查**
+- 以 Content owner 搜尋 FR-006，列出 7 筆；以 Dealer 搜尋，只列出它看得到的 3 筆。
+- 搜尋「Defy」沒有結果，因為範例資料裡 Defy 沒有電動零件。
+- 搜尋零件名稱的結果照舊。
+- 都沒有錯誤。
+
+**備份**：`*.before-fwmodel`，firmware.html、pages.js。
+
+## 2026-12-16 Documents：Applies to 改用 Service BOM 車款樹
+
+照 `docs-applies-to-model-tree.md` 做（Candace 看過提案後說：「要，交給原型」）。
+
+**原因**：Applies to 以前只能勾 Defy、TCR、Trance 這種車系，年份寫在另一個自由文字欄。所以搜尋「Defy Advanced 3」找不到文件。
+
+**共用車款目錄**
+- 車款目錄從 `bom.html` 搬到 `pages.js`（`SP.CATALOG`），Service BOM 和 Documents 用同一份。
+- 新增 4 台車，都是編的、沒有 BOM：Defy Advanced 2 2021、Defy Advanced 2 2024、TCR Advanced Pro 1 2024、TCR Advanced Pro 1 2025。
+  - 加在目錄最後面，所以原本的車架編號不變。
+  - Service BOM 列表因此多一個 2024 年份，2025、2021 年份裡也各多一台。
+
+**上傳表單、新增版本**
+- Applies to 改成車款樹，層級和 Service BOM 列表一樣：年份 → 品牌 → 類別 → 車種 → 車款。
+- 上方有搜尋，可以找車名、車架編號或料號。
+- 勾年份或群組，就勾選底下全部的車；只勾了一部分時是半勾，旁邊寫「2 of 3 selected」。
+- 已選的車排在樹上方，顯示成標籤，點 × 移除。
+- 拿掉「Model years or detail」自由文字欄。
+- 新增版本時，帶入上一版選的車。
+
+**列表**
+- Applies to 欄顯示第一台車，其他寫「+N」，滑過顯示全部。
+- 搜尋也會比對適用車款的車名、車架編號，以及這些車的 BOM 裡的料號。
+  - 搜到車名時，標成 All models 的文件也會列出來，因為它們適用每一台車。
+- 搜尋只命中一台車時，結果行寫「6 documents apply to Defy Advanced 3 2021 · Open its Service BOM」。那台車沒有 BOM 時，不顯示後半句。
+- 命中的字用淡黃底標出。
+- 表頭的 Applies to 篩選也改成同一棵車款樹，每台車旁邊寫有幾份文件。
+
+**詳細面板**
+- Service BOM 分頁列出的是適用車款中有 BOM 的那幾台。
+- 標成 All models 的文件，照原本連結的 BOM 列出。
+
+**閱讀頁**
+- 右欄的 Applies to 一台一行。有 BOM 的車，右邊有「Service BOM →」連結；沒有的寫「No BOM yet」。Dealer 看不到這兩種標示。
+- 從單據頁打開文件時（Related documents，或 AI 的來源），網址會帶上 `claim=`。閱讀頁就多一行：
+  - 適用時寫「✓ Your claim’s bike: Defy Advanced 3 2021」。
+  - 不適用時用黃字寫「Your claim’s bike is not listed.」。
+- 原型裡每張單的車，都是範例的 Defy Advanced 3 2021。
+- 修正：上一批做的內文料號連結沒有樣式，顯示成瀏覽器預設的藍色。現在改成品牌色、粗體加底線。
+
+**資料轉換**：原本 23 筆文件版本的適用文字，都轉成了車款清單。對不上或有改動的地方：
+- GD-0233 tubeless-ready wheels、GD-0177 all claims、GD-0260 2024–2026、GD-0098 2021–2026：改成 All models。原本的說明拿掉了。
+- MAN-0342 TCR 2022–2024、GD-0190 2022–2026、GD-0118 2023–2026：目錄裡沒有 2022、2023 年的車，所以只選到 2024 年以後的車。
+- GD-0207「bikes with the R29-R hub」：照原本的文字，選 Defy Advanced 3 2021 和 Trance X 29 2 2026。不會從 BOM 自動帶入。
+- TQ-2026（2026）、GD-0150（2025）、SB-26-004（2025 models）：選那一年全部的車。
+
+**不在這次**
+- 上傳時打料號，自動勾出用到這個零件的車。
+- 用序號查車款。
+- Firmware 的 Applies to 還是車系，沒有動。
+
+**檢查**
+- 搜尋「Defy Advanced 3」：6 份文件，結果行有 Open its Service BOM，命中的字標黃。
+- 搜尋車架編號 FR-021、料號 1520-M629R，都找得到文件。
+- 篩選選 2024：表頭寫「2 models」，列出 11 份文件。
+- 上傳表單：
+  - 沒選車就送出，出現「Choose at least one model.」。
+  - 勾 2026 選到 17 台，移除一台後變成半勾，寫「16 of 17 selected」。
+  - 搜尋 FR-021 會留下那一台。
+- SB-26-014 新增版本時，帶入 2 台車。
+- 閱讀頁：
+  - SB-26-014 從單據打開，顯示 ✓。
+  - GD-0241 從單據打開，顯示黃字。
+  - Dealer 看不到 BOM 連結。
+- Service BOM 列表正常。
+- 同一組車款永遠照目錄排序存成同一段文字，所以「同一份文件、同一組車款」的判斷（Publish 只取代同語言舊版、新增版本）照樣有效。GD-0241 核准時，英文 Rev 1 仍保持 Published。
+- audit-polish 跑了列表、閱讀頁、上傳表單、Service BOM 列表，都沒有要修的。
+- 都沒有錯誤。
+
+**備份**：`*.before-mtree`，6 個檔：docs.html、nav.js、pages.js、pages.css、bom.html、ticket.html。
+
+## 2026-12-16 Documents 好用度修正 11 項
+
+照 `docs-usability-fixes.md` 修（Candace：「其他可以先修」）。「Applies to 改用 Service BOM 車款樹」不在這次，要先看提案。
+
+**Bug**
+1. **閱讀頁標題列**：在右欄按核准、退回或撤回後，標題下的狀態、「Open Rev N, in use」、Status、版本下拉，都會跟著更新。原本核准後還寫 In review。
+2. **欄位錯誤**：欄位改了，該欄的錯誤字就清掉，和 SM 一樣。寫在 `pages.js`，全站的表單都適用。單選題選了也會清掉錯誤。
+
+**還剩什麼**
+3. **Needs your review**：審核人回列表時，按鈕還是按下的狀態，存在 `sp-docs-need`。
+4. **核准或退回之後**：Toast 寫「GD-0241 Rev 2 published.」，後面接一個「Next to review」連結，點了打開下一份待審。在列表會開面板，在閱讀頁會開閱讀頁。沒有下一份時寫「… Nothing left to review.」。`nav.js` 的 toast 因此多了一個參數，可以在訊息後面放一個動作。
+
+**防呆**
+5. **重複文件**：上傳時，Title、Type、Applies to 和現有文件相同或很像，就在標題下方提示「MAN-0412 Defy service manual 2026 already exists (Rev 7 in review).」。提示不擋送出。
+   - 那份文件沒有進行中的版本時，連結寫「Add a revision instead」，點了打開新增版本。
+   - 有進行中的版本時，連結寫「Open Rev 7」。因為這時候不能再新增版本。
+6. **語言版本並列**：
+   - 核准時，只取代同一個語言、同一組車款的舊版。GD-0241 匈牙利文 Rev 2 核准後，英文 Rev 1 還是 Published。
+   - 列表的 Language 欄寫「Hungarian, English」。
+   - 閱讀頁的語言旁邊，可以點另一個語言切換過去；「in use」只看同一個語言。
+   - 新增版本時換了語言，Language 下方提示「This adds a Hungarian version. The English version stays.」。
+   - 流程演練第 4 步的文字也改了。
+7. **Publish 確認框寫出影響**：會取代哪一版、哪一版保持 Published、Who can see it、Effective from。
+8. **Who can see it**：新上傳的文件預設不選，必填，沒選時紅字寫「Choose who can see it.」。新增版本時沿用原本的設定。
+
+**直接到**
+9. **料號連結**：閱讀頁內文裡的料號，點了打開 Parts 的那一筆，網址是 `parts.html?part=料號#料號`。
+
+**一致**
+10. **新文件編號照類型**：MAN-、GD-、SB-26-，取同類型最大號加 1。例如新增一份 Guide，會是 GD-0312。
+11. **1201 以上不橫捲**：列表放不下時，Applies to 欄縮窄，最窄 160px，文字用 … 截斷，滑過顯示全文。1200 以下照舊橫捲。審核人看到的列表，原本在 1440 寬多出 92px。
+
+**檢查**
+- 以 Approver 在閱讀頁核准 GD-0241：標題變 Published，英文版保持 Published，Toast 有 Next to review，點了打開 MAN-0412 Rev 7。
+- 從閱讀頁回列表，Needs your review 還是按下的。
+- 上傳表單：空白送出出現 5 個錯誤，打字後 Title 的錯誤清掉；重複提示出現；新增 Guide 的編號是 GD-0312。
+- SB-26-014 內文的 3 個料號都變成連結。
+- 1440 寬：Approver 和 Content owner 的列表都剛好放得下。
+- 都沒有錯誤。audit-polish 跑了列表和閱讀頁，5 個寬度都沒有要修的。
+
+**備份**：`*.before-docfix`，四個檔：docs.html、nav.js、pages.js、pages.css。
+
 ## 2026-12-15 單據頁的替代品改讀單據鎖住的 BOM 版本（A 方案）
 
 Candace 選了 A：「用 A，照鎖定版本」。

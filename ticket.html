@@ -3846,7 +3846,7 @@ window.lkAfter = function () {
     var box = document.createElement('div'); box.className = 'lk-docs';
     box.innerHTML = '<span class="tk-cap">Related documents</span><ul>' + list.map(function (d) {
       /* 12/15 Candace: opens the document reader in a new tab, so the claim under review stays open */
-      return '<li><a class="lk-a" href="docs.html?read=' + d[0] + '" target="_blank" rel="noopener">' + d[0] + '</a><span>' + d[1] + '</span></li>';
+      return '<li><a class="lk-a" href="docs.html?read=' + d[0] + '&claim=' + encodeURIComponent(new URLSearchParams(location.search).get('id') || 'TK-26-11-7C2A') /* 2026-12-16 the reader says whether this claim's bike is covered */ + '" target="_blank" rel="noopener">' + d[0] + '</a><span>' + d[1] + '</span></li>';
     }).join('') + '</ul>';
     pi.appendChild(box);
   });

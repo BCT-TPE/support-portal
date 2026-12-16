@@ -72,7 +72,10 @@
     if (f) f.classList.toggle('bad', bad); if (e) e.textContent = bad ? msg : '';
     return !bad;
   }
-  var toast = function (m, k) { if (window.tkToast) window.tkToast(m, k); else window.SP_NAV.toast(m, k); };
+  var toast = function (m, k, a) { if (window.tkToast) window.tkToast(m, k); else window.SP_NAV.toast(m, k, a); }; /* a = { label, fn }: a link at the end (2026-12-16 Next to review) */
+  /* 2026-12-16 Service Management: changing a field clears its own error (Documents upload kept "Enter a title" after the title was typed) */
+  var clrErr = function (e) { var f = e.target; if (!f || !f.classList || !f.classList.contains('bad') || !String(f.value).trim()) return; f.classList.remove('bad'); var er = f.parentElement && f.parentElement.querySelector('.sp-err'); if (er) er.textContent = ''; };
+  document.addEventListener('input', clrErr); document.addEventListener('change', clrErr);
 
   /* 2026-12-09 Segmented, same as Service Management components/Segmented (.sm-seg): two or three choices, outlined buttons,
      38px high, 8px apart, equal width. The value lives in a hidden input with the field id, so v('#id') keeps working.
@@ -95,14 +98,14 @@
      Same family as the Service Management checkbox: 16px, 1.5px line border, brand when on. Value in a hidden input with the field id. */
   var radio = function (id, opts, cur) {
     opts = opts.map(function (o) { return typeof o === 'string' ? [o, o] : o; });
-    if (cur == null) cur = opts[0][0];
+    if (cur == null) cur = opts[0][0]; /* '' = nothing picked yet: the person has to choose (2026-12-16 Who can see it) */
     return '<div class="sp-rg" role="radiogroup" aria-labelledby="' + id + '-l" data-rg="' + id + '">' + opts.map(function (o) {
       return '<label class="sp-rd"><input type="radio" name="' + id + '-r" value="' + esc(o[0]) + '"' + (o[0] === cur ? ' checked' : '') + '><span>' + esc(o[1]) + '</span></label>';
     }).join('') + '</div><input type="hidden" id="' + id + '" value="' + esc(cur) + '">';
   };
   document.addEventListener('change', function (e) {
     var g = e.target.closest && e.target.closest('.sp-rg'); if (!g || e.target.type !== 'radio') return;
-    var inp = document.getElementById(g.getAttribute('data-rg')); g.classList.remove('bad');
+    var inp = document.getElementById(g.getAttribute('data-rg')); g.classList.remove('bad'); var ge = g.parentElement.querySelector('.sp-err'); if (ge) ge.textContent = '';
     if (inp) { inp.value = e.target.value; inp.dispatchEvent(new Event('change', { bubbles: true })); }
   });
   /* 2026-12-09 Right side panel, like the Service Management Conversation panel on the claims list (Candace: details can be long).
@@ -171,7 +174,40 @@ function personAt(name, line) {
 }
 /* 2026-12-09 a panel title cut at one line gets the dark tooltip with the whole title */
 function clampTip() { [].forEach.call(document.querySelectorAll('.sp-pane-tt'), function (t) { if (t.scrollHeight > t.clientHeight + 1) t.setAttribute('data-tip', t.textContent); else t.removeAttribute('data-tip'); }); }
-window.SP = { pane: pane, moreList: moreList, esc: esc, fitCols: fitCols, person: person, personSm: personSm, personAt: personAt, personNone: personNone, clampTip: clampTip, PARTS: PARTS, PM: PM, WH: WH, img: img, avail: avail, total: total, partCell: partCell, stockTag: stockTag, dialog: dialog, need: need, toast: toast, seg: seg, radio: radio, role: function () { return window.SP_NAV.getRole(); } };
+/* 2026-12-16 one model catalog for Service BOM and Documents (moved from bom.html; spec docs-applies-to-model-tree.md).
+   Made up for the proposal: names, years, frame numbers (FR-0xx) and sizes. Whether the frame number identifies a BOM is open (ask Dylan). */
+  var SZ_R = ['XS', 'S', 'M', 'ML', 'L', 'XL'], SZ_M = ['S', 'M', 'L', 'XL'], SZ_L = ['XXS', 'XS', 'S', 'M', 'L'], SZ_C = ['S', 'M', 'L', 'XL'];
+  var CATALOG = [
+    ['defy26p', 'Defy Advanced Pro 1 2026', 2026, 'Giant', 'Road', 'Endurance', SZ_R], ['defy26', 'Defy Advanced 2 2026', 2026, 'Giant', 'Road', 'Endurance', SZ_R],
+    ['tcr', 'TCR Advanced Pro 1 2026', 2026, 'Giant', 'Road', 'Race', SZ_R], ['tcr26', 'TCR Advanced 2 2026', 2026, 'Giant', 'Road', 'Race', SZ_R],
+    ['propel26', 'Propel Advanced 1 2026', 2026, 'Giant', 'Road', 'Aero', SZ_R],
+    ['trance', 'Trance X 29 2 2026', 2026, 'Giant', 'Mountain', 'Trail', SZ_M], ['trance26', 'Trance X 29 1 2026', 2026, 'Giant', 'Mountain', 'Trail', SZ_M],
+    ['anthem26', 'Anthem Advanced 29 2026', 2026, 'Giant', 'Mountain', 'Cross-country', SZ_M], ['talon', 'Talon 29 1 2026', 2026, 'Giant', 'Mountain', 'Hardtail', SZ_M],
+    ['revolt', 'Revolt Advanced 1 2026', 2026, 'Giant', 'Gravel', 'Adventure', SZ_R], ['revolt26', 'Revolt 2 2026', 2026, 'Giant', 'Gravel', 'Adventure', SZ_R],
+    ['escape', 'Escape 2 City Disc 2026', 2026, 'Giant', 'City', 'Fitness', SZ_C], ['fastroad26', 'FastRoad AR 2 2026', 2026, 'Giant', 'City', 'Fitness', SZ_C],
+    ['avail26', 'Avail Advanced 1 2026', 2026, 'Liv', 'Road', 'Endurance', SZ_L], ['langma26', 'Langma Advanced 2 2026', 2026, 'Liv', 'Road', 'Race', SZ_L],
+    ['intrigue26', 'Intrigue X 29 1 2026', 2026, 'Liv', 'Mountain', 'Trail', ['XS', 'S', 'M', 'L']], ['devote26', 'Devote Advanced 2026', 2026, 'Liv', 'Gravel', 'Adventure', SZ_L],
+    ['defy25', 'Defy Advanced 2 2025', 2025, 'Giant', 'Road', 'Endurance', SZ_R], ['tcr25', 'TCR Advanced 1 2025', 2025, 'Giant', 'Road', 'Race', SZ_R],
+    ['trance25', 'Trance X 29 2 2025', 2025, 'Giant', 'Mountain', 'Trail', SZ_M], ['avail25', 'Avail AR 2 2025', 2025, 'Liv', 'Road', 'Endurance', SZ_L],
+    ['defy', 'Defy Advanced 3 2021', 2021, 'Giant', 'Road', 'Endurance', SZ_R], ['trance21', 'Trance 29 2 2021', 2021, 'Giant', 'Mountain', 'Trail', SZ_M],
+    /* 2026-12-16 added for Documents (made up, no Service BOM): SB-26-014 also covers the Defy Advanced 2 2021; older documents name 2024 and 2025 models */
+    ['defy21b', 'Defy Advanced 2 2021', 2021, 'Giant', 'Road', 'Endurance', SZ_R], ['defy24', 'Defy Advanced 2 2024', 2024, 'Giant', 'Road', 'Endurance', SZ_R],
+    ['tcr24', 'TCR Advanced Pro 1 2024', 2024, 'Giant', 'Road', 'Race', SZ_R], ['tcr25p', 'TCR Advanced Pro 1 2025', 2025, 'Giant', 'Road', 'Race', SZ_R]
+  ].map(function (c, i) { return { id: c[0], name: c[1], year: c[2], brand: c[3], cat: c[4], type: c[5], sizes: c[6], group: c[4] + ' · ' + c[5], frame: 'FR-' + ('00' + (i + 1)).slice(-3), img: c[0] === 'defy' ? 'assets/defy.webp' : '' }; });
+/* Models that have a Service BOM, and the part numbers on it (every revision, alternatives too). Documents search reads them.
+   Service BOM keeps its changes in this tab (bm-state-v2); without them these are the sample BOMs in bom.html. */
+var BOM0 = { defy: ['1520-R29R-0001', '152A-11SP12-01', '152C-ACCESO-02', '152A-1971BK-01', '152A-R29R12-01', '1510-RD01F-0001', '1220-FC4700A02', '1250-X10NPB-04', '1529-165DQ2-03', '1520-M629R-0001'],
+  tcr: ['1220-FC4700A02', '1250-X10NPB-04', '1510-RD01F-0001'], trance: ['1520-M629R-0001', '1529-165DQ2-04', '1529-165DQ2-03', '1250-X10NPB-04'] };
+var bomSaved = function () { try { return JSON.parse(sessionStorage.getItem('bm-state-v2') || 'null'); } catch (e) { return null; } };
+var bomIds = function () { var s = bomSaved(), ids = Object.keys(BOM0); (s || []).forEach(function (m) { if (ids.indexOf(m.id) < 0) ids.push(m.id); }); return ids; };
+var bomCodes = function (id) { var s = bomSaved(), m = s && s.filter(function (x) { return x.id === id; })[0]; if (!m) return BOM0[id] || [];
+  var c = [], add = function (x) { if (x && c.indexOf(x) < 0) c.push(x); }; m.revs.forEach(function (r) { (r.lines || []).forEach(function (l) { add(l[1]); }); Object.keys(r.subs || {}).forEach(function (k) { (r.subs[k] || []).forEach(function (a) { add(a[0]); }); }); }); return c; };
+/* 2026-12-16 which models carry each e-bike component (made up for the proposal; matches GD-0241 SyncDrive Pro = Trance 2026 and SB-26-009 EnergyPak = Trance 2025–2026).
+   Firmware search uses it to find releases by model. Firmware itself stays defined by product and hardware, not by model. */
+var PARTS_ON = { 'SyncDrive Pro motor': ['trance', 'trance26'], 'RideControl Go': ['trance', 'trance26', 'trance25'], 'EnergyPak battery': ['trance', 'trance26', 'trance25'] };
+/* the bike on a claim: every claim in the prototype shows the sample 21-Defy Advanced 3 (ticket.html SAMPLE) */
+var claimBike = function (id) { return id ? 'defy' : ''; };
+window.SP = { CATALOG: CATALOG, catOf: function (id) { return CATALOG.filter(function (c) { return c.id === id; })[0]; }, bomIds: bomIds, bomCodes: bomCodes, claimBike: claimBike, PARTS_ON: PARTS_ON, pane: pane, moreList: moreList, esc: esc, fitCols: fitCols, person: person, personSm: personSm, personAt: personAt, personNone: personNone, clampTip: clampTip, PARTS: PARTS, PM: PM, WH: WH, img: img, avail: avail, total: total, partCell: partCell, stockTag: stockTag, dialog: dialog, need: need, toast: toast, seg: seg, radio: radio, role: function () { return window.SP_NAV.getRole(); } };
   document.documentElement.classList.add('sp-page-root');
   document.addEventListener('DOMContentLoaded', function () { document.body.classList.add('sp-page'); });
   /* 2026-12-08 title-row View as removed: it is in the account menu now (nav.js). */
