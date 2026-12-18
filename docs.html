@@ -1157,6 +1157,7 @@ span.mt-tn{cursor:default}
 .dc-imp{display:grid;gap:6px;margin:0;font-size:var(--text-sm)}.dc-imp > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px}.dc-imp dt{color:var(--ink-muted)}.dc-imp dd{margin:0;color:var(--ink-strong)}
 .dc-revs{padding-bottom:4px} /* 2026-12-09 first block in the panel now, no line above */
 .dc-revs .sp-more{justify-self:start;margin-left:8px}
+.dc-rrec{padding:8px 0 12px;margin-bottom:8px;border-bottom:1px solid var(--line-row)} /* 12/17 Uploaded / Reviewed inside the open Revisions */
 .dc-revs > .sp-more{display:block;margin-top:4px}
 .dc-lists{margin:0}
 /* 2026-12-09 same size as the rest of the panel (13px): tabs, search text, BOM models, claim numbers (bold like Rev N). Store and phase stay 12px. */
@@ -1328,6 +1329,11 @@ span.mt-tn{cursor:default}
 .gd-hide:hover{filter:brightness(1.15)}
 .gd-hide:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (max-width:770px){.gd-pill{left:12px;bottom:12px}.gd-bar{left:12px;bottom:12px}.gd-card{left:0;right:0;bottom:0;width:auto;max-height:70vh;border-radius:var(--radius-lg) var(--radius-lg) 0 0}}
+/* 2026-12-17 the guide button is a small i right of the logo (was the dark pill bottom-left). 771–1200 the card opens under it. */
+.top .gd-i{position:absolute;z-index:11;display:grid;place-items:center;width:22px;height:22px;padding:0;border:1px dashed var(--ink-faint, #94a3b8);border-radius:var(--radius-round);background:var(--surface);color:var(--ink-muted);cursor:pointer}
+.top .gd-i:hover{border-style:solid;color:var(--ink)}
+.top .gd-i[aria-expanded="true"]{border:1px solid var(--brand);background:var(--surface-active);color:var(--brand-text)}
+@media (min-width:771px) and (max-width:1200px){.gd-card{bottom:auto;left:16px;top:var(--gd-top,72px)}}
 </style>
 <main class="page sp-main" id="dc" aria-label="Documents"></main>
 <script>
@@ -1420,6 +1426,8 @@ span.mt-tn{cursor:default}
     if (SAVED && SAVED.length) { D.length = 0; SAVED.forEach(function (x) { D.push(x); }); }
   } catch (e) {}
   /* 2026-12-09 flow (Candace): Upload → In review → Published. Draft = returned by the reviewer, not yet passed (BRD: Draft → In review). 2026-12-09 shown as Returned: it is the only way a revision is a draft here. */
+  /* 2026-12-17 What changed folds into Revisions for revisions that are live or ended; In review, Draft and Returned keep it in the panel (Candace 「照建議」) */
+  var WC_IN = function (d) { return !!d.changes && S.role() !== 'dealer' && (d.st === 'Published' || d.st === 'Superseded' || d.st === 'Withdrawn'); };
   var TAG = { Published: 'ok', 'In review': 'info', Returned: 'bad', Superseded: 'line', Withdrawn: 'line' }; /* 2026-12-09 red = needs you (Returned); ended states are grey outline (Superseded, Withdrawn) */
   var TABS = [['all', 'All'], ['Service manual', 'Service manuals'], ['Guide', 'Guides'], ['Bulletin', 'Bulletins']];
   var cur = { tab: 'all', q: '', open: null, st: [], lang: [], prod: [], type: [], owner: [], sort: 'desc', eff: { d: 0, from: '', to: '' }, need: false };
@@ -1615,7 +1623,7 @@ var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
       /* dealers have no Revisions list (Q22), so their line keeps the revision number */
       sub: d.id + (r === 'dealer' ? ' · Rev ' + d.rev : '') + ' · ' + d.type, subR: r !== 'dealer' ? S.personSm(d.owner, 'Owner') : '' /* 2026-12-09 the owner is the whole document's, so it sits in the header */, body:
       /* Revisions, newest first, staff only; shown even with one revision so the place never changes. First 5, then Show all. Picking one shows it in this panel. */
-      (r === 'dealer' ? '' : /* 2026-12-09 Show all keeps the box the height of 5 rows and scrolls inside it, so what is below never moves */ (function () { var all = cur.revAll === d.id + '|' + d.models || it.revs.indexOf(d) >= 5; return '<div class="dc-revs"><div class="dc-rh">Revisions</div><ul' + (all && it.revs.length > 5 ? ' class="dc-all"' : '') + '>' + it.revs.map(function (x, i) { var on = x === d; return '<li><button type="button" class="dc-rv' + (on ? ' on' : '') + '" data-rev="' + key(x) + '"' + (on ? ' aria-current="true"' : '') + '><b>Rev ' + esc(x.rev) + '</b><span><span class="sp-tag ' + TAG[x.st] + '">' + esc(x.st) + '</span></span><span class="dc-rd">' + esc(x.at) + '</span><span class="dc-rc">' + esc(x.changes || '') + '</span></button>' + '<button type="button" class="icon" data-dc="openpdf" data-read="' + (x.link ? '' : esc(x.id + '|' + x.rev)) + '" data-tip="' + (x.link ? 'Open where it is kept' : 'Open this revision') + '" aria-label="' + (x.link ? 'Open where it is kept' : 'Open') + ', Rev ' + esc(x.rev) + '">' + I_EXT + '</button></li>'; }).filter(function (h, i) { return all || i < 5; }).join('') + '</ul>' + (!all && it.revs.length > 5 ? '<button type="button" class="sp-more" data-dc="revall">Show all ' + it.revs.length + ' revisions</button>' : '') + '</div>'; })()) +
+      (r === 'dealer' ? '' : /* 2026-12-09 Show all keeps the box the height of 5 rows and scrolls inside it, so what is below never moves */ (function () { var all = cur.revAll === d.id + '|' + d.models || it.revs.indexOf(d) >= 5; /* 2026-12-17 collapsed to one line (SP.revSum), same as Service BOM; the revision waiting for review is a link there */ return '<div class="dc-revs">' + S.revSum({ key: 'dc|' + d.id + '|' + d.models, note: WC_IN(d) ? d.changes : '', now: '<b>Rev ' + esc(d.rev) + '</b><span class="sp-tag ' + TAG[d.st] + '">' + esc(d.st) + '</span><span class="muted">' + esc(d.at) + '</span>', count: it.revs.length, list0: '<div class="dc-rrec">' + (WC_IN(d) ? '<dl class="sp-rvwc"><dt>What changed</dt><dd>' + esc(d.changes) + '</dd></dl>' : '') + '<div class="sp-dl2"><dl><dt>Uploaded</dt><dd>' + S.personAt(d.by || d.owner, d.upAt || (d.st === 'Withdrawn' && d.eff) || d.at) + '</dd></dl><dl><dt>Reviewed</dt><dd>' + reviewed(d) + '</dd></dl></div></div>', link: openRev ? '<button type="button" class="sp-link" data-rev="' + key(openRev) + '">Rev ' + esc(openRev.rev) + ' ' + esc(openRev.st.toLowerCase()) + '</button>' : '', list: '<ul' + (all && it.revs.length > 5 ? ' class="dc-all"' : '') + '>' + it.revs.map(function (x, i) { var on = x === d; return '<li><button type="button" class="dc-rv' + (on ? ' on' : '') + '" data-rev="' + key(x) + '"' + (on ? ' aria-current="true"' : '') + '><b>Rev ' + esc(x.rev) + '</b><span><span class="sp-tag ' + TAG[x.st] + '">' + esc(x.st) + '</span></span><span class="dc-rd">' + esc(x.at) + '</span><span class="dc-rc">' + esc(x.changes || '') + '</span></button>' + '<button type="button" class="icon" data-dc="openpdf" data-read="' + (x.link ? '' : esc(x.id + '|' + x.rev)) + '" data-tip="' + (x.link ? 'Open where it is kept' : 'Open this revision') + '" aria-label="' + (x.link ? 'Open where it is kept' : 'Open') + ', Rev ' + esc(x.rev) + '">' + I_EXT + '</button></li>'; }).filter(function (h, i) { return all || i < 5; }).join('') + '</ul>' + (!all && it.revs.length > 5 ? '<button type="button" class="sp-more" data-dc="revall">Show all ' + it.revs.length + ' revisions</button>' : '') }) + '</div>'; })()) +
       /* notes about the picked revision, right under Revisions */
       (function () { /* 2026-12-08 Superseded: replaced by a newer revision for the same models. Published with a newer line for other models: say why both are published. */
         var nw = D.filter(function (x) { return x.id === d.id && +x.rev > +d.rev && x.st === 'Published'; });
@@ -1624,9 +1632,9 @@ var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
         if (d.st === 'Published' && other) return '<div class="sp-bar">' + ICON + '<span>Rev ' + esc(other.rev) + ' covers ' + esc(other.models) + '. This revision still applies to ' + esc(d.models) + '.</span></div>';
         return ''; })() +
       /* 2026-12-09 audit for the picked revision (BRD: author, reviewer, timestamps): who uploaded it and who reviewed it, internal only. Names and dates are made up. */
-      (r !== 'dealer' ? '<div class="sp-dl2"><dl><dt>Uploaded</dt><dd>' + S.personAt(d.by || d.owner, d.upAt || (d.st === 'Withdrawn' && d.eff) || d.at) /* a withdrawn revision's date is the withdrawal, so fall back to when it went live */ + '</dd></dl><dl><dt>Reviewed</dt><dd>' + reviewed(d) + '</dd></dl></div>' : '') +
+      /* 2026-12-17 moved into the open Revisions, like Service BOM */ (false ? '<div class="sp-dl2"><dl><dt>Uploaded</dt><dd>' + S.personAt(d.by || d.owner, d.upAt || (d.st === 'Withdrawn' && d.eff) || d.at) /* a withdrawn revision's date is the withdrawal, so fall back to when it went live */ + '</dd></dl><dl><dt>Reviewed</dt><dd>' + reviewed(d) + '</dd></dl></div>' : '') +
       /* Language, Effective and Updated stay out: they are table columns or the revision dates above */
-      (staff && d.st !== 'Superseded' && d.st !== 'Withdrawn' /* 2026-12-09 an ended revision: the setting no longer says who sees it, the note above does */ ? '<dl><dt>Who can see it</dt><dd>' + esc(d.access) + '</dd></dl>' : '') + (d.link ? '<dl><dt>Referenced</dt><dd>' + esc(d.refv) + ' · kept in another system</dd></dl>' : '') + (d.changes ? '<dl><dt>What changed</dt><dd>' + esc(d.changes) + '</dd></dl>' : '') + compared(d, staff) +
+      (staff && d.st !== 'Superseded' && d.st !== 'Withdrawn' /* 2026-12-09 an ended revision: the setting no longer says who sees it, the note above does */ ? '<dl><dt>Who can see it</dt><dd>' + esc(d.access) + '</dd></dl>' : '') + (d.link ? '<dl><dt>Referenced</dt><dd>' + esc(d.refv) + ' · kept in another system</dd></dl>' : '') + (d.changes && !WC_IN(d) ? '<dl><dt>What changed</dt><dd>' + esc(d.changes) + '</dd></dl>' : '') + compared(d, staff) +
       /* 2026-12-09 notes about this revision come after the revision's details (uploaded, reviewed, who can see it, what changed), before the lists (Candace) */
       (d.returned ? '<div class="sp-bar bad">' + ICON + '<span>Returned by ' + esc(d.rv || REVIEWER) + ': ' + esc(d.returned) + '</span></div>' : '') +
       (d.withdrawn ? /* 2026-12-09 grey like the Withdrawn tag (ended, nothing to do); says who and when */ '<div class="sp-bar">' + ICON + '<span>Withdrawn' + (d.wby ? ' by ' + esc(d.wby) : '') + (d.wat ? ' on ' + esc(d.wat) : '') + ': ' + esc(d.withdrawn) + ' Readers no longer find it in search.</span></div>' : '') +
@@ -1883,10 +1891,10 @@ var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
           if (ids.length > 1 && ids.every(function (id) { return st.sel.indexOf(id) > -1; })) items.push([(lv === 0 ? 'All ' + v + ' models' : nm.join(' ')) + ' (' + ids.length + ')', ids.join(' '), key]);
           else if (ids.some(function (id) { return st.sel.indexOf(id) > -1; })) walk(sub, lv + 1, key, nm); });
       })(CAT, 0, '', []);
-      if (st.sel.indexOf('*') > -1) items.unshift([ALLM, '*', '']);
+      if (st.sel.indexOf('*') > -1) items.unshift([ALLM + ' (' + CAT.length + ')', '*', '*']); /* All models opens the tree too, at the top */
       tagsEl.innerHTML = items.map(function (t) { var nm = t[0], id = t[1]; return '<span class="mt-tag">' + (t[2] ? '<button type="button" class="mt-tn" data-mt-go="' + esc(t[2]) + '" aria-label="Show ' + esc(nm) + ' in the list">' + esc(nm) + '</button>' : '<span class="mt-tn">' + esc(nm) + '</span>') + '<button type="button" data-mt-x="' + id + '" aria-label="Remove ' + esc(nm) + '"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></span>'; }).join(''); }
     function drawTree() { var list = CAT.filter(match), allOn = o.none ? !st.sel.length : st.sel.indexOf('*') > -1;
-      treeEl.innerHTML = (o.all && !st.q ? '<label class="mt-r mt-all"><input type="checkbox" value="*"' + (allOn ? ' checked' : '') + '><strong>' + ALLM + '</strong>' + (o.allNote ? '<span class="mt-n">' + o.allNote + '</span>' : '') + '</label>' : '') + (list.length ? grp(list, 0, '') : '<p class="mt-none">No models match “' + esc(st.q) + '”.</p>');
+      treeEl.innerHTML = (o.all && !st.q ? '<label class="mt-r mt-all"><input type="checkbox" value="*"' + (allOn ? ' checked' : '') + '><strong>' + ALLM + '</strong>' + /* 2026-12-16 (Candace: all 也要寫數量) the form shows how many models All covers */ ((o.allNote || o.tags) ? '<span class="mt-n">' + (o.allNote || CAT.length) + '</span>' : '') + '</label>' : '') + (list.length ? grp(list, 0, '') : '<p class="mt-none">No models match “' + esc(st.q) + '”.</p>');
       [].forEach.call(treeEl.querySelectorAll('[data-mixed]'), function (x) { x.indeterminate = true; }); }
     var done = function (focus) { drawTags(); drawTree(); if (pop) place(); if (focus) { var f = box.querySelector(focus); if (f) f.focus(); } o.onChange(st.sel.slice()); };
     box.addEventListener('change', function (e) { var x = e.target; if (!x.matches || !x.matches('input[type="checkbox"]')) return; e.stopPropagation();
@@ -1896,7 +1904,7 @@ var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
       done(ids && x.hasAttribute('data-mt-ids') ? '[data-mt-ids="' + x.getAttribute('data-mt-ids') + '"]' : 'input[value="' + x.value + '"]'); });
     box.addEventListener('input', function (e) { if (!e.target.hasAttribute('data-mt-q')) return; e.stopPropagation(); st.q = e.target.value.trim().toLowerCase(); drawTree(); });
     box.addEventListener('click', function (e) { var t = e.target.closest('[data-mt-k],[data-mt-x],[data-mt-go]'); if (!t) return;
-      if (t.hasAttribute('data-mt-go')) { var g = t.getAttribute('data-mt-go'), pk = ''; g.split('/').slice(1).forEach(function (v) { pk += '/' + v; st.open[pk] = true; });
+      if (t.hasAttribute('data-mt-go')) { var g = t.getAttribute('data-mt-go'), pk = ''; if (g === '*') { if (st.q) { st.q = ''; inp.value = ''; } drawTree(); openP(); treeEl.scrollTop = 0; var ar = treeEl.querySelector('.mt-all'); if (ar) { ar.classList.add('mt-hit'); setTimeout(function () { ar.classList.remove('mt-hit'); }, 1200); } return; } g.split('/').slice(1).forEach(function (v) { pk += '/' + v; st.open[pk] = true; });
         if (st.q) { st.q = ''; inp.value = ''; } drawTree(); openP(); var row = treeEl.querySelector('[data-mt-k="' + g.replace(/"/g, '\\"') + '"]');
         if (row) { row = row.closest('.mt-r'); treeEl.scrollTop += row.getBoundingClientRect().top - treeEl.getBoundingClientRect().top; row.classList.add('mt-hit'); setTimeout(function () { row.classList.remove('mt-hit'); }, 1200); }
         return; }
@@ -2084,6 +2092,13 @@ var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
     var hideB = document.createElement('button'); hideB.type = 'button'; hideB.className = 'gd-hide'; hideB.setAttribute('aria-label', 'Hide guide. Press G or reload to bring it back'); hideB.setAttribute('data-tip', 'Hide guide · press G or reload to bring it back');
     hideB.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
     bar.appendChild(pill); bar.appendChild(hideB); document.body.appendChild(bar); document.body.appendChild(card);
+    /* 2026-12-17 Candace: 「prototype 左下角 button 變成一個 i，放在左上角 logo 右邊，小小的一個」. The pill becomes a 22px i (12/17 「再小一點」) right of the logo, toggles the guide; no hide (x) any more. Rollback: scratchpad/bak-1208f/*.before-1217 */
+    (function () { var hd = document.querySelector('header.top'), lg = hd && hd.querySelector('.logo'); if (!hd || !lg) return; bar.remove();
+      pill.className = 'gd-i'; pill.setAttribute('aria-label', 'Prototype guide (流程演練)'); pill.setAttribute('data-tip', 'Prototype 流程演練');
+      pill.innerHTML = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 11v6"></path><path d="M12 7.2v.1"></path></svg>';
+      hd.appendChild(pill);
+      var place = function () { var h = hd.getBoundingClientRect(), r = lg.getBoundingClientRect(); pill.style.left = Math.round(r.right - h.left + 10) + 'px'; pill.style.top = Math.round(r.top - h.top + r.height / 2 - 11) + 'px'; };
+      place(); requestAnimationFrame(place); addEventListener('resize', place); lg.addEventListener('load', place); })();
     /* hidden only until reload (not saved), G brings it back when not typing */
     hideB.addEventListener('click', function () { bar.hidden = true; var t = document.querySelector('.tip, [role="tooltip"]'); if (t) t.hidden = true; });
     document.addEventListener('keydown', function (e) { if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey && bar.hidden && !(e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'))) { bar.hidden = false; pill.focus(); } });
@@ -2149,7 +2164,7 @@ var I_EXT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" 
       var row = document.querySelector('.dc-row[data-revs~="' + k + '"]');
       if (row) { row.scrollIntoView({ block: 'center', behavior: 'smooth' }); row.classList.add('gd-flash'); setTimeout(function () { row.classList.remove('gd-flash'); }, 1700); }
     }
-    pill.addEventListener('click', function () { show(true, true); });
+    pill.addEventListener('click', function () { var r = pill.getBoundingClientRect(); card.style.setProperty('--gd-top', Math.max(12, Math.round(r.bottom + 10)) + 'px'); show(pill.getAttribute('aria-expanded') !== 'true', true); }); /* 2026-12-17 the i toggles */
     card.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); show(false, true); } });
     card.addEventListener('click', function (e) {
       var b = e.target.closest('[data-gd],[data-step]'); if (!b) return;

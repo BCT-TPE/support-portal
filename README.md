@@ -36,7 +36,7 @@ Giant 售後 Support Portal 的提案原型，依據 BRD Draft v0.1（`../Suppor
 
 ## Service BOM 要看的狀態
 
-- **BOM owner**：`New BOM` 建新車款的第一份 BOM；Defy 按 `Open Revision D` → `Withdraw from review` → `Edit Revision D`，在 Substitute and notes 欄改替代件和備註。
+- **BOM owner**：`New BOM` 建新車款的第一份 BOM；Defy 點 Revisions 那一行的 `Rev D in review` → `Withdraw from review` → `Edit Revision D`，在 Substitute and notes 欄改替代件和備註。
 - **Approver**：Home 的「BOM revisions to review」→ `Approve and release` Revision D。之後打開單據 TK-26-11-7C2A，Triage 的 Service BOM 有 `Use Revision D`。
 - 左邊搜尋可以打組件（Rear wheel）；第二個下拉是生效日期。
 - **左下角流程演練**：Service BOM 改版的每一步誰做什麼，還有待決事項 Q8、Q9、Q28–Q33。按 × 可以藏起來，重新整理或按 G 叫回來。

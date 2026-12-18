@@ -2,6 +2,65 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-17 流程演練改成 logo 旁的 i；Revisions 預設收合；Service BOM 篩選精簡、狀態改成表頭篩選
+
+**流程演練按鈕**（Candace：「prototype 左下角 button 變成一個 i，放在左上角 logo 右邊，小小的一個就好」）
+- Service BOM、Documents、Home 三頁，左下角的深色按鈕改成 logo 右邊一顆 22px 的 i（先做 28px，Candace：「再小一點」），灰色虛線圓框，滑過顯示「Prototype 流程演練」。
+- 點 i 打開或關上說明卡；打開時 i 變成藍色。桌機的說明卡照舊停在左側，平板從 i 下方打開，手機照舊從下方升起。
+- 拿掉隱藏用的 ×，和按 G 叫回來的鍵。
+
+**藍底列上的標籤**（Candace：「底色會跟背景太接近」）
+- 選中的列是淺藍底，in review 標籤也是淺藍，所以糊在一起。全站規則：選中列（`aria-current`）上的藍色標籤改用白底。
+
+**Revisions 預設收合**（Service BOM、Documents）
+- 只顯示一行：`Revisions · Rev C · Released · 日期 · Locked on 3 claims`，最右邊 `3 revisions ⌄`。點這一行或數字展開版本列表，再點收回。
+- 正在看哪一版，這一行就寫哪一版。展開的狀態在這次瀏覽裡跟著車款或文件記住。
+- 有進行中的版本，這一行加一個藍字連結 `Rev D in review`，點了直接打開那一版。編輯中不顯示。
+
+**Changed、Reviewed、Effective from 收進 Revisions**（Candace：「這一區也想收起來，放在 Revisions」）
+- Service BOM 的 Changed／Reviewed／Effective from，和 Documents 的 Uploaded／Reviewed，改成展開 Revisions 後才看到，放在版本列表上面。
+
+**Service BOM 左邊篩選**（Candace：「All models 拿掉，Effective date 可以放進 search bar 裡面嗎？右邊有一個日曆 button」）
+- 拿掉狀態下拉（All models／Revision in review／Draft or returned／Released only）。
+- Effective date 改成搜尋框右邊的日曆按鈕，點了打開同一份選單：Effective on any date、last 30 days、last 90 days、last year，後面帶數量。選了任何一個期間，按鈕變藍；上方照舊寫「N models match · Clear」。
+- 搜尋框的清除 × 移到日曆按鈕左邊。
+- 狀態篩選改放在車款樹的表頭（下一段）。
+
+**車款樹加表頭，狀態改成表頭篩選**（Candace：「照建議做」；補回 BRD BOM 05「Filter by revision, status, and effective date」）
+- 車款樹上方加一列灰底表頭：左邊 `Model`，右邊 `Status` 加滑桿圖示，和 Documents 表頭篩選同一個樣子。
+- 點 Status 打開選單，一次選一個：All statuses、In review、Draft or returned、Released only，後面帶數量。選了就套用並收起；用方向鍵可以邊選邊看結果，Enter 或 Esc 收起。
+- 有篩選時，表頭寫選中的狀態、變藍色，後面一個 × 可以清掉；上方照舊寫「N models match · Clear」。
+- 選單開在最上層，不會被卡片裁掉。這次瀏覽裡記住選擇，回到列表時還在。
+- 選項名稱原本是 All models、Revision in review，改成 All statuses、In review，放在 Status 表頭下比較好懂。
+- 備份：`bom.html.before-1217b`
+
+**Returned to you 搬到標題列**（Candace：「位置是希望跟 doc 那邊差不多，搬到 New BOM 旁邊」）
+- BOM owner 的 Returned to you、Approver 的 Needs your review，改放在標題列最前面，在 New BOM 和這台車的按鈕左邊，高度和旁邊的按鈕一樣。手機的車款頁不放。
+- 流程演練裡的「在左邊篩 …」改成「按標題列的 Returned to you／Needs your review」。
+
+**What changed 收進 Revisions**（Candace：「照建議」）
+- Released、Superseded 的 BOM 版本，Published、Superseded、Withdrawn 的文件版本：What changed 不再獨立一段。改成 Revisions 那一行的灰字摘要，太長用 `…` 截斷。展開後在最上面看完整文字。
+- In review、Draft、Returned 和編輯中：What changed 照舊獨立顯示，Approver 核准前要看。
+- Documents 的第一版沒有 What changed，這一行就不加摘要。
+- 備份：`*.before-1217c`
+
+**Add part 改成搜尋清單**（Candace：「這邊會秀東西嗎？清單，像是圖二這種」→「照建議做」；照 Service Management 的 Add component）
+- 草稿裡按分組列的 Add part、總成列的 Add component，打開一個浮在最上層的面板，不再是只能輸入完整料號的那一列。
+  - 上面寫「Parts in Front wheel」或「Components of R.Hub R29-R …」，下面是搜尋框，名稱或料號都可以搜。
+  - 每列有勾選框、縮圖、名稱、料號，右邊是零件狀態：Active 或紅色 Obsolete（BRD BOM 06）。不放庫存和價錢，建 BOM 用不到。
+  - 勾了就加進草稿，數量先帶 1，在表格那一列改。取消勾選就拿掉。
+  - 已經在 BOM 裡的零件寫 Added，不能再勾，當場擋掉重複（BRD BOM 02）。
+  - 在總成底下加時，自己有零件的總成不列出來，維持最多三層。
+  - 底部寫「N parts added · Done」。按 Done、Esc 或點外面都會關上。下方空間不夠時往上開。
+- 拿掉原本的料號輸入列（Part in … / Qty / Add / Cancel）和它的錯誤訊息。
+- 空白 BOM：零件表最上面加一句「Add parts to each group.」。（概念分析建議）
+- 順手修：空白草稿時，表格最後一列把卡片下方的圓角蓋成直角。
+- New BOM 彈窗不變：只選車款和從哪一台複製，零件在草稿裡加（BRD BOM 01）。
+- 備份：`bom.html.before-1217d`
+
+**拿掉 Open Revision D (in review)**
+- BOM owner 頁首的這顆按鈕拿掉，改用 Revisions 那一行的連結。沒有進行中的版本時，`Start a new revision` 照舊。
+
 ## 2026-12-16 Service BOM 改回左右並排；車款標籤修正
 
 **Service BOM 左右並排**（Candace：「之前的左右版本比較好，左邊樹狀右邊是內容」）
@@ -38,6 +97,11 @@
   - 現在點一列的任何地方都會勾選或取消，包括右邊的數字和空白處。左邊的箭頭還是只負責展開和收合。
   - 滑過整列時，游標是手指。
 - 備份：`docs.html.before-rowhit`
+- **All models 也寫數量**（Candace：「all 也要寫數量，然後點擊 pill 會展開」）：
+  - 上傳表單的車款樹，All models 那一列右邊寫 27，標籤寫「All models (27)」。
+  - 點「All models (27)」標籤，會打開車款樹並捲到最上面，All models 那一列亮一下，和其他標籤一樣。
+  - 列表表頭的 Applies to 篩選不變，All models 那一列寫的是文件數 23。
+- 備份：`docs.html.before-allcount`
 - 備份：`docs.html.before-tagfix`
 
 ## 2026-12-16 Documents：Applies to note（選填備註）

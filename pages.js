@@ -301,3 +301,24 @@ window.SP = { CATALOG: CATALOG, catOf: function (id) { return CATALOG.filter(fun
   };
 })();
 
+
+/* ===== 2026-12-17 Revisions start collapsed (Candace: 「Revisions 不用再這麼明顯…按下去再展開，預設是合起來」).
+   One line: Revisions · the revision you are looking at · the open revision as a link · N revisions ⌄. The row or the count opens the list.
+   Used by Service BOM and Documents. Open state is kept per key for this page visit. Rollback: scratchpad/bak-1208f/*.before-1217 */
+(function () {
+  var OPEN = {}, n = 0;
+  var CH = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
+  /* o: { key, now: html of the revision you see, note: What changed as plain text (one line, cut with …), link: html of the open revision's link or '', count, list: html of the list } */
+  window.SP.revSum = function (o) {
+    var on = !!OPEN[o.key], id = 'sprv' + (++n);
+    return '<div class="sp-rvs" data-rvk="' + window.SP.esc(o.key) + '"><span class="sp-rvk">Revisions</span><span class="sp-rvc">' + o.now + '</span>' + (o.note ? /* 2026-12-17 What changed, one line; the full text is in the open list */ '<span class="sp-rvn">' + window.SP.esc(o.note) + '</span>' : '') + (o.link || '') +
+      '<button type="button" class="sp-rvt" aria-expanded="' + on + '" aria-controls="' + id + '">' + o.count + ' revision' + (o.count > 1 ? 's' : '') + CH + '</button></div>' +
+      '<div class="sp-rvl" id="' + id + '"' + (on ? '' : ' hidden') + '>' + (o.list0 || '') + o.list + '</div>';
+  };
+  document.addEventListener('click', function (e) {
+    var row = e.target.closest && e.target.closest('.sp-rvs'); if (!row) return;
+    if (e.target.closest('a,button:not(.sp-rvt),input')) return; /* the open-revision link does its own thing */
+    var t = row.querySelector('.sp-rvt'), l = document.getElementById(t.getAttribute('aria-controls')), on = t.getAttribute('aria-expanded') !== 'true';
+    t.setAttribute('aria-expanded', String(on)); if (l) l.hidden = !on; OPEN[row.getAttribute('data-rvk')] = on;
+  });
+})();

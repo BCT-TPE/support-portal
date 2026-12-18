@@ -2531,6 +2531,11 @@ a.hp-row:hover{background:var(--surface-hover)}
 .gd-hide:hover{filter:brightness(1.15)}
 .gd-hide:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (max-width:770px){.gd-pill{left:12px;bottom:12px}.gd-bar{left:12px;bottom:12px}.gd-card{left:0;right:0;bottom:0;width:auto;max-height:70vh;border-radius:var(--radius-lg) var(--radius-lg) 0 0}}
+/* 2026-12-17 the guide button is a small i right of the logo (was the dark pill bottom-left). 771–1200 the card opens under it. */
+.top .gd-i{position:absolute;z-index:11;display:grid;place-items:center;width:22px;height:22px;padding:0;border:1px dashed var(--ink-faint, #94a3b8);border-radius:var(--radius-round);background:var(--surface);color:var(--ink-muted);cursor:pointer}
+.top .gd-i:hover{border-style:solid;color:var(--ink)}
+.top .gd-i[aria-expanded="true"]{border:1px solid var(--brand);background:var(--surface-active);color:var(--brand-text)}
+@media (min-width:771px) and (max-width:1200px){.gd-card{bottom:auto;left:16px;top:var(--gd-top,72px)}}
 .gd-card{font-family:var(--font-sans)}
 .gd-note[hidden]{display:none}
 .gd-note{margin:0;padding-left:18px;display:grid;gap:4px;font-size:var(--text-xs);line-height:1.5;color:var(--ink-muted)}
@@ -2572,6 +2577,13 @@ a.hp-row:hover{background:var(--surface-hover)}
   var hideB = document.createElement('button'); hideB.type = 'button'; hideB.className = 'gd-hide'; hideB.setAttribute('aria-label', 'Hide guide. Press G or reload to bring it back'); hideB.setAttribute('data-tip', 'Hide guide · press G to show');
   hideB.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
   bar.appendChild(pill); bar.appendChild(hideB); document.body.appendChild(bar); document.body.appendChild(card);
+    /* 2026-12-17 Candace: 「prototype 左下角 button 變成一個 i，放在左上角 logo 右邊，小小的一個」. The pill becomes a 22px i (12/17 「再小一點」) right of the logo, toggles the guide; no hide (x) any more. Rollback: scratchpad/bak-1208f/*.before-1217 */
+    (function () { var hd = document.querySelector('header.top'), lg = hd && hd.querySelector('.logo'); if (!hd || !lg) return; bar.remove();
+      pill.className = 'gd-i'; pill.setAttribute('aria-label', 'Prototype guide (流程演練)'); pill.setAttribute('data-tip', 'Prototype 流程演練');
+      pill.innerHTML = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 11v6"></path><path d="M12 7.2v.1"></path></svg>';
+      hd.appendChild(pill);
+      var place = function () { var h = hd.getBoundingClientRect(), r = lg.getBoundingClientRect(); pill.style.left = Math.round(r.right - h.left + 10) + 'px'; pill.style.top = Math.round(r.top - h.top + r.height / 2 - 11) + 'px'; };
+      place(); requestAnimationFrame(place); addEventListener('resize', place); lg.addEventListener('load', place); })();
   hideB.addEventListener('click', function () { bar.hidden = true; });
   document.addEventListener('keydown', function (e) { if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey && bar.hidden && !(e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'))) bar.hidden = false; });
   function draw() {
@@ -2588,7 +2600,7 @@ a.hp-row:hover{background:var(--surface-hover)}
     if (i === 0) { if (OK.indexOf(N.getRole()) < 0) { sessionStorage.setItem('sp-aiguide-open', '0'); location.href = 'home.html?as=ops&ask=' + encodeURIComponent(HUB); return; } N.askAI(HUB); }
     if (i === 1) N.askAI('G7GF06144');
   }
-  pill.addEventListener('click', function () { show(true, true); });
+  pill.addEventListener('click', function () { var r = pill.getBoundingClientRect(); card.style.setProperty('--gd-top', Math.max(12, Math.round(r.bottom + 10)) + 'px'); show(pill.getAttribute('aria-expanded') !== 'true', true); }); /* 2026-12-17 the i toggles */
   card.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); show(false, true); } });
   card.addEventListener('click', function (e) {
     var st = e.target.closest('[data-step]'); if (st) { run(+st.getAttribute('data-step')); return; }

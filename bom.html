@@ -1087,6 +1087,16 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-back{width:36px;height:36px;margin-left:-8px;border-radius:var(--radius-sm);color:var(--ink-body);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .bm-back:hover{background:var(--surface-icon-hover)}
 @media (max-width:770px){.bm-list .bt-leaf{grid-template-columns:56px minmax(0,1fr)}.bm-list .bt-th{width:56px;height:36px}.bm-list .bt-r{grid-column:2}.bm-tools .search{max-width:none}.bm-tools .bm-stf{flex:1 1 100%}}
+/* ===== 2026-12-17 Effective date is a calendar button inside the search box; Returned to you moved to the title row. */
+.bm-tools .search .ns-btn.bm-efi{position:absolute;right:4px;top:50%;width:30px;height:28px;min-width:0;margin-top:-14px;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;box-shadow:none;color:var(--ink-muted);display:grid;place-items:center}
+.bm-tools .search .ns-btn.bm-efi .ns-tx,.bm-tools .search .ns-btn.bm-efi .ns-chev{display:none}
+.bm-tools .search .ns-btn.bm-efi::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
+.bm-tools .search .ns-btn.bm-efi:hover{background:var(--surface-icon-hover);color:var(--ink)}
+.bm-tools .search .ns-btn.bm-efi.on{background:var(--surface-active);color:var(--brand-text)}
+.bm-tools .search .field{padding-right:68px!important}
+.bm-tools .search .sx-clr{right:38px}
+#spActs .sp-nb{height:auto;align-self:stretch} /* 12/17 same height as New BOM next to it */
+.bm-rrec{padding:8px 0 12px;margin-bottom:8px;border-bottom:1px solid var(--line-row)} /* 12/17 records inside the open Revisions */
 .bt{padding:0 0 6px}
 .bt-g>summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border-bottom:1px solid var(--line-row);cursor:pointer;font-size:var(--text-sm);color:var(--ink-strong)}
 .bt-g>summary::-webkit-details-marker{display:none}
@@ -1155,7 +1165,6 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-left:2px}
 .bm-l3>td{background:var(--surface)}
 .bm-nt{margin:0;padding-left:calc(var(--lv, 1) * 28px);font-size:var(--text-sm);color:var(--ink-body);max-width:720px}
-.bm-addr .bm-add{padding-left:calc((var(--lv) - 1) * 28px)}
 .bm-alt{display:grid;gap:4px;padding-bottom:8px;border-bottom:1px solid var(--line-row)}
 .bm-alt-h{display:flex;align-items:center;gap:6px}
 .bm-alt-n{flex:none;min-width:20px;height:20px;padding:0 4px;border-radius:var(--radius-xs);background:var(--surface-muted);color:var(--ink-body);font-size:var(--text-xs);font-weight:600;display:inline-flex;align-items:center;justify-content:center}
@@ -1267,6 +1276,11 @@ td.num .bm-was{white-space:nowrap}
 .gd-hide:hover{filter:brightness(1.15)}
 .gd-hide:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (max-width:770px){.gd-pill{left:12px;bottom:12px}.gd-bar{left:12px;bottom:12px}.gd-card{left:0;right:0;bottom:0;width:auto;max-height:70vh;border-radius:var(--radius-lg) var(--radius-lg) 0 0}}
+/* 2026-12-17 the guide button is a small i right of the logo (was the dark pill bottom-left). 771–1200 the card opens under it. */
+.top .gd-i{position:absolute;z-index:11;display:grid;place-items:center;width:22px;height:22px;padding:0;border:1px dashed var(--ink-faint, #94a3b8);border-radius:var(--radius-round);background:var(--surface);color:var(--ink-muted);cursor:pointer}
+.top .gd-i:hover{border-style:solid;color:var(--ink)}
+.top .gd-i[aria-expanded="true"]{border:1px solid var(--brand);background:var(--surface-active);color:var(--brand-text)}
+@media (min-width:771px) and (max-width:1200px){.gd-card{bottom:auto;left:16px;top:var(--gd-top,72px)}}
 
 .gd-flash-c{animation:gd-flash-c 1.6s ease-out}@keyframes gd-flash-c{0%,40%{box-shadow:0 0 0 2px var(--brand-line-soft)}}
 
@@ -1275,15 +1289,52 @@ td.num .bm-was{white-space:nowrap}
 .sp-t td[colspan]>.grp-l{position:sticky;left:20px}
 .bm-claims{display:flex;flex-wrap:wrap;gap:8px}
 .bm-claims a{font-size:var(--text-sm);font-weight:600;color:var(--brand-text)}
-.bm-add{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
-.bm-add .sp-f{flex:1 1 220px}
-.bm-add .bm-q{flex:0 0 96px}
-.bm-add .sp-btn{margin-top:26px;height:38px} /* 2026-12-15 same height as the 38px fields in this row (like the 36px toolbar exception) */
 .bm-x{border:0;background:none;color:var(--ink-muted);width:32px;height:32px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;justify-content:center}
 .bm-x:hover{background:var(--danger-bg);color:var(--danger)}
 .bm-diffkey{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:var(--text-xs);color:var(--ink-muted)}
 .bm-diffkey i{display:inline-block;width:12px;height:12px;border-radius:var(--radius-xs);margin-right:6px;vertical-align:-2px}
 
+/* ===== 2026-12-17 tree header: Model | Status, with the Status filter (same controls as the Documents header filters) ===== */
+.bt-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:0 12px;background:var(--surface-muted);border-bottom:1px solid var(--line);font-size:var(--text-sm);line-height:1.3;font-weight:600;color:var(--ink-body)}
+.bt-hd .ph-dd{position:relative;display:flex;align-items:center;gap:2px;max-width:100%;min-width:0}
+.bt-hd .th-filter{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;gap:5px;margin:-3px -4px;padding:3px 4px;border:0;border-radius:var(--radius-xs);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.bt-hd .th-filter span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-hd .th-filter svg{flex:none;color:var(--ink-faint)}
+.bt-hd .th-filter:hover{background:color-mix(in srgb, var(--brand) 8%, transparent)}
+.bt-hd .th-filter:focus-visible,.bt-hd .ph-x:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.bt-hd .th-filter.on,.bt-hd .th-filter.on svg{color:var(--brand)}
+.bt-hd .ph-x{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-left:4px;padding:0;border:0;border-radius:var(--radius-round);background:transparent;color:var(--brand);cursor:pointer}
+.bt-hd .ph-x:hover{background:color-mix(in srgb, var(--brand) 10%, transparent)}
+.bt-hd .ph-x[hidden]{display:none}
+#bmStM{font-weight:400}
+#bmStM .ph-opt{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--radius-sm);color:var(--ink-body);font-size:var(--text-md);cursor:pointer}
+#bmStM .ph-opt:hover{background:var(--surface-muted)}
+#bmStM .ph-opt input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--brand);cursor:pointer}
+#bmStM .ph-opt span{flex:1}
+#bmStM .ph-opt i{font-style:normal;color:var(--ink-faint);font-size:var(--text-sm)}
+#bmStM .ph-sep{height:1px;margin:4px 0;background:var(--line-row)}
+/* ===== 2026-12-17 part picker (Add part / Add component), same panel as Service Management's Add component ===== */
+.bm-pk{position:fixed;inset:auto;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-menu);font-family:var(--font-sans);color:var(--ink-body)}
+.bm-pk:not(:popover-open){display:none}
+.bm-pk-h{padding:10px 12px 10px;border-bottom:1px solid var(--line-divider)}
+.bm-pk-h p{margin:0 0 6px;font-size:var(--text-sm);color:var(--ink-muted)}
+.bm-pk-h p b{font-weight:600;color:var(--ink)}
+.bm-pk .search{max-width:none}
+.bm-pk-l{max-height:320px;overflow-y:auto;padding:4px 0}
+.bm-pk-r{display:flex;align-items:center;gap:12px;padding:8px 14px;cursor:pointer}
+.bm-pk-r+.bm-pk-r{border-top:1px solid var(--line-row)}
+.bm-pk-r:hover{background:var(--surface-hover)}
+.bm-pk-r input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--brand);cursor:pointer}
+.bm-pk-r .sp-pt{flex:1 1 auto;min-width:0}
+.bm-pk-r.off{cursor:default}
+.bm-pk-r.off:hover{background:transparent}
+.bm-pk-r.off .sp-pt,.bm-pk-r.off input{opacity:.55}
+.bm-pk-s{flex:none;font-size:var(--text-xs);color:var(--ink-muted)}
+.bm-pk-none{margin:0;padding:14px;font-size:var(--text-sm);color:var(--ink-muted)}
+.bm-pk-f{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--line-divider);font-size:var(--text-sm);color:var(--ink-muted)}
+.bm-pk-f .sp-link{font-weight:600}
+/* 2026-12-17 the parts table as the card's last block (a draft, a group row last) keeps the card's bottom corners */
+#bm .sp-card > .sp-tw:last-child{border-radius:0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px)}
 </style>
 <main class="page sp-main" id="bm" aria-label="Service BOM"></main>
 <script>
@@ -1347,7 +1398,7 @@ td.num .bm-was{white-space:nowrap}
      URL: bom.html is the list; bom.html#defy (also ?rev=C and ?hl=) is the detail page. */
   var LK = 'bm-list-v1';
   try { history.scrollRestoration = 'manual'; } catch (e) {}
-  try { var ls0 = JSON.parse(sessionStorage.getItem(LK) || 'null'); if (ls0) { cur.q = ls0.q || ''; cur.st = ls0.st || 'all'; cur.eff = ls0.eff || 0; cur.open = ls0.open || {}; cur.need = !!ls0.need; } } catch (e) {}
+  try { var ls0 = JSON.parse(sessionStorage.getItem(LK) || 'null'); if (ls0) { cur.q = ls0.q || ''; cur.st = ['all', 'review', 'draft', 'released'].indexOf(ls0.st) > -1 ? ls0.st : 'all' /* 2026-12-17 status filter back, in the tree header */; cur.eff = ls0.eff || 0; cur.open = ls0.open || {}; cur.need = !!ls0.need; } } catch (e) {}
   var saveList = function () { try { sessionStorage.setItem(LK, JSON.stringify({ q: cur.q, st: cur.st, eff: cur.eff, open: cur.open, need: !!cur.need })); } catch (e) {} };
   var asQ = function () { var a = (location.search.match(/[?&]as=([a-z]+)/) || [])[1]; return a ? '?as=' + a : ''; };
   /* keep the address in step with the page; a model change inside the detail page replaces, opening one from the list pushes */
@@ -1372,7 +1423,7 @@ td.num .bm-was{white-space:nowrap}
   });
   /* 2026-12-08 BRD BOM 05: filter the model list by revision status. 'all' = every model (an empty value would be read as a placeholder by the dropdown). */
   var openRev = function (x) { return x.revs.filter(function (y) { return y.st !== 'Released' && y.st !== 'Superseded'; })[0]; };
-  var ST_F = [['all', 'All models'], ['review', 'Revision in review'], ['draft', 'Draft or returned'], ['released', 'Released only']];
+  var ST_F = [['all', 'All statuses'], ['review', 'In review'], ['draft', 'Draft or returned'], ['released', 'Released only']];
   var stMatch = function (x) { var o = openRev(x); return cur.st === 'all' || (cur.st === 'review' ? o && o.st === 'In review' : cur.st === 'draft' ? o && (o.st === 'Draft' || o.st === 'Returned') : !o); };
   var model = function () { return MODELS.filter(function (m) { return m.id === cur.m; })[0]; };
   var released = function (m) { return m.revs.filter(function (v) { return v.st === 'Released'; })[0]; };
@@ -1453,9 +1504,7 @@ td.num .bm-was{white-space:nowrap}
     if (ed) GROUPS.forEach(function (g) { if (groups.indexOf(g) < 0) groups.push(g); });
     var at = ed ? cur.edit.at : null, forced = !!(pq || chg);
     var dot = '<i class="bm-dot" role="img" aria-label="Contains changes"></i>';
-    var addRow = function (lvl, label) {
-      return '<tr class="bm-addr"><td colspan="' + cols + '"><div class="bm-add" style="--lv:' + lvl + '"><div class="sp-f"><label for="bmPn">' + esc(label) + '</label><input class="sp-in" id="bmPn" placeholder="Enter a part number"><div class="sp-err" id="bmPnE"></div></div><div class="sp-f bm-q"><label for="bmQty">Qty</label><input class="sp-in" id="bmQty" inputmode="numeric" value="1"><div class="sp-err" id="bmQtyE"></div></div><button type="button" class="sp-btn" data-act="add">Add</button><button type="button" class="sp-btn" data-act="addx">Cancel</button></div></td></tr>';
-    };
+    /* 2026-12-17 the typed part-number row (addRow) is gone: Add part / Add component open the part picker (pk) */
     var tg = function (key, open, label) { return '<button type="button" class="bm-tg" data-tg="' + esc(key) + '" aria-expanded="' + open + '" aria-label="' + (open ? 'Collapse ' : 'Expand ') + esc(label) + '">' + CHEV + '</button>'; };
     function row(o, lv) {
       var l = o.l, p = S.PM[l[1]], i = v.lines.indexOf(l), err = ed && (!(l[2] > 0) ? 'Quantity must be more than 0.' : '');
@@ -1476,7 +1525,7 @@ td.num .bm-was{white-space:nowrap}
         '<td>' + (role() === 'dealer' ? '' : '<a href="parts.html#' + l[1] + '" style="text-decoration:none">' + S.stockTag(l[1]) + '</a>') + '</td>' +
         (ed ? '<td><button type="button" class="bm-x" data-del="' + i + '" aria-label="Remove ' + esc(l[1]) + (asm ? ' and its components' : '') + '">' + ICON.x + '</button></td>' : '') + '</tr>';
       if (l[1] === HUB && cur.note) h += '<tr class="bm-nrow"><td colspan="' + cols + '"><p class="bm-nt" style="--lv:2">' + (cur.note === 'shared' ? 'Shared assemblies are planned: one R.Hub R29-R used by 12 BOMs (sample number). Which bikes use it and how its revisions work will be confirmed with Giant.' : 'The exploded view will come from the service manual in Documents. In this proposal the drawing and the rows are not linked.') + '</p></td></tr>';
-      if (open) h += vis.map(function (c) { return row(c, 3); }).join('') + (at === key ? addRow(3, 'Component of ' + (p ? p.name : l[1])) : '');
+      if (open) h += vis.map(function (c) { return row(c, 3); }).join('');
       return h;
     }
     var html = groups.map(function (g) {
@@ -1487,8 +1536,9 @@ td.num .bm-was{white-space:nowrap}
       var open = forced || at === gk || cur.ex[gk] !== false, gdot = mode === 'diff' && all.some(function (o) { return o.k; });
       return '<tr class="grp"><td colspan="' + cols + '"><div class="bm-gh">' + tg(gk, open, g) + '<span class="grp-l">' + esc(g) + '</span><span class="sp-n" aria-label="' + all.length + ' parts">' + all.length + '</span>' + (gdot ? dot : '') +
         (ed ? '<button type="button" class="sp-link bm-gadd" data-act="addat" data-at="' + esc(gk) + '">Add part</button>' : '') + '</div></td></tr>' +
-        (open ? show.map(function (o) { return row(o, 2); }).join('') + (at === gk ? addRow(2, 'Part in ' + g) : '') : '');
+        (open ? show.map(function (o) { return row(o, 2); }).join('') : '');
     }).join('');
+    if (ed && !v.lines.length) html = '<tr class="bm-nrow"><td colspan="' + cols + '"><p class="bm-nt">Add parts to each group.</p></td></tr>' + html; /* 2026-12-17 an empty BOM says where to start (概念分析) */
     if (!stats.shown && !ed) html += '<tr class="bm-nrow"><td colspan="' + cols + '"><p class="bm-nt">' + (pq ? 'No part matches “' + esc(cur.pq) + '”. ' : chg ? 'No changes to show. ' : 'No part fits this size. ') + '<button type="button" class="sp-link" data-act="pclear">Show all parts</button></p></td></tr>';
     return { html: html, hidden: stats.hidden };
   }
@@ -1502,7 +1552,7 @@ td.num .bm-was{white-space:nowrap}
       if (v.st === 'Draft' || v.st === 'Returned') h = '<button type="button" class="sp-btn danger" data-act="discard">Discard draft</button><button type="button" class="sp-btn pri" data-act="edit">Edit Revision ' + v.r + '</button>';
       else if (v.st === 'In review') h = '<button type="button" class="sp-btn" data-act="withdraw">Withdraw from review</button>';
       else if (!draft) h = '<button type="button" class="sp-btn pri" data-act="new">Start a new revision</button>';
-      else h = '<button type="button" class="sp-btn" data-act="open" data-r="' + draft.r + '">Open Revision ' + draft.r + ' (' + draft.st.toLowerCase() + ')</button>';
+      /* 2026-12-17 Open Revision X button removed: the Revisions line links the open revision */
     } else if (r === 'approver' && v.st === 'In review') h = '<button type="button" class="sp-btn" data-act="return">Return</button><button type="button" class="sp-btn pri" data-act="approve">Approve and release</button>';
     /* BRD BOM 01: the first BOM of a model. Secondary, left of the model's own button. */
     /* 2026-12-15 New BOM lives on the list page only */
@@ -1543,6 +1593,112 @@ td.num .bm-was{white-space:nowrap}
     }).join('') + '</div>';
   }
 
+  /* ===== 2026-12-17 Part picker for Add part / Add component (Candace 「照建議做」; same panel as Service Management's Add component).
+     Search by name or number; tick to add (qty 1, change it in the row), untick to take it back out. Parts already in the BOM show Added and
+     can't be ticked again (BRD BOM 02 duplicates). The right column is the part status, Obsolete in red (BOM 06); no stock or price here.
+     Under an assembly, parts that have their own components are left out (three levels at most). Done, Esc or a click outside closes it.
+     Rollback: scratchpad/bak-1208f/bom.html.before-1217d ===== */
+  var pk = { el: null, at: null, q: '', added: [] };
+  var pkIsOpen = function () { return !!(pk.el && pk.el.matches(':popover-open')); };
+  var pkUnder = function () { return pk.at && pk.at.indexOf('a:') === 0 ? pk.at.slice(2) : ''; };
+  var pkAdd = function (code) {
+    var under = pkUnder(), at = pk.at;
+    if (under) { var pl = cur.edit.lines.filter(function (l) { return l[1] === under; })[0], last = -1; cur.edit.lines.forEach(function (l, k) { if (l === pl || l[4] === under) last = k; }); cur.edit.lines.splice(last + 1, 0, [pl[0], code, 1, '', under]); cur.ex['a:' + under] = true; }
+    else { var g = at.slice(2), lastg = -1; cur.edit.lines.forEach(function (l, k) { if (l[0] === g) lastg = k; }); cur.edit.lines.splice(lastg < 0 ? cur.edit.lines.length : lastg + 1, 0, [g, code, 1, '']); }
+    pk.added.push(code);
+  };
+  var pkRemove = function (code) { cur.edit.lines = cur.edit.lines.filter(function (l) { return l[1] !== code; }); pk.added = pk.added.filter(function (c) { return c !== code; }); };
+  var pkDraw = function (keepList) {
+    var under = pkUnder(), q = pk.q.trim().toLowerCase(), up = under && S.PM[under];
+    var codes = Object.keys(S.PM).filter(function (c) { return c !== under && !(under && isAsm(cur.edit.lines, c)) && (!q || (c + ' ' + S.PM[c].name).toLowerCase().indexOf(q) > -1); });
+    var n = pk.added.length, noun = under ? 'component' : 'part';
+    var list = codes.length ? codes.map(function (c) {
+      var p = S.PM[c], mine = pk.added.indexOf(c) > -1, inB = !mine && cur.edit.lines.some(function (l) { return l[1] === c; });
+      return '<label class="bm-pk-r' + (inB ? ' off' : '') + '"><input type="checkbox" value="' + esc(c) + '"' + (mine ? ' checked' : '') + (inB ? ' disabled' : '') + '>' + S.partCell(c) +
+        '<span class="bm-pk-s">' + (inB ? 'Added' : p.status === 'Obsolete' ? '<span class="sp-tag bad">Obsolete</span>' : '<span class="sp-tag line">Active</span>') + '</span></label>';
+    }).join('') : '<p class="bm-pk-none">No part matches “' + esc(pk.q.trim()) + '”.</p>';
+    if (keepList) { pk.el.querySelector('.bm-pk-l').innerHTML = list; pk.el.querySelector('.bm-pk-n').textContent = n + ' ' + noun + (n === 1 ? '' : 's') + ' added'; return; }
+    pk.el.setAttribute('aria-label', under ? 'Add components of ' + (up ? up.name : under) : 'Add parts to ' + pk.at.slice(2));
+    pk.el.innerHTML = '<div class="bm-pk-h"><p>' + (under ? 'Components of <b>' + esc(up ? up.name : under) + '</b>' : 'Parts in <b>' + esc(pk.at.slice(2)) + '</b>') + '</p>' +
+      '<div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="bmPkQ" type="search" autocomplete="off" aria-label="Search part name or number" placeholder="Part name or number" value="' + esc(pk.q) + '"></div></div>' +
+      '<div class="bm-pk-l">' + list + '</div>' +
+      '<div class="bm-pk-f"><span class="bm-pk-n" aria-live="polite">' + n + ' ' + noun + (n === 1 ? '' : 's') + ' added</span><button type="button" class="sp-link" data-pk="done">Done</button></div>';
+  };
+  var pkPlace = function () {
+    if (!pkIsOpen()) return; var b = document.querySelector('[data-act="addat"][data-at="' + pk.at.replace(/"/g, '\\"') + '"]'); if (!b) { pkClose(); return; }
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, w = Math.min(560, vw - 24);
+    pk.el.style.width = w + 'px'; pk.el.style.left = Math.max(12, Math.min(r.left - 12, vw - 12 - w)) + 'px';
+    var h = pk.el.offsetHeight, up = vh - r.bottom - 12 < h && r.top > vh - r.bottom; pk.el.style.top = Math.max(8, up ? r.top - 6 - h : r.bottom + 6) + 'px';
+  };
+  var pkClose = function (focus) {
+    if (!pkIsOpen()) return; var at = pk.at; try { pk.el.hidePopover(); } catch (x) {}
+    if (cur.edit) cur.edit.at = null; render();
+    if (focus) { var b = document.querySelector('[data-act="addat"][data-at="' + at.replace(/"/g, '\\"') + '"]'); if (b) b.focus(); }
+  };
+  var pkOpen = function (at) {
+    if (pkIsOpen()) { var same = pk.at === at; pkClose(same); if (same) return; } /* the same link again closes it */
+    if (!pk.el) {
+      pk.el = document.createElement('div'); pk.el.className = 'bm-pk'; pk.el.id = 'bmPk'; pk.el.setAttribute('role', 'dialog'); pk.el.setAttribute('popover', 'manual'); document.body.appendChild(pk.el);
+      pk.el.addEventListener('input', function (e) { if (e.target.id === 'bmPkQ') { pk.q = e.target.value; pkDraw(true); pkPlace(); } });
+      pk.el.addEventListener('change', function (e) {
+        var c = e.target.value; if (!c || e.target.type !== 'checkbox') return;
+        if (e.target.checked) pkAdd(c); else pkRemove(c);
+        render(); pkDraw(true); pkPlace();
+        var again = pk.el.querySelector('input[value="' + c + '"]'); if (again) again.focus();
+      });
+      pk.el.addEventListener('click', function (e) { if (e.target.closest('[data-pk="done"]')) pkClose(true); });
+      pk.el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); pkClose(true); } if (e.key === 'Enter' && e.target.id === 'bmPkQ') e.preventDefault(); });
+    }
+    pk.at = at; pk.q = ''; pk.added = []; cur.edit.at = at; render(); pkDraw();
+    try { pk.el.showPopover(); } catch (x) {} pkPlace(); requestAnimationFrame(pkPlace);
+    setTimeout(function () { var f = document.getElementById('bmPkQ'); if (f) f.focus(); }, 0);
+  };
+  document.addEventListener('mousedown', function (e) { if (pkIsOpen() && !pk.el.contains(e.target) && !(e.target.closest && e.target.closest('[data-act="addat"]'))) pkClose(); }, true);
+  window.addEventListener('scroll', function (e) { if (pkIsOpen() && !pk.el.contains(e.target)) pkPlace(); }, true);
+  window.addEventListener('resize', pkPlace);
+  /* ===== end part picker ===== */
+  /* ===== 2026-12-17 Status filter in the tree header (BRD BOM 05 "Filter by revision, status, and effective date"; Candace 「照建議做」).
+     Same look as the Documents header filters (slider icon, blue when on, ✕ clears), one choice at a time with a count for each.
+     The menu opens on top of the page (popover). Rollback: scratchpad/bak-1208f/bom.html.before-1217b ===== */
+  var I_FL = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3.5M11.5 8H21"></path><circle cx="9" cy="8" r="2.5"></circle><path d="M3 16h9.5M17.5 16H21"></path><circle cx="15" cy="16" r="2.5"></circle></svg>';
+  var I_X = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+  var stM = null, stIsOpen = function () { return !!(stM && stM.matches(':popover-open')); };
+  var stCount = function (k) { return CATALOG.filter(function (c) { if (k === 'all') return true; var x = bomOf(c.id); if (!x) return false; var s0 = cur.st; cur.st = k; var ok = stMatch(x); cur.st = s0; return ok; }).length; };
+  var stHead = function () {
+    var on = cur.st !== 'all', lab = on ? (ST_F.filter(function (o) { return o[0] === cur.st; })[0] || ['', 'Status'])[1] : 'Status';
+    return '<div class="bt-hd"><span>Model</span><div class="ph-dd"><button type="button" class="th-filter' + (on ? ' on' : '') + '" id="bmStF" aria-haspopup="true" aria-expanded="' + stIsOpen() + '" aria-controls="bmStM"><span>' + esc(lab) + '</span>' + I_FL + '</button>' +
+      '<button type="button" class="ph-x" id="bmStX" aria-label="Clear status filter"' + (on ? '' : ' hidden') + '>' + I_X + '</button></div></div>';
+  };
+  var stDraw = function () { stM.innerHTML = ST_F.map(function (o, i) { return '<li><label class="ph-opt"><input type="radio" name="bmStR" value="' + o[0] + '"' + (cur.st === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span><i>' + stCount(o[0]) + '</i></label></li>' + (i === 0 ? '<li class="ph-sep" role="presentation"></li>' : ''); }).join(''); };
+  var stPlace = function () {
+    if (!stIsOpen()) return; var b = document.getElementById('bmStF'); if (!b) { stClose(); return; }
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, w = Math.min(240, vw - 24);
+    stM.style.width = w + 'px'; stM.style.left = Math.max(12, Math.min(r.left - 10, vw - 12 - w)) + 'px';
+    var h = stM.offsetHeight, up = vh - r.bottom - 12 < h && r.top > vh - r.bottom; stM.style.top = (up ? r.top - 6 - h : r.bottom + 6) + 'px';
+  };
+  var stClose = function (focus) { if (!stIsOpen()) return; try { stM.hidePopover(); } catch (x) {} render(); if (focus) { var b = document.getElementById('bmStF'); if (b) b.focus(); } };
+  var stOpen = function () {
+    if (!stM) {
+      stM = document.createElement('ul'); stM.className = 'ph-menu hf-menu'; stM.id = 'bmStM'; stM.setAttribute('role', 'group'); stM.setAttribute('aria-label', 'Filter by status'); stM.setAttribute('popover', 'manual'); document.body.appendChild(stM);
+      /* arrows move the choice and the list follows; a click or Enter also closes the menu */
+      stM.addEventListener('change', function (e) { cur.st = e.target.value; render(); stPlace(); }); /* counts do not depend on the choice, so the menu is not redrawn and focus stays put */
+      /* arrow keys also fire a click on radios, so only a real mouse or touch press closes the menu */
+      var stPtr = 0; stM.addEventListener('pointerdown', function () { stPtr = Date.now(); });
+      stM.addEventListener('click', function (e) { if (Date.now() - stPtr < 1500 && e.target.tagName === 'INPUT') { stPtr = 0; setTimeout(function () { stClose(true); }, 0); } });
+      stM.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); stClose(true); } if (e.key === 'Tab') stClose(); });
+    }
+    stDraw(); try { stM.showPopover(); } catch (x) {} render(); stPlace(); requestAnimationFrame(stPlace); /* place again once the page has settled */
+    setTimeout(function () { var f = stM.querySelector('input:checked'); if (f) f.focus(); }, 0);
+  };
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest) return;
+    if (t.closest('#bmStF')) { if (stIsOpen()) stClose(true); else stOpen(); return; }
+    if (t.closest('#bmStX')) { cur.st = 'all'; render(); var b = document.getElementById('bmStF'); if (b) b.focus(); }
+  }, true);
+  document.addEventListener('mousedown', function (e) { if (stIsOpen() && !stM.contains(e.target) && !(e.target.closest && e.target.closest('#bmStF'))) stClose(); }, true);
+  window.addEventListener('scroll', function (e) { if (stIsOpen() && !stM.contains(e.target)) stPlace(); }, true);
+  window.addEventListener('resize', stPlace);
+  /* ===== end status filter ===== */
   function render() {
     var root = document.getElementById('bm'), r = role(); if (split()) cur.view = 'detail';
     if (r === 'dealer') { root.innerHTML = '<div class="sp-bar">' + ICON.info + '<span>Dealers do not see Service BOM in this proposal (Q8). Switch the role on <a class="sp-link" href="home.html">Home</a> to look around.</span></div>'; document.getElementById('spActs').innerHTML = ''; return; }
@@ -1562,11 +1718,12 @@ td.num .bm-was{white-space:nowrap}
     var m = model(), v = m ? cur.edit || rev() : null, base = m ? released(m) : null, cm = catOf(cur.m) || {};
     var filt = !!(q || cur.st !== 'all' || cur.eff || cur.need);
     var needTx = r === 'approver' ? ' need' + (list.length === 1 ? 's' : '') + ' your review' : ' returned to you';
-    var TR = needN ? '<button type="button" class="sp-nb bm-nb" data-act="need" aria-pressed="' + !!cur.need + '">' + (r === 'approver' ? 'Needs your review' : 'Returned to you') + '<i aria-label="' + needN + '">' + needN + '</i></button>' : '';
-    var side = '<section class="sp-card bm-list" aria-label="Models"><div class="bm-tools"><div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="bmQ" type="search" aria-label="Search models, parts or components" placeholder="Model, part or component" value="' + esc(cur.q) + '"></div>' +
-      '<select class="sp-in bm-stf" id="bmSt" aria-label="Revision status">' + ST_F.map(function (o) { var n = CATALOG.filter(function (c) { return fMatch(c, o[0], 0); }).length; return '<option value="' + o[0] + '"' + (o[0] === cur.st ? ' selected' : '') + '>' + o[1] + ' (' + n + ')</option>'; }).join('') + '</select>' +
-      '<select class="sp-in bm-stf" id="bmEf" aria-label="Effective date">' + EFF_R.map(function (o) { var n = CATALOG.filter(function (c) { return fMatch(c, 'all', o[0]); }).length; return '<option value="' + o[0] + '"' + (o[0] === cur.eff ? ' selected' : '') + '>' + (o[0] ? 'Effective in the ' + o[1].toLowerCase() : 'Effective on any date') + ' (' + n + ')</option>'; }).join('') + '</select>' + TR + '</div>' +
+    var TR = TR_ACT = needN ? '<button type="button" class="sp-nb bm-nb" data-act="need" aria-pressed="' + !!cur.need + '">' + (r === 'approver' ? 'Needs your review' : 'Returned to you') + '<i aria-label="' + needN + '">' + needN + '</i></button>' : '';
+    var side = '<section class="sp-card bm-list" aria-label="Models"><div class="bm-tools"><div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="bmQ" type="search" aria-label="Search models, parts or components" placeholder="Model, part or component" value="' + esc(cur.q) + '">' +
+      /* 2026-12-17 Candace: 「All models 拿掉，Effective date 放進 search bar，右邊一個日曆 button」. Same dropdown menu, the button is a calendar icon; blue when a date range is on. */
+      '<select class="sp-in bm-efi' + (cur.eff ? ' on' : '') + '" id="bmEf" aria-label="Effective date">' + EFF_R.map(function (o) { var n = CATALOG.filter(function (c) { return fMatch(c, 'all', o[0]); }).length; return '<option value="' + o[0] + '"' + (o[0] === cur.eff ? ' selected' : '') + '>' + (o[0] ? 'Effective in the ' + o[1].toLowerCase() : 'Effective on any date') + ' (' + n + ')</option>'; }).join('') + '</select></div></div>' +
       (filt && list.length ? '<p class="bm-res" aria-live="polite">' + list.length + (cur.need && !q && cur.st === 'all' && !cur.eff ? needTx : ' model' + (list.length > 1 ? 's' : '') + ' match' + (list.length > 1 ? '' : 'es') + (q ? ' “' + esc(cur.q) + '”' : '')) + ' · <button type="button" class="sp-link" data-act="clearf">Clear</button></p>' : '') +
+      stHead() + /* 2026-12-17 tree header with the Status filter */
       (list.length ? (TREE_NEED = needOf, tree(list, filt)) : '<div class="sp-none">No model matches. <button type="button" class="sp-link" data-act="clearf">Clear search and filters</button></div>') + '</section>';
     var NEWB = '<button type="button" class="sp-btn" data-act="newbom"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New BOM</button>';
     var h1 = document.querySelector('.sp-ptitle h1');
@@ -1621,19 +1778,25 @@ td.num .bm-was{white-space:nowrap}
        Rollback: scratchpad/bak-1208f/bom.html.before-revs */
     var clOf = function (rr) { return allCl.filter(function (y) { return (mv[y[0]] && mv[y[0]].m === m.id ? mv[y[0]].r : y[1]) === rr; }).length; };
     var revs = (cur.edit && cur.edit.isNew ? [cur.edit] : []).concat(m.revs), rAll = cur.revAll === m.id || revs.indexOf(v) >= 5;
-    var revBox = '<div class="sp-sec bm-revs"><div class="dc-rh">Revisions</div><ul' + (rAll && revs.length > 5 ? ' class="dc-all"' : '') + '>' + revs.map(function (x) {
+    var rvd = v.st === 'In review' ? S.personNone('Waiting for review') : v.st === 'Returned' ? S.personAt(v.rv || 'Gábor Tóth', 'Returned ' + (v.rvAt || v.at)) : v.ok ? S.personAt(v.ok, 'Approved ' + (v.rvAt || v.eff || v.at)) : S.personNone('Not sent for review');
+    /* 2026-12-17 Candace 「照建議」: a released or superseded revision's What changed folds into Revisions (one line, full text when open).
+       Draft, Returned, In review and editing keep it as its own section: the approver reads it before approving. */
+    var wcIn = !cur.edit && (v.st === 'Released' || v.st === 'Superseded') && !!v.reason;
+    var recs = '<div class="bm-rrec">' + (wcIn ? '<dl class="sp-rvwc"><dt>What changed</dt><dd>' + esc(v.reason) + '</dd></dl>' : '') + '<div class="bm-dl"><dl><dt>Changed</dt><dd>' + S.personAt(v.by, v.at) + '</dd></dl><dl><dt>Reviewed</dt><dd>' + rvd + '</dd></dl>' +
+      (v.ok && (v.st === 'Released' || v.st === 'Superseded') ? '<dl><dt>Effective from</dt><dd class="bm-eff">' + esc(v.eff || v.at) + '</dd></dl>' : '') + '</div></div>';
+    /* 2026-12-17 collapsed to one line (SP.revSum); the open revision is a link there, replacing the Open Revision D button */
+    var opn = revs.filter(function (x) { return x !== v && !(cur.edit && x.r === cur.edit.r) && (x.st === 'Draft' || x.st === 'Returned' || x.st === 'In review'); })[0], vst = cur.edit ? 'Editing' : v.st, vn = clOf(v.r);
+    var revNow = '<b>Rev ' + v.r + '</b><span class="sp-tag ' + (TAG[vst] || TAG.Draft) + '">' + esc(vst) + '</span><span class="muted">' + esc(v.at) + '</span>' + (vn ? '<span class="muted">Locked on ' + vn + ' claim' + (vn > 1 ? 's' : '') + '</span>' : '');
+    var revBox = '<div class="sp-sec bm-revs">' + S.revSum({ key: 'bm|' + m.id, now: revNow, note: wcIn ? v.reason : '', count: revs.length, link: opn && !cur.edit ? '<button type="button" class="sp-link" data-rev="' + opn.r + '">Rev ' + opn.r + ' ' + esc(opn.st.toLowerCase()) + '</button>' : '', list: recs + '<ul' + (rAll && revs.length > 5 ? ' class="dc-all"' : '') + '>' + revs.map(function (x) {
         var on = x === v || !!(cur.edit && x.r === cur.edit.r), st = cur.edit && on ? 'Editing' : x.st, n = clOf(x.r);
         return '<li><button type="button" class="dc-rv' + (on ? ' on' : '') + '" data-rev="' + x.r + '"' + (on ? ' aria-current="true"' : '') + (cur.edit && !on ? ' disabled' : '') + '><b>Rev ' + x.r + '</b><span><span class="sp-tag ' + (TAG[st] || TAG.Draft) + '">' + esc(st) + '</span></span><span class="dc-rd">' + esc(x.at) + '</span><span class="dc-rc">' + esc((x.reason || '').split(/(?<=\.)\s/)[0]) + '</span>' + (n ? '<span class="bm-lk">Locked on ' + n + ' claim' + (n > 1 ? 's' : '') + '</span>' : '<span></span>') + '</button></li>';
-      }).filter(function (h, i) { return rAll || i < 5; }).join('') + '</ul>' + (!rAll && revs.length > 5 ? '<button type="button" class="sp-more" data-act="revall">Show all ' + revs.length + ' revisions</button>' : '') + '</div>';
-    var rvd = v.st === 'In review' ? S.personNone('Waiting for review') : v.st === 'Returned' ? S.personAt(v.rv || 'Gábor Tóth', 'Returned ' + (v.rvAt || v.at)) : v.ok ? S.personAt(v.ok, 'Approved ' + (v.rvAt || v.eff || v.at)) : S.personNone('Not sent for review');
-    var recs = '<div class="sp-sec"><div class="bm-dl"><dl><dt>Changed</dt><dd>' + S.personAt(v.by, v.at) + '</dd></dl><dl><dt>Reviewed</dt><dd>' + rvd + '</dd></dl>' +
-      (v.ok && (v.st === 'Released' || v.st === 'Superseded') ? '<dl><dt>Effective from</dt><dd class="bm-eff">' + esc(v.eff || v.at) + '</dd></dl>' : '') + '</div></div>';
+      }).filter(function (h, i) { return rAll || i < 5; }).join('') + '</ul>' + (!rAll && revs.length > 5 ? '<button type="button" class="sp-more" data-act="revall">Show all ' + revs.length + ' revisions</button>' : '') }) + '</div>';
     var main = '<section class="sp-card" aria-label="' + esc(m.name) + '">' +
       '<div class="sp-head">' + (m.img ? '<img src="' + m.img + '" alt="">' : '') + '<div class="sp-hm">' + NM + '<div class="sp-meta"><span>' + esc(m.group) + '</span><span>Owner <b>' + esc(m.owner) + '</b></span></div></div></div>' +
-      revBox + recs +
+      revBox + /* 2026-12-17 Candace: 「這一區也想收起來，放在 Revisions」 Changed / Reviewed / Effective from open with the list */
       (bars ? '<div class="sp-sec">' + bars + '</div>' : '') +
       (cur.edit ? '<div class="sp-sec" id="bmObs"' + (noRepl(v) ? '' : ' hidden') + '><div class="sp-bar warn">' + ICON.info + '<span>' + noR + ' You can still send it for review.</span></div></div>' : '') +
-      '<div class="sp-sec"><h3>What changed' + (cur.edit ? ' <i class="bm-req" aria-hidden="true">*</i>' : '') + '</h3>' + (cur.edit ? '<div class="sp-f"><textarea class="sp-in" id="bmReason" aria-required="true" aria-label="What changed" placeholder="What changed and why">' + esc(v.reason || '') + '</textarea><div class="sp-err" id="bmReasonE"></div></div>' : '<p style="margin:0">' + esc(v.reason) + '</p>') + '</div>' +
+      (wcIn ? '' : '<div class="sp-sec"><h3>What changed' + (cur.edit ? ' <i class="bm-req" aria-hidden="true">*</i>' : '') + '</h3>' + (cur.edit ? '<div class="sp-f"><textarea class="sp-in" id="bmReason" aria-required="true" aria-label="What changed" placeholder="What changed and why">' + esc(v.reason || '') + '</textarea><div class="sp-err" id="bmReasonE"></div></div>' : '<p style="margin:0">' + esc(v.reason) + '</p>') + '</div>') +
       (mode !== 'view' && base ? '<div class="sp-sec"><h3>Compared with Revision ' + base.r + '</h3>' + sum + diffKey + '</div>' : '') +
       ptb +
       '<div class="sp-tw"><table class="sp-t bm-tree"><thead><tr><th>Service part</th><th class="num">Qty</th><th>Status</th><th>Substitute and notes</th><th>' + (role() === 'dealer' ? '' : 'Stock') + '</th>' + (cur.edit ? '<th><span style="position:absolute;left:-9999px">Remove</span></th>' : '') + '</tr></thead><tbody>' + tr.html + '</tbody></table></div>' +
@@ -1680,8 +1843,7 @@ td.num .bm-was{white-space:nowrap}
     if (act === 'rmsub' && cur.edit) { var rc = a.getAttribute('data-code'), rl = sbl(rc); rl.splice(+a.getAttribute('data-k'), 1); if (!rl.length) delete cur.edit.subs[rc]; render(); var ab = document.querySelector('[data-act="addsub"][data-code="' + rc + '"]'); if (ab) ab.focus(); return; }
     if ((act === 'subup' || act === 'subdn') && cur.edit) { var mc = a.getAttribute('data-code'), ml = sbl(mc), mk = +a.getAttribute('data-k'), to = act === 'subup' ? mk - 1 : mk + 1, mx = ml[mk]; ml[mk] = ml[to]; ml[to] = mx; render(); var mb2 = document.querySelector('[data-act="' + act + '"][data-code="' + mc + '"][data-k="' + to + '"]') || document.querySelector('[data-sub="' + mc + '|' + to + '"]'); if (mb2) mb2.focus(); return; }
     if (act === 'usesub' && cur.edit) { var uc = a.getAttribute('data-code'), up = S.PM[uc]; sbl(uc).push([up.sub[0], '', 'Alternative']); render(); var cf = document.querySelector('[data-cond="' + uc + '|0"]'); if (cf) cf.focus(); return; }
-    if (act === 'addat' && cur.edit) { cur.edit.at = a.getAttribute('data-at'); render(); var pf = document.getElementById('bmPn'); if (pf) pf.focus(); return; }
-    if (act === 'addx' && cur.edit) { var back0 = cur.edit.at; cur.edit.at = null; render(); var ba = document.querySelector('[data-act="addat"][data-at="' + back0 + '"]'); if (ba) ba.focus(); return; }
+    if (act === 'addat' && cur.edit) { pkOpen(a.getAttribute('data-at')); return; }
     if (act === 'note') { var nk = a.getAttribute('data-note-k'); cur.note = cur.note === nk ? null : nk; render(); var nb2 = document.querySelector('[data-note-k="' + nk + '"]'); if (nb2) nb2.focus(); return; }
     if (act === 'allsz') { cur.size = ''; cur.sizeFrom = ''; render(); var zs = document.getElementById('bmSz'); if (zs) zs.focus(); return; }
     if (act === 'pclear') { cur.pq = ''; cur.chgOnly = false; cur.size = ''; cur.sizeFrom = ''; render(); return; }
@@ -1714,18 +1876,6 @@ td.num .bm-was{white-space:nowrap}
       render(); S.toast('Revision ' + cur.r + ' saved as a draft.', 'ok');
     }
     if (act === 'discard') S.dialog({ title: 'Discard Revision ' + v.r, ok: 'Discard draft', danger: true, body: '<p style="margin:0">' + esc(m.name) + '. This can\'t be undone.</p>', onOk: function () { m.revs.splice(m.revs.indexOf(v), 1); cur.r = null; render(); S.toast('Revision ' + v.r + ' discarded.', 'ok'); } });
-    if (act === 'add') {
-      var pn = document.getElementById('bmPn'), qn = document.getElementById('bmQty'), code = pn.value.trim().toUpperCase(), qty = qn.value.trim();
-      var at = cur.edit.at || '', under = at.indexOf('a:') === 0 ? at.slice(2) : '';
-      var pe = !code ? 'Enter a part number.' : !S.PM[code] ? 'No part found for "' + code + '".' : code === under ? 'A part can\'t be added under itself.' : cur.edit.lines.some(function (l) { return l[1] === code; }) ? 'This part is already in the BOM.' : under && isAsm(cur.edit.lines, code) ? 'This part has its own components. A Service BOM has three levels at most, so add it to a group.' : '';
-      var qe = !/^\d+$/.test(qty) ? 'Numbers only.' : +qty < 1 ? 'Must be more than 0.' : '';
-      document.getElementById('bmPnE').textContent = pe; pn.classList.toggle('bad', !!pe);
-      document.getElementById('bmQtyE').textContent = qe; qn.classList.toggle('bad', !!qe);
-      if (pe || qe) return;
-      if (under) { var pl = cur.edit.lines.filter(function (l) { return l[1] === under; })[0], last = -1; cur.edit.lines.forEach(function (l, k) { if (l === pl || l[4] === under) last = k; }); cur.edit.lines.splice(last + 1, 0, [pl[0], code, +qty, '', under]); cur.ex['a:' + under] = true; }
-      else { var g = at.slice(2), lastg = -1; cur.edit.lines.forEach(function (l, k) { if (l[0] === g) lastg = k; }); cur.edit.lines.splice(lastg < 0 ? cur.edit.lines.length : lastg + 1, 0, [g, code, +qty, '']); }
-      cur.edit.at = null; render(); var ab2 = document.querySelector('[data-act="addat"][data-at="' + at + '"]'); if (ab2) ab2.focus();
-    }
     if (act === 'submit') {
       var reason = document.getElementById('bmReason').value.trim(); cur.edit.reason = reason;
       var bad = cur.edit.lines.some(function (l) { var sl = (cur.edit.subs || {})[l[1]] || []; return !(l[2] > 0) || sl.some(function (x, k) { return subErr(l[1], x[0], sl, k); }); });
@@ -1770,6 +1920,9 @@ td.num .bm-was{white-space:nowrap}
   if (role() === 'approver' || role() === 'bom') { var w = (model() || { revs: [] }).revs.filter(function (x) { return x.st === 'In review'; })[0]; if (w && role() === 'approver') cur.r = w.r; }
   // bom.html?rev=C#defy opens that revision (used by the claim's locked BOM link). It wins over the role default.
   var qr = (location.search.match(/[?&]rev=([A-Z])/) || [])[1]; if (qr && model() && model().revs.some(function (x) { return x.r === qr; })) cur.r = qr;
+  /* 2026-12-17 Candace: 「Returned to you … 跟 doc 那邊差不多，搬到 New BOM 旁邊」. First in the title row on the list and side by side; not on the phone detail page. */
+  var TR_ACT = '', render1 = render;
+  render = function () { render1(); var a = document.getElementById('spActs'); if (a && TR_ACT && (cur.view !== 'detail' || split()) && !a.querySelector('[data-act="need"]')) a.insertAdjacentHTML('afterbegin', TR_ACT); };
   render();
   /* ===== 2026-12-15 Prototype guide (Candace: 「像 doc 一樣寫 demo tip」). Same pill, card and rules as the Documents guide, for reviewers only.
      Steps: Draft (BOM owner) → In review (Approver: release or return) → Released → after a newer release: Superseded, or a claim moves to it.
@@ -1789,11 +1942,11 @@ td.num .bm-was{white-space:nowrap}
     var STEPS = [['Draft', 'BOM owner', 'bom'], ['In review', 'Approver', 'approver'], ['Released', '所有內部角色閱讀']];
     /* what each role does at a step: 0 Draft, 1 In review, 2 Released, 4 Superseded, 5 Returned, 6 claim moves. A line with 1 is a 延伸功能 (not in the BRD). */
     var DO = {
-      0: [['bom', ['New BOM：選還沒有 BOM 的車款，可以複製別的車款的零件', '已發布的車款按 Start a new revision', '改數量、刪列；分組列按 Add part、總成列按 Add component 加零件，最多三層', 'Add alternative 加替代件，最多 3 個、可排順序：Alternative 停供改用，Interchangeable 兩個都能用', '寫 Reason for this revision，按 Send for review', ['Save draft 先存，Discard draft 不要了', 1]]]],
-      1: [['approver', ['Home 的 BOM revisions to review，或在左邊篩 Revision in review', '看 Added、Changed、Removed 色塊', 'Approve and release，填 Effective from', 'Return 寫原因退回 → Returned']], ['bom', [['Withdraw from review 拉回草稿', 1]]]],
+      0: [['bom', ['New BOM：選還沒有 BOM 的車款，可以複製別的車款的零件', '已發布的車款按 Start a new revision', '改數量、刪列；分組列按 Add part、總成列按 Add component，用名稱或料號搜尋、勾選加入，最多三層', 'Add alternative 加替代件，最多 3 個、可排順序：Alternative 停供改用，Interchangeable 兩個都能用', '寫 Reason for this revision，按 Send for review', ['Save draft 先存，Discard draft 不要了', 1]]]],
+      1: [['approver', ['Home 的 BOM revisions to review，或按標題列的 Needs your review', '看 Added、Changed、Removed 色塊', 'Approve and release，填 Effective from', 'Return 寫原因退回 → Returned']], ['bom', [['Withdraw from review 拉回草稿', 1]]]],
       2: [['all', ['列表搜尋車款或零件；詳細頁可以找零件、選尺寸、展開總成', '停產零件看 Alternative 和使用條件', '點 Stock 打開 Parts 看庫存', 'Claims that locked 看哪些單據鎖住這一版']], ['bom', ['Start a new revision 改版，回到第 1 步']]],
       4: [['auto', ['新版核准時，舊版自動變成 Superseded']], ['all', ['Revisions 清單仍可打開舊版', '鎖住舊版的單據不受影響，那一列寫 Locked on N claims']]],
-      5: [['bom', ['Home 的 BOM revisions，或在左邊篩 Draft or returned', '看退回原因', 'Edit Revision 改完再送審', ['Discard draft 不再送審', 1]]]],
+      5: [['bom', ['Home 的 BOM revisions，或按標題列的 Returned to you', '看退回原因', 'Edit Revision 改完再送審', ['Discard draft 不再送審', 1]]]],
       6: [['ops', ['先由 Approver 核准 Revision D（第 2 步）', '打開單據 TK-26-11-7C2A，Triage 的 Service BOM 寫新版已發布', ['Use Revision D，選原因就改（Q31）', 1], 'Activity 有紀錄，Service BOM 的 Claims that locked 跟著搬']]]
     };
     var SNAME = { 0: 'Draft', 1: 'In review', 2: 'Released', 4: 'Superseded', 5: 'Returned', 6: '單據改用新版' };
@@ -1825,6 +1978,13 @@ td.num .bm-was{white-space:nowrap}
     var hideB = document.createElement('button'); hideB.type = 'button'; hideB.className = 'gd-hide'; hideB.setAttribute('aria-label', 'Hide guide. Press G or reload to bring it back'); hideB.setAttribute('data-tip', 'Hide guide · press G or reload to bring it back');
     hideB.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
     bar.appendChild(pill); bar.appendChild(hideB); document.body.appendChild(bar); document.body.appendChild(card);
+    /* 2026-12-17 Candace: 「prototype 左下角 button 變成一個 i，放在左上角 logo 右邊，小小的一個」. The pill becomes a 22px i (12/17 「再小一點」) right of the logo, toggles the guide; no hide (x) any more. Rollback: scratchpad/bak-1208f/*.before-1217 */
+    (function () { var hd = document.querySelector('header.top'), lg = hd && hd.querySelector('.logo'); if (!hd || !lg) return; bar.remove();
+      pill.className = 'gd-i'; pill.setAttribute('aria-label', 'Prototype guide (流程演練)'); pill.setAttribute('data-tip', 'Prototype 流程演練');
+      pill.innerHTML = '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 11v6"></path><path d="M12 7.2v.1"></path></svg>';
+      hd.appendChild(pill);
+      var place = function () { var h = hd.getBoundingClientRect(), r = lg.getBoundingClientRect(); pill.style.left = Math.round(r.right - h.left + 10) + 'px'; pill.style.top = Math.round(r.top - h.top + r.height / 2 - 11) + 'px'; };
+      place(); requestAnimationFrame(place); addEventListener('resize', place); lg.addEventListener('load', place); })();
     hideB.addEventListener('click', function () { bar.hidden = true; var t = document.querySelector('.tip, [role="tooltip"]'); if (t) t.hidden = true; });
     document.addEventListener('keydown', function (e) { if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey && bar.hidden && !(e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'))) { bar.hidden = false; pill.focus(); } });
     /* the revision you last changed is followed: its chip sits on its step */
@@ -1887,7 +2047,7 @@ td.num .bm-was{white-space:nowrap}
       card.hidden = !on; pill.setAttribute('aria-expanded', String(on)); document.body.classList.toggle('gd-dock', on);
       if (focus) (on ? card.querySelector('[data-gd="close"]') : pill).focus();
     }
-    pill.addEventListener('click', function () { show(true, true); });
+    pill.addEventListener('click', function () { var r = pill.getBoundingClientRect(); card.style.setProperty('--gd-top', Math.max(12, Math.round(r.bottom + 10)) + 'px'); show(pill.getAttribute('aria-expanded') !== 'true', true); }); /* 2026-12-17 the i toggles */
     card.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); show(false, true); } });
     card.addEventListener('click', function (e) {
       var stp = e.target.closest('[data-step]'); if (stp) { goStep(+stp.getAttribute('data-step')); return; }
