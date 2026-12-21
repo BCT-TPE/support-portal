@@ -13,14 +13,14 @@
 ## 2026-12-21 AI 建議改成一張卡片，按一次就開始
 
 （Candace：「照建議定，交給原型」。取代下面同一天那批的 `Use this`、Copy parts from 下拉和 `Start the Service BOM`。）
-- 卡片 `Suggested BOMs to copy`：同車系最多 3 台，順序不變。每台寫原因、零件數和問題，直接寫出來不用點開：`8 parts · 1 obsolete with no alternative, 1 not for all sizes`。已經有替代件的停產零件不算。
+- 卡片 `Suggested BOMs to copy`：同車系最多 3 台，順序不變。每台分兩組：灰色小字寫有多接近（`1 year earlier · Different level`），隔 8px 再寫零件數和問題，問題前面有黃色警示圖示（`8 parts ⚠ 1 obsolete with no alternative, 1 not for all sizes`）。已經有替代件的停產零件不算；沒有問題就只寫零件數。
 - `Start from this` 按一次就開 Revision A 草稿。按鈕都是白色；有兩台以上時，最接近的一台車名後面加 `Recommended`。草稿裡的 Copied from、檢查標記、What changed 預填都不變。
-- `Other models`：其他有已發布 BOM 的車款，收合在同一張卡片，點了原地展開，內容和按鈕跟上面一樣，不同車系寫「Different series, so parts may differ.」。超過 10 台先列最相近的 10 台，並出現搜尋框。
-- `Start empty`：開空白草稿。
-- 同車系沒有 BOM：沒有 AI 標題，其他車款直接展開，標題寫 `BOMs to copy`。
+- `Other models with a Service BOM`：其他有已發布 BOM 的車款，收合在同一張卡片，點了原地展開，內容和按鈕跟上面一樣，不同車系寫 `Different series`，不同大類寫 `Different category`。超過 10 台先列最相近的 10 台，並出現搜尋框。
+- `Start empty`：開空白草稿。固定在卡片最後一列，前面寫「No BOM to copy from?」，寬度和 `Start from this` 一樣（126px）。
+- 同車系沒有 BOM：保留 AI 標題，標題改成 `No BOM to suggest`，寫「No Propel has a released Service BOM yet, so there is nothing close to suggest.」和 `Start empty`，不列其他車款。
 - 新的 revision 還沒改過任何東西時，按 Cancel 不再問要不要放棄；改過才問。
-- Loading：藍色漸層邊框慢慢繞，加灰色骨架列，標題依序寫 `Looking for similar bikes…`、`Checking parts…`。原型約 1.5 秒，每台車每個工作階段只出現一次；正式版照實際時間，不要故意拖慢。loading 時下面兩顆按鈕都能按。系統設定減少動態時都不動。
-- 失敗：`Couldn't load suggestions. Try again`。示範網址加 `?as=bom&sug=fail`。
+- Loading：1px 的藍色亮光沿著邊框慢慢繞，外圍有約 8px 的淡光暈，結束時 0.2 秒淡出；裡面是灰色骨架列，標題依序寫 `Looking for similar bikes…`、`Checking parts…`。原型約 1.5 秒，每次打開車款都出現；從草稿按 Cancel 回來時直接顯示結果；正式版照實際時間，不要故意拖慢。loading 時下面兩顆按鈕都能按。系統設定減少動態時都不動。
+- 失敗：`Couldn't load suggestions. Try again`，其他車款一樣收合。示範網址加 `?as=bom&sug=fail`。
 - 漸層邊框只用在這張卡片，其他 AI 區塊還沒決定。
 
 ## 2026-12-21 新的 Service BOM 有 AI 建議；標題列加 No Service BOM yet

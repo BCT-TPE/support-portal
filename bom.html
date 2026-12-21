@@ -1132,11 +1132,15 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-empty .ai-sug{position:relative;width:min(100%,640px);margin:4px 0 0;border:1px solid var(--brand-line);border-radius:var(--radius-lg);background:var(--surface)}
 /* 2026-12-21 one card: up to three BOMs with Start from this, then Other models (closed) and Start empty */
 .bm-sug [hidden]{display:none!important}
-.bm-sug.plain{border-color:var(--line)}
 .bm-sg-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 16px;padding:14px 16px;border-bottom:1px solid var(--line-row);font-size:var(--text-md);line-height:1.5;color:var(--ink-body)}
 .bm-sg-r p{margin:0}
 .bm-sg-n{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
 .bm-sg-r .sp-btn{align-self:center}
+.bm-sg-r .bm-sg-w{font-size:var(--text-sm);color:var(--ink-muted)}
+.bm-sg-r .bm-sg-p{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px}
+.bm-sg-i{display:flex;gap:6px;min-width:0}
+.bm-sg-i svg{flex:none;margin-top:2px;color:var(--warn)}
+.bm-sg-f[hidden]~.bm-sg-z{border-top:0}
 .bm-sug .ai-sug-s{margin:0;padding:10px 16px;border-bottom:1px solid var(--line-row);font-size:var(--text-sm);color:var(--ink-muted)}
 .bm-sg-e{padding:12px 16px;border-bottom:1px solid var(--line-row)}
 .bm-sg-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 16px}
@@ -1144,16 +1148,28 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-sug.load .ai-sug-s>*,.bm-sug.load .bm-sg-ai>*{visibility:hidden}
 .bm-sug.load .bm-sg-ai .bm-sg-k{visibility:visible;position:absolute;inset:18px 16px auto;display:grid;gap:9px}
 .bm-sg-k .sk{height:12px}
-.bm-sug.load::before{content:"";position:absolute;inset:-1px;padding:2px;border-radius:var(--radius-lg);background:conic-gradient(from var(--bm-ang),var(--brand-line-soft) 0deg,var(--brand-line-soft) 150deg,var(--brand) 270deg,var(--brand-line-soft) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;animation:bm-ang 3s linear infinite}
+/* 2026-12-21 Candace: the 2px ring was too heavy. A 1px line with a short bright stretch, and a soft glow of the same stretch behind the card; both fade out when the result is in */
+.bm-empty{isolation:isolate}
+.bm-sug::before,.bm-sug::after{content:"";position:absolute;inset:-1px;border-radius:var(--radius-lg);pointer-events:none;opacity:0;transition:opacity .2s;animation:bm-ang 3s linear infinite paused}
+.bm-sug::before{z-index:1;padding:1px;background:conic-gradient(from var(--bm-ang),transparent 0deg 250deg,var(--brand) 320deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.bm-sug::after{z-index:-1;background:conic-gradient(from var(--bm-ang),transparent 0deg 240deg,var(--brand) 320deg,transparent 360deg);filter:blur(8px)}
+.bm-sug.load::before{opacity:1;animation-play-state:running}
+.bm-sug.load::after{opacity:.4;animation-play-state:running}
 @property --bm-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes bm-ang{to{--bm-ang:360deg}}
-@media (prefers-reduced-motion:reduce){.bm-sug.load::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.bm-sug::before,.bm-sug::after{animation:none;transition:none}.bm-sug.load::after{opacity:0}}
 @container (max-width:519px){.bm-sg-r{grid-template-columns:minmax(0,1fr)}.bm-sg-r .sp-btn{order:9;justify-self:start;margin-top:10px}}
 .bm-sg-m{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0;border:0;background:none;color:var(--ink-strong);font-size:var(--text-md);font-weight:600}
 .bm-sg-m:hover span{text-decoration:underline;text-underline-offset:2px}
 .bm-sg-m svg{transform:rotate(-90deg)}
 .bm-sg-m[aria-expanded="true"] svg{transform:none}
 .bm-sg-m i{font-style:normal;font-size:var(--text-xs);font-weight:600;line-height:20px;padding:0 8px;border-radius:var(--radius-pill);background:var(--surface-muted);color:var(--ink-muted)}
+.bm-sug .sp-btn{min-width:126px} /* Start from this and Start empty line up as one column */
+.bm-sg-z>span{position:relative;flex:1 1 auto}
+.bm-sug.load .bm-sg-nf{color:transparent}
+.bm-sug.load .bm-sg-nf .bm-sg-k{position:absolute;inset:5px 0 auto;display:grid;gap:9px}
+.bm-sg-z{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid var(--line-row);font-size:var(--text-md);color:var(--ink-body)}
+@container (max-width:519px){.bm-sug .ai-sug-h b{flex:1 0 calc(100% - 40px)}.bm-sg-z{flex-direction:column;align-items:flex-start;gap:10px}}
 .bm-sg-o{border-top:1px solid var(--line-row)}
 .bm-sg-o .bm-sg-r:last-child{border-bottom:0}
 .bm-sg-o .search{margin:12px 16px 4px;max-width:340px}
@@ -1463,10 +1479,10 @@ td.num .bm-was{white-space:nowrap}
   };
   /* same series only, three at most; no match in the series: no AI part */
   var suggest = function (c) { return copyList(c).filter(function (o) { return series(o) === series(c); }).slice(0, 3); };
+  /* 2026-12-21 Candace: how close it is, short and grey; what needs work is the line below */
   var whyNear = function (f, c) {
-    var n = Math.abs(f.year - c.year), w = ['', 'one', 'two', 'three', 'four', 'five'][n] || n, ss = series(f) === series(c), odd = !ss && f.type !== c.type && f.cat !== c.cat;
-    return (ss ? 'Same series' : f.type === c.type ? 'Same type' : f.cat === c.cat ? 'Same category' : 'Different category') + (n ? ', ' + w + ' model year' + (n > 1 ? 's' : '') + (f.year < c.year ? ' earlier.' : ' later.') : odd ? ', same model year.' : ' and model year.') +
-      (!ss ? ' Different series, so parts may differ.' : level(f) !== level(c) ? ' Different level, so parts may differ.' : '');
+    var n = Math.abs(f.year - c.year);
+    return (n ? n + ' year' + (n > 1 ? 's' : '') + (f.year < c.year ? ' earlier' : ' later') : 'Same year') + ' · ' + (f.cat !== c.cat ? 'Different category' : series(f) !== series(c) ? 'Different series' : level(f) !== level(c) ? 'Different level' : 'Same level');
   };
   /* parts to check when lines are used on bike c: obsolete without a substitute, or not for every size of this bike */
   var toCheck = function (lines, subs, c) {
@@ -1480,38 +1496,38 @@ td.num .bm-was{white-space:nowrap}
   /* what is still open in a copied draft */
   var openChecks = function (v) { return v && v.from ? toCheck(v.lines, v.subs, catOf(cur.m) || {}).filter(function (k) { return v.from.codes.indexOf(k.code) > -1 && v.from.done.indexOf(k.code) < 0; }) : []; };
   /* ===== 2026-12-21 one card to start a Service BOM (Candace 「照建議定，交給原型」): up to three BOMs of the same series, one press on Start from this opens the draft.
-     Other models opens in place with the same rows (search from 11 up); Start empty opens a draft with no parts. The first visit to a model shows the card loading
+     Other models opens in place with the same rows (search from 11 up); Start empty opens a draft with no parts. Every time a model is opened the card loads first (Candace 12/21); Cancel in a draft goes straight back to the result
      (about 1.5 s stands in for the AI; the real page takes the time it takes). ?sug=fail shows the failed state once.
      Rollback: scratchpad/bak-1208f/bom.html.before-1221e ===== */
-  var SGK = 'bm-sug-v1', sg = { m: null, st: '', tm: null, more: null, q: '', fail: /[?&]sug=fail/.test(location.search) };
-  var sgSeen = function (id) { try { return (JSON.parse(sessionStorage.getItem(SGK) || '[]')).indexOf(id) > -1; } catch (e) { return false; } };
-  var sgMark = function (id) { try { var l = JSON.parse(sessionStorage.getItem(SGK) || '[]'); if (l.indexOf(id) < 0) l.push(id); sessionStorage.setItem(SGK, JSON.stringify(l)); } catch (e) {} };
+  var sg = { m: null, st: '', tm: null, more: null, q: '', fail: /[?&]sug=fail/.test(location.search) };
   var sgStop = function () { clearTimeout(sg.tm); sg.tm = null; if (sg.st === 'load' || sg.st === 'check') { sg.st = ''; sg.m = null; } };
   var sgBusy = function () { return sg.st === 'load' || sg.st === 'check'; };
   var I_DN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
+  var I_WARN = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19L12 3.5Z"></path><path d="M12 10v4.5"></path><path d="M12 17.2v.1"></path></svg>';
   var sgRow = function (f, c, best, ai) {
     var rv = released(bomOf(f.id)), ck = toCheck(rv.lines, rv.subs, c), n = rv.lines.length;
     /* 2026-12-21 Candace: the issues are written out, nothing to open; the draft still marks each part */
     var iss = ['obsolete with no alternative', 'not for all sizes'].map(function (k) { var q = ck.filter(function (x) { return x.k === k; }).length; return q ? q + ' ' + k : ''; }).filter(Boolean).join(', ');
-    return '<div class="bm-sg-r' + (ai ? ' bm-sg-ai' : '') + '" data-sg="' + f.id + '"><div><p class="bm-sg-n"><button type="button" class="sp-link" data-m="' + f.id + '">' + esc(f.name) + ' · Rev ' + rv.r + '</button>' + (best ? '<span class="sp-tag info">Recommended</span>' : '') + '</p><p>' + whyNear(f, c) + '</p><p>' + n + ' part' + (n === 1 ? '' : 's') +
-      (iss ? ' · ' + iss : '') + '</p></div>' +
+    return '<div class="bm-sg-r' + (ai ? ' bm-sg-ai' : '') + '" data-sg="' + f.id + '"><div><p class="bm-sg-n"><button type="button" class="sp-link" data-m="' + f.id + '">' + esc(f.name) + ' · Rev ' + rv.r + '</button>' + (best ? '<span class="sp-tag info">Recommended</span>' : '') + '</p><p class="bm-sg-w">' + whyNear(f, c) + '</p><p class="bm-sg-p"><span>' + n + ' part' + (n === 1 ? '' : 's') + '</span>' +
+      (iss ? '<span class="bm-sg-i">' + I_WARN + '<span>' + iss + '</span></span>' : '') + '</p></div>' +
       '<button type="button" class="sp-btn" data-act="copybom" data-id="' + f.id + '" aria-label="Start from ' + esc(f.name) + '">Start from this</button>' +
       (ai && sgBusy() ? '<span class="bm-sg-k" aria-hidden="true"><i class="sk" style="width:45%"></i><i class="sk" style="width:65%"></i><i class="sk" style="width:25%"></i></span>' : '') + '</div>';
   };
   var sgParts = function (c) {
     var L = suggest(c), busy = sgBusy(), err = sg.st === 'err';
-    var ai = busy || err || L.length > 0;
-    return { busy: busy, ai: ai, title: sg.st === 'load' ? 'Looking for similar bikes…' : sg.st === 'check' ? 'Checking parts…' : 'Suggested BOMs to copy',
+    return { busy: busy, title: sg.st === 'load' ? 'Looking for similar bikes…' : sg.st === 'check' ? 'Checking parts…' : sgNone(c) ? 'No BOM to suggest' : 'Suggested BOMs to copy',
       body: (err ? '<div class="bm-sg-e"><div class="sp-bar bad"><span>Couldn\'t load suggestions. <button type="button" class="sp-link" data-act="sugtry">Try again</button></span></div></div>' :
-        busy && !L.length ? '<div class="bm-sg-r bm-sg-ai"><div><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p></div><span class="bm-sg-k" aria-hidden="true"><i class="sk" style="width:45%"></i><i class="sk" style="width:65%"></i><i class="sk" style="width:25%"></i></span></div>' :
         L.map(function (f, i) { return sgRow(f, c, i === 0 && L.length > 1, true); }).join('')) +
         (!err && L.length ? '<p class="ai-sug-s"><span>Sources: Service BOMs · <a class="sp-link" href="parts.html">Parts</a> · Product master</span></p>' : '') };
   };
-  /* every other model with a released BOM, closest first; open at once when nothing is suggested */
+  /* every other model with a released BOM, closest first; closed until asked for */
   var MORE_MAX = 10;
   var sgRest = function (c) { var up = sg.st === 'err' ? [] : suggest(c).map(function (o) { return o.id; }); return copyList(c).filter(function (o) { return up.indexOf(o.id) < 0; }); };
-  var sgOpen = function (c) { return sg.more === null ? sg.st === 'err' || (sg.st === 'done' && !suggest(c).length) : sg.more; };
-  var sgMoreBtn = function (c) { var n = sgRest(c).length; return n ? '<button type="button" class="bm-sg-m" data-act="sugmore" aria-controls="bmSgO" aria-expanded="' + sgOpen(c) + '">' + I_DN + '<span>' + (suggest(c).length || sgBusy() ? 'Other models' : 'BOMs to copy') + '</span><i>' + n + '</i></button>' : '<span></span>'; };
+  var sgOpen = function (c) { return !!sg.more; };
+  var sgMoreBtn = function (c) { var n = sgRest(c).length; return n ? '<button type="button" class="bm-sg-m" data-act="sugmore" aria-controls="bmSgO" aria-expanded="' + sgOpen(c) + '">' + I_DN + '<span>Other models with a Service BOM</span><i>' + n + '</i></button>' : '<span></span>'; };
+  /* 2026-12-21 Candace: nothing in the same series means the card says so and offers Start empty only; the other models are not listed */
+  var sgNone = function (c) { return sg.st !== 'err' && !suggest(c).length; };
+  var sgLast = function (c) { return sgNone(c) ? '<span class="bm-sg-nf" aria-hidden="' + sgBusy() + '">No ' + esc(c.name.split(' ')[0]) + ' has a released Service BOM yet, so there is nothing close to suggest.' + (sgBusy() ? '<span class="bm-sg-k"><i class="sk" style="width:75%"></i></span>' : '') + '</span>' : '<span>No BOM to copy from?</span>'; };
   var sgOtherRows = function (c) {
     var q = sg.q.trim().toLowerCase(), all = sgRest(c), L = all.filter(function (o) { return !q || (o.brand + ' ' + o.name).toLowerCase().indexOf(q) > -1; });
     return L.length ? L.slice(0, MORE_MAX).map(function (f) { return sgRow(f, c, false, false); }).join('') + (L.length > MORE_MAX ? '<p class="ai-sug-s">The ' + MORE_MAX + ' closest of ' + L.length + '. Search to find the others.</p>' : '') : '<p class="ai-sug-s">No model matches “' + esc(sg.q.trim()) + '”.</p>';
@@ -1520,18 +1536,19 @@ td.num .bm-was{white-space:nowrap}
     return (sgRest(c).length > MORE_MAX ? '<div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="bmSgQ" type="search" autocomplete="off" aria-label="Search model" placeholder="Model" value="' + esc(sg.q) + '"></div>' : '') + '<div class="bm-sg-l">' + sgOtherRows(c) + '</div>';
   };
   var sgCard = function (c) {
-    if (sg.m !== c.id) { sgStop(); sg.m = c.id; sg.more = null; sg.q = ''; sg.st = sgSeen(c.id) ? 'done' : 'load'; }
+    if (sg.m !== c.id) { sgStop(); sg.m = c.id; sg.more = null; sg.q = ''; sg.st = 'load'; }
     var p = sgParts(c);
-    return '<section class="ai-sug bm-sug' + (p.busy ? ' load' : '') + (p.ai ? '' : ' plain') + '" aria-label="Start the Service BOM" aria-busy="' + p.busy + '"><div class="ai-sug-h"' + (p.ai ? '' : ' hidden') + '>' + AI_IMG + '<b aria-live="polite">' + p.title + '</b><span class="tg">AI · check before deciding</span></div>' +
+    return '<section class="ai-sug bm-sug' + (p.busy ? ' load' : '') + '" aria-label="Start the Service BOM" aria-busy="' + p.busy + '"><div class="ai-sug-h">' + AI_IMG + '<b aria-live="polite">' + p.title + '</b><span class="tg">AI · check before deciding</span></div>' +
       '<div class="bm-sg-b">' + p.body + '</div>' +
-      '<div class="bm-sg-f">' + sgMoreBtn(c) + '<button type="button" class="sp-btn" data-act="copybom" data-id="">Start empty</button></div><div class="bm-sg-o" id="bmSgO"' + (sgOpen(c) ? '' : ' hidden') + '>' + sgOther(c) + '</div></section>';
+      '<div class="bm-sg-f"' + (sgNone(c) ? ' hidden' : '') + '>' + sgMoreBtn(c) + '</div><div class="bm-sg-o" id="bmSgO"' + (sgOpen(c) ? '' : ' hidden') + '>' + sgOther(c) + '</div><div class="bm-sg-z">' + sgLast(c) + '<button type="button" class="sp-btn" data-act="copybom" data-id="">Start empty</button></div></section>';
   };
   /* only the card's heading and rows change, so the focus in the bottom part stays */
   var sgDraw = function () {
     var el = document.querySelector('.bm-sug'), c = catOf(cur.m); if (!el || !c || sg.m !== c.id) return; var p = sgParts(c);
-    el.classList.toggle('load', p.busy); el.classList.toggle('plain', !p.ai); el.setAttribute('aria-busy', p.busy);
-    el.querySelector('.ai-sug-h').hidden = !p.ai; var t = el.querySelector('.ai-sug-h b'); if (t.textContent !== p.title) t.textContent = p.title;
+    el.classList.toggle('load', p.busy); el.setAttribute('aria-busy', p.busy);
+    var t = el.querySelector('.ai-sug-h b'); if (t.textContent !== p.title) t.textContent = p.title;
     el.querySelector('.bm-sg-b').innerHTML = p.body;
+    el.querySelector('.bm-sg-f').hidden = sgNone(c); el.querySelector('.bm-sg-z > span').outerHTML = sgLast(c);
     var mb = el.querySelector('.bm-sg-m'), o = el.querySelector('.bm-sg-o'), fc = mb && document.activeElement === mb; if (mb) { mb.outerHTML = sgMoreBtn(c); if (fc) el.querySelector('.bm-sg-m').focus({ focusVisible: false }); }
     if (!o.contains(document.activeElement)) o.innerHTML = sgOther(c); o.hidden = !sgOpen(c);
   };
@@ -1542,7 +1559,7 @@ td.num .bm-was{white-space:nowrap}
       if (!still()) { sgStop(); return; } sg.st = 'check'; sgDraw();
       sg.tm = setTimeout(function () {
         if (!still()) { sgStop(); return; } sg.tm = null;
-        if (sg.fail) { sg.fail = false; sg.st = 'err'; } else { sg.st = 'done'; sgMark(id); }
+        if (sg.fail) { sg.fail = false; sg.st = 'err'; } else { sg.st = 'done'; }
         sgDraw();
       }, 700);
     }, 800);
@@ -1885,7 +1902,7 @@ td.num .bm-was{white-space:nowrap}
   }
   function renderIn() {
     var root = document.getElementById('bm'), r = role(); if (split()) cur.view = 'detail';
-    if (sg.m && (cur.edit || cur.m !== sg.m || r !== 'bom' || cur.view !== 'detail')) sgStop();
+    if (sg.m && (cur.edit || cur.m !== sg.m || r !== 'bom' || cur.view !== 'detail')) { sgStop(); if (!cur.edit) sg.m = null; } /* another model: the next visit loads again; Cancel in a draft comes back to the result */
     if (r === 'dealer') { root.innerHTML = '<div class="sp-bar">' + ICON.info + '<span>Dealers do not see Service BOM in this proposal (Q8). Switch the role on <a class="sp-link" href="home.html">Home</a> to look around.</span></div>'; document.getElementById('spActs').innerHTML = ''; return; }
     /* a new model whose first revision was cancelled or discarded has nothing to show: take it out again */
     if (!cur.edit) { for (var di = MODELS.length - 1; di >= 0; di--) if (!MODELS[di].revs.length) { if (MODELS[di].id === cur.m) cur.r = null; MODELS.splice(di, 1); } }
@@ -2132,7 +2149,7 @@ td.num .bm-was{white-space:nowrap}
     var STEPS = [['Draft', 'BOM owner', 'bom'], ['In review', 'Approver', 'approver'], ['Released', '所有內部角色閱讀']];
     /* what each role does at a step: 0 Draft, 1 In review, 2 Released, 4 Superseded, 5 Returned, 6 claim moves. A line with 1 is a 延伸功能 (not in the BRD). */
     var DO = {
-      0: [['bom', ['按標題列的 No Service BOM yet，點車款，看 AI 建議複製哪幾台，按 Start from this；也可以從 Other models 選，或按 Start empty', 'AI 標出要檢查的零件：改掉、刪掉，或按 Mark as checked', '已發布的車款按 Start a new revision', '改數量、刪列；分組列按 Add part、總成列按 Add component，用名稱或料號搜尋、勾選加入，最多三層', 'Add alternative 加替代件，最多 3 個、可排順序：Alternative 停供改用，Interchangeable 兩個都能用', '寫 Reason for this revision，按 Send for review', ['Save draft 先存，Discard draft 不要了', 1]]]],
+      0: [['bom', ['按標題列的 No Service BOM yet，點車款，看 AI 建議複製哪幾台，按 Start from this；也可以從 Other models with a Service BOM 選，或按 Start empty', 'AI 標出要檢查的零件：改掉、刪掉，或按 Mark as checked', '已發布的車款按 Start a new revision', '改數量、刪列；分組列按 Add part、總成列按 Add component，用名稱或料號搜尋、勾選加入，最多三層', 'Add alternative 加替代件，最多 3 個、可排順序：Alternative 停供改用，Interchangeable 兩個都能用', '寫 Reason for this revision，按 Send for review', ['Save draft 先存，Discard draft 不要了', 1]]]],
       1: [['approver', ['Home 的 BOM revisions to review，或按標題列的 Needs your review', '看 Added、Changed、Removed 色塊', 'Approve and release，填 Effective from', 'Return 寫原因退回 → Returned']], ['bom', [['Withdraw from review 拉回草稿', 1]]]],
       2: [['all', ['列表搜尋車款或零件；詳細頁可以找零件、選尺寸、展開總成', '停產零件看 Alternative 和使用條件', '點 Stock 打開 Parts 看庫存', 'Claims that locked 看哪些單據鎖住這一版']], ['bom', ['Start a new revision 改版，回到第 1 步']]],
       4: [['auto', ['新版核准時，舊版自動變成 Superseded']], ['all', ['Revisions 清單仍可打開舊版', '鎖住舊版的單據不受影響，那一列寫 Locked on N claims']]],
