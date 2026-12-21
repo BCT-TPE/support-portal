@@ -1117,7 +1117,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bt-p{margin-left:auto;padding-left:8px;font-size:var(--text-xs);color:var(--ink-muted);white-space:nowrap}
 .bt-leaf{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;width:100%;padding:10px 12px 10px calc(12px + var(--l) * 12px);border:0;border-bottom:1px solid var(--line-row);background:var(--surface);text-align:left;font:inherit;color:inherit;cursor:pointer}
 .bt-leaf:hover{background:var(--surface-hover)}
-.bt-leaf[aria-current="true"]{background:var(--surface-selected);box-shadow:inset 3px 0 0 var(--brand),inset 0 0 0 1px var(--brand-line-soft)} /* 2026-12-18 option B (Candace): pale fill + soft outline, was surface-active and blended into the page background */
+.bt-leaf[aria-current="true"]{background:var(--surface-selected);box-shadow:inset 2px 0 0 var(--brand),inset 0 0 0 1px var(--brand-line-soft)} /* 2026-12-18 option B (Candace): pale fill + soft outline, was surface-active and blended into the page background */
 .bt-th{width:56px;height:36px;display:grid;place-items:center;border:1px solid var(--line-card);border-radius:var(--radius-xs);background:var(--surface);color:var(--ink-icon-muted);overflow:hidden}
 .bt-th img{width:100%;height:100%;object-fit:contain}
 .bt-c{display:grid;gap:2px;min-width:0}
@@ -1136,6 +1136,17 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-sg-r p{margin:0}
 .bm-sg-n{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
 .bm-sg-r .sp-btn{align-self:center}
+.bm-sug .sp-btn[aria-disabled="true"]{color:var(--ink-muted);cursor:default;background:var(--surface)}
+.bm-cp .sp-spin{width:16px;height:16px;margin-right:8px}
+.bm-sg-r .bm-sg-x{margin-top:4px;color:var(--danger)}
+.bm-sg-x .sp-link{font:inherit;font-weight:600;color:inherit;text-decoration:underline}
+/* the draft that was just copied: the content fades in and the Copied from bar lights up once */
+.bm-in{animation:bm-in .2s ease-out}
+@keyframes bm-in{from{opacity:0}}
+.bm-ckb:focus{outline:none}
+.bm-ckb.new{animation:bm-lit 1.6s ease-out}
+@keyframes bm-lit{0%,35%{background:var(--surface-active);box-shadow:0 0 0 2px var(--brand-line-soft)}}
+@media (prefers-reduced-motion:reduce){.bm-in,.bm-ckb.new{animation:none}}
 .bm-sg-r .bm-sg-w{font-size:var(--text-sm);color:var(--ink-muted)}
 .bm-sg-r .bm-sg-p{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px}
 .bm-sg-i{display:flex;gap:6px;min-width:0}
@@ -1153,8 +1164,8 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-sug::before,.bm-sug::after{content:"";position:absolute;inset:-1px;border-radius:var(--radius-lg);pointer-events:none;opacity:0;transition:opacity .2s;animation:bm-ang 3s linear infinite paused}
 .bm-sug::before{z-index:1;padding:1px;background:conic-gradient(from var(--bm-ang),transparent 0deg 250deg,var(--brand) 320deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .bm-sug::after{z-index:-1;background:conic-gradient(from var(--bm-ang),transparent 0deg 240deg,var(--brand) 320deg,transparent 360deg);filter:blur(8px)}
-.bm-sug.load::before{opacity:1;animation-play-state:running}
-.bm-sug.load::after{opacity:.4;animation-play-state:running}
+.bm-sug.load::before{opacity:.55;animation-play-state:running}
+.bm-sug.load::after{opacity:.2;animation-play-state:running}
 @property --bm-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes bm-ang{to{--bm-ang:360deg}}
 @media (prefers-reduced-motion:reduce){.bm-sug::before,.bm-sug::after{animation:none;transition:none}.bm-sug.load::after{opacity:0}}
@@ -1224,16 +1235,20 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-node .sp-pt{min-width:0}
 .bm-asm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 0 82px;font-size:var(--text-xs);color:var(--ink-muted)}
 .bm-asm .sp-link{font-size:var(--text-xs);font-weight:600}
-.bm-shr{cursor:pointer;border:0;font:inherit;font-size:var(--text-xs);font-weight:600;line-height:18px} /* 2026-12-21 border:0: the browser's own button border showed */
 .bm-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-left:2px}
 .bm-l3>td{background:var(--surface)}
 .bm-nt{margin:0;padding-left:calc(var(--lv, 1) * 28px);font-size:var(--text-sm);color:var(--ink-body);max-width:720px}
 .bm-alt{display:grid;gap:4px;padding-bottom:8px;border-bottom:1px solid var(--line-row)}
+.bm-alt-p{display:flex;align-items:center;gap:8px;padding:2px 0 4px}
+.bm-alt-p .sp-pt{flex:1 1 auto;min-width:0}
+.bm-alt-p .sp-pt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden}
+.bm-ed .bm-alt-p .sp-link{flex:none;margin-left:auto}
+.bm-ed .bm-alt-p .sp-link:only-child{margin-left:0}
 .bm-alt-h{display:flex;align-items:center;gap:6px}
-.bm-alt-n{flex:none;min-width:20px;height:20px;padding:0 4px;border-radius:var(--radius-xs);background:var(--surface-muted);color:var(--ink-body);font-size:var(--text-xs);font-weight:600;display:inline-flex;align-items:center;justify-content:center}
 .bm-alt-t{font-size:var(--text-xs);font-weight:600;color:var(--ink-body)}
-.bm-alt-s{flex:1 1 auto;min-width:0}
-.bm-alt-a{margin-left:auto;display:inline-flex;gap:2px}
+.bm-alt-h .bm-ic{margin-left:auto}
+.bm-noc{font-style:normal;color:var(--ink-muted)}
+.bm-alt-m{display:flex;align-items:center;gap:8px;min-height:20px;font-size:var(--text-xs);color:var(--ink-muted)}
 .bm-ic{width:28px;height:28px;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .bm-ic:hover{background:var(--surface-icon-hover);color:var(--ink-body)}
 @media (max-width:770px){.bm-tb{padding:12px 16px}.bm-tb .search{max-width:none}.bm-node{padding-left:calc((var(--lv) - 2) * 16px)}}
@@ -1378,7 +1393,7 @@ td.num .bm-was{white-space:nowrap}
 :is(#bmStM,#bmEfM) .ph-sep{height:1px;margin:4px 0;background:var(--line-row)}
 #bmEfM .bm-mh{padding:6px 10px 4px;color:var(--ink-muted);font-size:var(--text-sm);font-weight:600} /* 2026-12-21 names what the calendar menu filters */
 /* ===== 2026-12-17 part picker (Add part / Add component), same panel as Service Management's Add component ===== */
-.bm-pk{position:fixed;inset:auto;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-menu);font-family:var(--font-sans);color:var(--ink-body)}
+.bm-pk{position:fixed;inset:auto;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-menu);font-family:var(--font-sans);font-size:var(--text-md);color:var(--ink-body)} /* 2026-12-21 size set here: the popover sits in body, so part names fell back to the browser's 16px */
 .bm-pk:not(:popover-open){display:none}
 .bm-pk-h{padding:10px 12px 10px;border-bottom:1px solid var(--line-divider)}
 .bm-pk-h p{margin:0 0 6px;font-size:var(--text-sm);color:var(--ink-muted)}
@@ -1390,6 +1405,11 @@ td.num .bm-was{white-space:nowrap}
 .bm-pk-r:hover{background:var(--surface-hover)}
 .bm-pk-r input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--brand);cursor:pointer}
 .bm-pk-r .sp-pt{flex:1 1 auto;min-width:0}
+button.bm-pk-r{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left}
+button.bm-pk-r+button.bm-pk-r{border-top:1px solid var(--line-row)}
+button.bm-pk-r:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+button.bm-pk-r .bm-pk-s{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px}
+@media (max-width:770px){button.bm-pk-r .bm-pk-s{flex-direction:column;align-items:flex-end}}
 .bm-pk-r.off{cursor:default}
 .bm-pk-r.off:hover{background:transparent}
 .bm-pk-r.off .sp-pt,.bm-pk-r.off input{opacity:.55}
@@ -1499,8 +1519,8 @@ td.num .bm-was{white-space:nowrap}
      Other models opens in place with the same rows (search from 11 up); Start empty opens a draft with no parts. Every time a model is opened the card loads first (Candace 12/21); Cancel in a draft goes straight back to the result
      (about 1.5 s stands in for the AI; the real page takes the time it takes). ?sug=fail shows the failed state once.
      Rollback: scratchpad/bak-1208f/bom.html.before-1221e ===== */
-  var sg = { m: null, st: '', tm: null, more: null, q: '', fail: /[?&]sug=fail/.test(location.search) };
-  var sgStop = function () { clearTimeout(sg.tm); sg.tm = null; if (sg.st === 'load' || sg.st === 'check') { sg.st = ''; sg.m = null; } };
+  var sg = { cp: '', cpT: null, cpErr: '', cpFail: /[?&]copy=fail/.test(location.search), m: null, st: '', tm: null, more: null, q: '', fail: /[?&]sug=fail/.test(location.search) };
+  var sgStop = function () { clearTimeout(sg.cpT); sg.cp = sg.cpErr = ''; clearTimeout(sg.tm); sg.tm = null; if (sg.st === 'load' || sg.st === 'check') { sg.st = ''; sg.m = null; } };
   var sgBusy = function () { return sg.st === 'load' || sg.st === 'check'; };
   var I_DN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
   var I_WARN = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19L12 3.5Z"></path><path d="M12 10v4.5"></path><path d="M12 17.2v.1"></path></svg>';
@@ -1509,8 +1529,9 @@ td.num .bm-was{white-space:nowrap}
     /* 2026-12-21 Candace: the issues are written out, nothing to open; the draft still marks each part */
     var iss = ['obsolete with no alternative', 'not for all sizes'].map(function (k) { var q = ck.filter(function (x) { return x.k === k; }).length; return q ? q + ' ' + k : ''; }).filter(Boolean).join(', ');
     return '<div class="bm-sg-r' + (ai ? ' bm-sg-ai' : '') + '" data-sg="' + f.id + '"><div><p class="bm-sg-n"><button type="button" class="sp-link" data-m="' + f.id + '">' + esc(f.name) + ' · Rev ' + rv.r + '</button>' + (best ? '<span class="sp-tag info">Recommended</span>' : '') + '</p><p class="bm-sg-w">' + whyNear(f, c) + '</p><p class="bm-sg-p"><span>' + n + ' part' + (n === 1 ? '' : 's') + '</span>' +
-      (iss ? '<span class="bm-sg-i">' + I_WARN + '<span>' + iss + '</span></span>' : '') + '</p></div>' +
-      '<button type="button" class="sp-btn" data-act="copybom" data-id="' + f.id + '" aria-label="Start from ' + esc(f.name) + '">Start from this</button>' +
+      (iss ? '<span class="bm-sg-i">' + I_WARN + '<span>' + iss + '</span></span>' : '') + '</p>' + (sg.cpErr === f.id ? '<p class="sp-err bm-sg-x" role="alert">Couldn\'t copy the parts. <button type="button" class="sp-link" data-act="copybom" data-id="' + f.id + '">Try again</button></p>' : '') + '</div>' +
+      (sg.cp === f.id ? '<button type="button" class="sp-btn bm-cp" data-act="copybom" data-id="' + f.id + '" aria-disabled="true" aria-label="Copying ' + n + ' part' + (n === 1 ? '' : 's') + ' from ' + esc(f.name) + '"><span class="sp-spin" aria-hidden="true"></span>Copying…</button>' :
+      '<button type="button" class="sp-btn" data-act="copybom" data-id="' + f.id + '"' + (sg.cp ? ' aria-disabled="true"' : '') + ' aria-label="Start from ' + esc(f.name) + '">Start from this</button>') +
       (ai && sgBusy() ? '<span class="bm-sg-k" aria-hidden="true"><i class="sk" style="width:45%"></i><i class="sk" style="width:65%"></i><i class="sk" style="width:25%"></i></span>' : '') + '</div>';
   };
   var sgParts = function (c) {
@@ -1540,7 +1561,7 @@ td.num .bm-was{white-space:nowrap}
     var p = sgParts(c);
     return '<section class="ai-sug bm-sug' + (p.busy ? ' load' : '') + '" aria-label="Start the Service BOM" aria-busy="' + p.busy + '"><div class="ai-sug-h">' + AI_IMG + '<b aria-live="polite">' + p.title + '</b><span class="tg">AI · check before deciding</span></div>' +
       '<div class="bm-sg-b">' + p.body + '</div>' +
-      '<div class="bm-sg-f"' + (sgNone(c) ? ' hidden' : '') + '>' + sgMoreBtn(c) + '</div><div class="bm-sg-o" id="bmSgO"' + (sgOpen(c) ? '' : ' hidden') + '>' + sgOther(c) + '</div><div class="bm-sg-z">' + sgLast(c) + '<button type="button" class="sp-btn" data-act="copybom" data-id="">Start empty</button></div></section>';
+      '<div class="bm-sg-f"' + (sgNone(c) ? ' hidden' : '') + '>' + sgMoreBtn(c) + '</div><div class="bm-sg-o" id="bmSgO"' + (sgOpen(c) ? '' : ' hidden') + '>' + sgOther(c) + '</div><div class="bm-sg-z">' + sgLast(c) + '<button type="button" class="sp-btn" data-act="copybom" data-id=""' + (sg.cp ? ' aria-disabled="true"' : '') + '>Start empty</button></div></section>';
   };
   /* only the card's heading and rows change, so the focus in the bottom part stays */
   var sgDraw = function () {
@@ -1551,6 +1572,20 @@ td.num .bm-was{white-space:nowrap}
     el.querySelector('.bm-sg-f').hidden = sgNone(c); el.querySelector('.bm-sg-z > span').outerHTML = sgLast(c);
     var mb = el.querySelector('.bm-sg-m'), o = el.querySelector('.bm-sg-o'), fc = mb && document.activeElement === mb; if (mb) { mb.outerHTML = sgMoreBtn(c); if (fc) el.querySelector('.bm-sg-m').focus({ focusVisible: false }); }
     if (!o.contains(document.activeElement)) o.innerHTML = sgOther(c); o.hidden = !sgOpen(c);
+  };
+  /* 2026-12-21 Candace: Start from this says it is copying before the draft opens (0.8 s stands in for the server). Start empty copies nothing, so it opens at once. ?copy=fail shows the failed state once. */
+  var sgCopy = function (id) {
+    var m = cur.m, c = catOf(m); clearTimeout(sg.tm); sg.tm = null; if (sgBusy()) sg.st = 'done';
+    var paint = function (sel) { if (document.activeElement && document.activeElement.closest('.bm-sg-o')) document.activeElement.blur(); sgDraw(); var z = document.querySelector('.bm-sg-z .sp-btn'); if (z) { if (sg.cp) z.setAttribute('aria-disabled', 'true'); else z.removeAttribute('aria-disabled'); } var b = document.querySelector(sel); if (b) b.focus({ focusVisible: false, preventScroll: true }); };
+    sg.cp = id; sg.cpErr = ''; paint('.bm-cp');
+    sg.cpT = setTimeout(function () {
+      if (sg.cp !== id || cur.m !== m || cur.edit || !document.querySelector('.bm-sug')) { sg.cp = ''; return; }
+      sg.cp = '';
+      if (sg.cpFail) { sg.cpFail = false; sg.cpErr = id; paint('.bm-sg-x .sp-link'); return; }
+      sgBegin(c, id);
+      var k = document.querySelector('.bm-ckb'); if (!k) return;
+      k.classList.add('new'); var w = k.closest('.bm-sc'); if (w) w.classList.add('bm-in'); k.tabIndex = -1; k.focus({ focusVisible: false, preventScroll: true });
+    }, 800);
   };
   var sgRun = function () {
     if (sg.tm || !sgBusy()) return; var id = sg.m;
@@ -1569,10 +1604,10 @@ td.num .bm-was{white-space:nowrap}
   /* BRD BOM 05 effective date: same ranges as the Documents Effective filter (no custom range here). Counts the released revision's effective date. */
   var EFF_R = [[0, 'All dates'], [30, 'Last 30 days'], [90, 'Last 90 days'], [365, 'Last year']];
   var effMatch = function (x, d) { if (!d) return true; var rl = x.revs.filter(function (v) { return v.st === 'Released'; })[0]; return !!rl && (new Date(TODAY) - new Date(rl.at)) / 864e5 <= d; };
-  var cur = { m: 'defy', r: null, edit: null, q: '', st: 'all', eff: 0, open: {}, view: 'list', listY: null, ex: {}, size: '', sizeFrom: '', chgOnly: false, pq: '', note: null };
+  var cur = { m: 'defy', r: null, edit: null, q: '', st: 'all', eff: 0, open: {}, view: 'list', listY: null, ex: {}, size: '', sizeFrom: '', chgOnly: false, pq: '' };
   /* codes cited by the assistant (?hl=): their assembly opens so nav.js can mark them */
   var HLC = (new URLSearchParams(location.search).get('hl') || '').split(',').filter(Boolean);
-  var resetTree = function () { cur.ex = {}; cur.size = ''; cur.sizeFrom = ''; cur.chgOnly = false; cur.pq = ''; cur.note = null; };
+  var resetTree = function () { cur.ex = {}; cur.size = ''; cur.sizeFrom = ''; cur.chgOnly = false; cur.pq = ''; };
   /* 2026-12-15 two pages. The list keeps its search, filters and open groups when you come back (sessionStorage bm-list-v1).
      URL: bom.html is the list; bom.html#defy (also ?rev=C and ?hl=) is the detail page. */
   var LK = 'bm-list-v1';
@@ -1610,7 +1645,6 @@ td.num .bm-was{white-space:nowrap}
   var rev = function () { var m = model(); return m.revs.filter(function (v) { return v.r === cur.r; })[0] || (role() === 'approver' && m.revs.filter(function (v) { return v.st === 'In review'; })[0]) || (role() === 'bom' && m.revs.filter(function (v) { return v.st === 'Returned'; })[0]) || released(m) || m.revs[0]; };
   /* Substitute typed in a draft: '' when fine, else the error shown under the field. */
   var subErr = function (code, sc, list, k) { if (!sc) return ''; var sp = S.PM[sc]; return !sp ? 'No part found for "' + sc + '".' : sc === code ? 'Pick a different part.' : sp.status === 'Obsolete' ? 'This part is obsolete too.' : (list || []).some(function (x, j) { return j !== k && x[0] === sc; }) ? 'Already in this list.' : ''; };
-  var subHint = function (code, k) { var list = (cur.edit.subs || {})[code] || [], es = list[k] || ['', ''], er = subErr(code, es[0], list, k); return er ? esc(er) : es[0] ? esc(S.PM[es[0]].name) : ''; };
   /* 2026-12-15 substitutes, aligned with SM: subs[code] = up to 3 [part, when to use it, type], in order (the first is the one to suggest first).
      Types: Alternative (the part is no longer supplied, send this instead) and Interchangeable (both fit). Obsolete parts take Alternative only.
      Replacement is not used here: in SM it is a Resolution. */
@@ -1642,30 +1676,49 @@ td.num .bm-was{white-space:nowrap}
     return out;
   }
 
-  var UP = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"></path></svg>';
-  var DN = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
-  /* substitutes cell in edit mode: one block per substitute (number, type, part, when to use it, move, remove), Add alternative while there are fewer than 3 */
+  /* substitutes cell in edit mode: one block per substitute (Suggest first or Make first, part, type, when to use it, remove), Add alternative while there are fewer than 3 */
+  /* 2026-12-21 Candace: optional text starts as a link, so empty boxes don't make every row tall. Pressed, the field opens in place; left empty, it is a link again. */
+  var OPT = { cond: ['Add condition', 'e.g. Disc frames only'], note: ['Add note', 'Note'] }, optOpen = '';
+  function optF(t, key, val, code, k) {
+    var who = (t === 'cond' ? 'substitute ' + (k + 1) + ' for ' : '') + code;
+    return val || optOpen === t + ':' + key ? '<input class="sp-in" data-' + t + '="' + esc(key) + '" data-code="' + esc(code) + '" value="' + esc(val || '') + '" placeholder="' + OPT[t][1] + '" aria-label="' + (t === 'cond' ? 'Condition of ' : 'Note for ') + esc(who) + '">'
+      : '<button type="button" class="sp-link" data-act="optopen" data-t="' + t + '" data-key="' + esc(key) + '" data-code="' + esc(code) + '" aria-label="' + OPT[t][0] + ' for ' + esc(who) + '">' + OPT[t][0] + '</button>';
+  }
+  var optDown = false;
+  document.addEventListener('pointerdown', function () { optDown = true; }, true);
+  ['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function () { optDown = false; }, true); });
+  document.addEventListener('focusout', function (e) {
+    var d = e.target.dataset, t = d && (d.cond != null ? 'cond' : d.note != null ? 'note' : ''); if (!t || !cur.edit || e.target.value.trim()) return;
+    var key = d[t], code = d.code, f = e.target, shut = function () {
+      if (document.activeElement === f) return; if (optOpen === t + ':' + key) optOpen = '';
+      if (!f.isConnected || f.value.trim()) return; if (f.value) { f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); }
+      f.outerHTML = optF(t, key, '', code, t === 'cond' ? +key.split('|')[1] : 0);
+    };
+    /* wait for the press to finish, or the row moves under the pointer and the press is lost */
+    if (optDown) document.addEventListener('pointerup', function () { setTimeout(shut, 0); }, { once: true }); else setTimeout(shut, 0);
+  });
   function subEdit(l, i, p) {
     var c = l[1], obs = p && p.status === 'Obsolete', list = (cur.edit.subs || {})[c] || [];
     var h = list.map(function (sb, k) {
       var er = subErr(c, sb[0], list, k), ty = subType(c, sb), key = c + '|' + k, n = list.length;
-      return '<div class="bm-alt"><div class="bm-alt-h"><span class="bm-alt-n" aria-hidden="true">' + (k + 1) + '</span>' +
-        (obs ? '<span class="bm-alt-t">Alternative</span>' : '<select class="sp-in bm-alt-s" data-subty="' + esc(key) + '" aria-label="Type of substitute ' + (k + 1) + ' for ' + esc(c) + '">' + ['Alternative', 'Interchangeable'].map(function (t) { return '<option' + (t === ty ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>') +
-        '<span class="bm-alt-a">' + (k ? '<button type="button" class="bm-ic" data-act="subup" data-code="' + esc(c) + '" data-k="' + k + '" aria-label="Move substitute ' + (k + 1) + ' up">' + UP + '</button>' : '') +
-        (k < n - 1 ? '<button type="button" class="bm-ic" data-act="subdn" data-code="' + esc(c) + '" data-k="' + k + '" aria-label="Move substitute ' + (k + 1) + ' down">' + DN + '</button>' : '') +
-        '<button type="button" class="bm-ic" data-act="rmsub" data-code="' + esc(c) + '" data-k="' + k + '" aria-label="Remove substitute ' + (k + 1) + '">' + ICON.x + '</button></span></div>' +
-        '<input class="sp-in' + (er ? ' bad' : '') + '" data-sub="' + esc(key) + '" value="' + esc(sb[0]) + '" placeholder="Part number" aria-label="Substitute ' + (k + 1) + ' for ' + esc(c) + '"><div class="bm-hint' + (er ? ' err' : '') + '" data-hint="' + esc(key) + '">' + subHint(c, k) + '</div>' +
-        '<input class="sp-in" data-cond="' + esc(key) + '" value="' + esc(sb[1]) + '" placeholder="When to use it (optional)" aria-label="When to use substitute ' + (k + 1) + ' for ' + esc(c) + '"></div>';
+      /* 2026-12-21 Candace: arrows and numbers did not say what they were for. The first one is the one to suggest, so it says so; the others can take its place */
+      return '<div class="bm-alt"><div class="bm-alt-h">' + (obs || n < 2 ? '<span class="bm-alt-t">' + (obs ? 'Alternative' : 'Substitute') + '</span>' : '') +
+        (n < 2 ? '' : k ? '<button type="button" class="sp-link" data-act="subfirst" data-code="' + esc(c) + '" data-k="' + k + '" aria-label="Make ' + esc(sb[0]) + ' the first substitute for ' + esc(c) + '">Make first</button>' : '<span class="sp-tag info">Suggest first</span>') +
+        '<button type="button" class="bm-ic" data-act="rmsub" data-code="' + esc(c) + '" data-k="' + k + '" aria-label="Remove substitute ' + (k + 1) + '">' + ICON.x + '</button></div>' +
+        /* 2026-12-21 Candace: the part is picked by name or number, not typed. Shown as picture, name and number with Change */
+        '<div class="bm-alt-p">' + (sb[0] ? S.partCell(sb[0]) : '') + '<button type="button" class="sp-link" data-act="picksub" data-code="' + esc(c) + '" data-k="' + k + '" aria-haspopup="dialog" aria-label="' + (sb[0] ? 'Change' : 'Choose') + ' substitute ' + (k + 1) + ' for ' + esc(c) + '">' + (sb[0] ? 'Change' : 'Choose a part') + '</button></div>' + (er ? '<div class="bm-hint err">' + esc(er) + '</div>' : '') +
+        (obs ? '' : '<select class="sp-in bm-alt-s" data-subty="' + esc(key) + '" aria-label="Type of substitute ' + (k + 1) + ' for ' + esc(c) + '">' + ['Alternative', 'Interchangeable'].map(function (t) { return '<option' + (t === ty ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>') +
+        optF('cond', key, sb[1], c, k) + '</div>';
     }).join('');
     var sug = obs && !list.length && p.sub ? '<div class="bm-hint">Parts suggests ' + esc(p.sub[0]) + '. <button type="button" class="sp-link" data-act="usesub" data-code="' + esc(c) + '">Use it</button></div>' : '';
-    var add = list.length < SUBMAX ? '<button type="button" class="sp-link" data-act="addsub" data-code="' + esc(c) + '">Add alternative</button>' : '';
-    return '<div class="bm-ed">' + h + add + sug + '<input class="sp-in" data-note="' + i + '" value="' + esc(l[3]) + '" placeholder="Note (optional)" aria-label="Note for ' + esc(c) + '"></div>';
+    var add = '<div class="bm-alt-m">' + (list.length < SUBMAX ? '<button type="button" class="sp-link" data-act="picksub" data-k="' + list.length + '" data-code="' + esc(c) + '" aria-haspopup="dialog">Add alternative</button>' : '') + (list.length ? '<span>' + list.length + ' of ' + SUBMAX + (list.length < SUBMAX ? '' : ' alternatives') + '</span>' : '') + '</div>';
+    return '<div class="bm-ed">' + h + add + sug + optF('note', String(i), l[3], c) + '</div>';
   }
   /* substitutes cell when viewing: in order, numbered when there is more than one */
-  function subView(l, p, o, subs) {
+  function subView(l, p, o, subs, rv) { /* rv = in review: a substitute without a condition says so, for the Approver */
     var own = (subs[l[1]] || []).filter(function (x) { return x[0]; }), list = own.length ? own : (p && p.status === 'Obsolete' && p.sub ? [[p.sub[0], '']] : []);
     var was = function (t) { return '<span class="bm-was">Was: ' + esc(t) + '</span>'; };
-    return (list.length ? list.map(function (sb, k) { return '<span>' + (list.length > 1 ? (k + 1) + '. ' : '') + subType(l[1], sb) + ': <a href="parts.html#' + sb[0] + '">' + esc(sb[0]) + '</a>' + (sb[1] ? ' · ' + esc(sb[1]) : '') + (own.length ? '' : ' (not approved in this revision)') + '</span>'; }).join('') : (o.sub ? '<span>—</span>' : '')) + (o.sub ? was(subTxt(l[1], o.sub)) : '') +
+    return (list.length ? list.map(function (sb, k) { return '<span>' + (list.length > 1 ? (k + 1) + '. ' : '') + subType(l[1], sb) + ': <a href="parts.html#' + sb[0] + '">' + esc(sb[0]) + '</a>' + (sb[1] ? ' · ' + esc(sb[1]) : rv && own.length ? ' · <i class="bm-noc">No condition given</i>' : '') + (own.length ? '' : ' (not approved in this revision)') + '</span>'; }).join('') : (o.sub ? '<span>—</span>' : '')) + (o.sub ? was(subTxt(l[1], o.sub)) : '') +
       (l[3] ? '<span>' + esc(l[3]) + '</span>' : (o.note != null ? '<span>—</span>' : '')) + (o.note != null ? was(o.note || 'none') : '') +
       (l[5] && l[5].length ? '<span>Sizes ' + esc(l[5].join(', ')) + '</span>' : '');
   }
@@ -1692,7 +1745,7 @@ td.num .bm-was{white-space:nowrap}
       var open = asm && (forced && vis.length > 0 || at === key || (cur.ex[key] != null ? cur.ex[key] : ch.some(function (c) { return HLC.indexOf(c.l[1]) > -1; })));
       var cdot = mode === 'diff' && ch.some(function (c) { return c.k; });
       var meta = asm ? '<div class="bm-asm"><span>' + ch.length + ' part' + (ch.length === 1 ? '' : 's') + '</span>' +
-        (l[1] === HUB ? '<button type="button" class="sp-tag line bm-shr" data-act="note" data-note-k="shared" aria-expanded="' + (cur.note === 'shared') + '">Shared · used in 12 BOMs</button><button type="button" class="sp-link" data-act="note" data-note-k="exp" aria-expanded="' + (cur.note === 'exp') + '">Exploded view</button>' : '') +
+        (l[1] === HUB ? '<span class="sp-tag line">Shared · used in 12 BOMs</span>' : '') + /* sample number. 2026-12-21 the Exploded view link is gone until Giant confirms it has the drawings */
         (ed ? '<button type="button" class="sp-link" data-act="addat" data-at="' + esc(key) + '">Add component</button>' : '') + '</div>' : '';
       var chgTag = o.k === 'chg' && o.qty == null ? '<div class="bm-chg"><span class="sp-tag line">' + (o.sub && o.note != null ? 'Substitute and note changed' : o.sub ? 'Substitute changed' : 'Note changed') + '</span></div>' : '';
       var ck = cks.filter(function (k) { return k.code === l[1]; })[0];
@@ -1702,10 +1755,9 @@ td.num .bm-was{white-space:nowrap}
         '<td><div class="bm-node" style="--lv:' + lv + '">' + (asm ? tg(key, !!open, p ? p.name : l[1]) : '<span class="bm-tgs"></span>') + S.partCell(l[1]) + (cdot ? dot : '') + '</div>' + meta + chgTag + ckH + '</td>' +
         '<td class="num">' + (ed ? '<input class="sp-in sp-qty' + (err ? ' bad' : '') + '" type="text" inputmode="numeric" value="' + l[2] + '" data-qty="' + i + '" aria-label="Quantity for ' + esc(l[1]) + '"><div class="sp-err">' + esc(err) + '</div>' : l[2] + ' ' + esc(p ? p.unit : 'pcs') + (o.qty != null ? '<div class="bm-was">Was: ' + o.qty + '</div>' : '')) + '</td>' +
         '<td>' + (p && p.status === 'Obsolete' ? '<span class="sp-tag bad">Obsolete</span>' : '<span class="sp-tag line">Active</span>') + '</td>' +
-        '<td>' + (ed ? subEdit(l, i, p) : '<div class="bm-sub">' + (subView(l, p, o, subs) || '<span>—</span>') + '</div>') + '</td>' +
+        '<td>' + (ed ? subEdit(l, i, p) : '<div class="bm-sub">' + (subView(l, p, o, subs, v.st === 'In review') || '<span>—</span>') + '</div>') + '</td>' +
         '<td>' + (role() === 'dealer' ? '' : '<a href="parts.html#' + l[1] + '" style="text-decoration:none">' + S.stockTag(l[1]) + '</a>') + '</td>' +
         (ed ? '<td><button type="button" class="bm-x" data-del="' + i + '" aria-label="Remove ' + esc(l[1]) + (asm ? ' and its components' : '') + '">' + ICON.x + '</button></td>' : '') + '</tr>';
-      if (l[1] === HUB && cur.note) h += '<tr class="bm-nrow"><td colspan="' + cols + '"><p class="bm-nt" style="--lv:2">' + (cur.note === 'shared' ? 'Shared assemblies are planned: one R.Hub R29-R used by 12 BOMs (sample number). Which bikes use it and how its revisions work will be confirmed with Giant.' : 'The exploded view will come from the service manual in Documents. In this proposal the drawing and the rows are not linked.') + '</p></td></tr>';
       if (open) h += vis.map(function (c) { return row(c, 3); }).join('');
       return h;
     }
@@ -1755,7 +1807,7 @@ td.num .bm-was{white-space:nowrap}
       var x = bomOf(c.id), rl = x && released(x), o = x && openRev(x);
       var st = rl ? 'Rev ' + rl.r + ' · Released' : x ? 'No released revision' : 'No Service BOM yet';
       var nd = TREE_NEED(c), dot = isNew(c.id) || nd && window.SP_WORK && !window.SP_WORK.isRead('BOM-' + c.id + '-' + nd.r);
-      return '<button type="button" class="bt-leaf" style="--l:4"' + (split() && c.id === cur.m ? ' aria-current="true"' : '') + ' data-m="' + c.id + '"><span class="bt-th">' + (c.img ? '<img src="' + c.img + '" alt="">' : BIKE) + (dot ? '<i class="dc-dot" role="img" aria-label="New"></i>' : '') + '</span><span class="bt-c"><b>' + esc(c.name) + '</b><span>' + c.frame + ' · ' + c.sizes.join(' / ') + '</span></span><span class="bt-r">' + st + (o ? '<span class="sp-tag ' + TAG[o.st] + '">Rev ' + o.r + ' ' + esc(o.st.toLowerCase()) + '</span>' : '') + '</span></button>';
+      return '<button type="button" class="bt-leaf" style="--l:4"' + (split() && c.id === cur.m ? ' aria-current="true"' : '') + ' data-m="' + c.id + '"><span class="bt-th">' + (c.img ? '<img src="' + c.img + '" alt="">' : BIKE) + (dot ? '<i class="dc-dot" role="img" aria-label="New"></i>' : '') + '</span><span class="bt-c"><b>' + esc(c.name) + '</b><span>' + c.frame + ' · ' + c.sizes.join(' / ') + '</span></span><span class="bt-r">' + (x ? st : '<span class="sp-tag line">' + st + '</span>') + (o ? '<span class="sp-tag ' + TAG[o.st] + '">Rev ' + o.r + ' ' + esc(o.st.toLowerCase()) + '</span>' : '') + '</span></button>';
     };
     return '<div class="bt">' + uniq(list.map(function (c) { return c.year; })).sort(function (a, b) { return b - a; }).map(function (y) {
       var yl = list.filter(function (c) { return c.year === y; });
@@ -1836,6 +1888,56 @@ td.num .bm-was{white-space:nowrap}
   window.addEventListener('scroll', function (e) { if (pkIsOpen() && !pk.el.contains(e.target)) pkPlace(); }, true);
   window.addEventListener('resize', pkPlace);
   /* ===== end part picker ===== */
+  /* ===== 2026-12-21 Substitute picker (Candace: same as Add part). One press picks one part and closes. The part Parts suggests comes first;
+     parts that can't be picked stay in the list, grey, last, with the reason. ap.k = place in the list; the next free place adds a new one. ===== */
+  var ap = { el: null, code: '', k: 0, q: '' };
+  var apIsOpen = function () { return !!(ap.el && ap.el.matches(':popover-open')); };
+  var apBtn = function () { return document.querySelector('[data-act="picksub"][data-code="' + ap.code + '"][data-k="' + ap.k + '"]'); };
+  var apWhy = function (c) { var L = (cur.edit.subs || {})[ap.code] || [], at = L.map(function (x) { return x[0]; }).indexOf(c); return c === ap.code ? 'This part' : at > -1 ? (at === ap.k ? 'Current' : 'Added') : S.PM[c].status === 'Obsolete' ? 'Obsolete' : ''; };
+  var apRows = function () {
+    var q = ap.q.trim().toLowerCase(), me = S.PM[ap.code] || {}, sg1 = me.status === 'Obsolete' && me.sub ? me.sub[0] : '';
+    var L = Object.keys(S.PM).filter(function (c) { return !q || (c + ' ' + S.PM[c].name).toLowerCase().indexOf(q) > -1; }).map(function (c, i) { var w = apWhy(c); return { c: c, w: w, o: (w ? 2 : c === sg1 ? 0 : 1) * 1000 + i }; }).sort(function (a, b) { return a.o - b.o; });
+    return L.length ? L.map(function (x) {
+      return '<button type="button" class="bm-pk-r' + (x.w ? ' off' : '') + '" data-pick="' + esc(x.c) + '"' + (x.w ? ' disabled' : '') + '>' + S.partCell(x.c) + '<span class="bm-pk-s">' + (x.w === 'Obsolete' ? '<span class="sp-tag bad">Obsolete</span>' : x.w || (x.c === sg1 ? '<span class="sp-tag info">Suggested by Parts</span>' : '') + S.stockTag(x.c)) + '</span></button>';
+    }).join('') : '<p class="bm-pk-none">No part matches “' + esc(ap.q.trim()) + '”.</p>';
+  };
+  var apPlace = function () {
+    if (!apIsOpen()) return; var b = apBtn(); if (!b) { apClose(); return; }
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, w = Math.min(560, vw - 24);
+    ap.el.style.width = w + 'px'; ap.el.style.left = Math.max(12, Math.min(r.left - 12, vw - 12 - w)) + 'px';
+    var h = ap.el.offsetHeight, up = vh - r.bottom - 12 < h && r.top > vh - r.bottom; ap.el.style.top = Math.max(8, Math.min(up ? r.top - 6 - h : r.bottom + 6, vh - 8 - h)) + 'px';
+  };
+  var apClose = function (focus) { if (!apIsOpen()) return; try { ap.el.hidePopover(); } catch (x) {} if (focus) { var b = apBtn(); if (b) b.focus(); } };
+  var apPick = function (c) {
+    if (!cur.edit || apWhy(c)) return; cur.edit.subs = cur.edit.subs || {}; var L = cur.edit.subs[ap.code] = cur.edit.subs[ap.code] || [];
+    if (L[ap.k]) L[ap.k][0] = c; else L.push([c, '', 'Alternative']);
+    apClose(); render(); var b = apBtn(); if (b) b.focus({ focusVisible: false, preventScroll: true });
+  };
+  var apOpen = function (code, k) {
+    if (apIsOpen()) { var same = ap.code === code && ap.k === k; apClose(same); if (same) return; }
+    if (!ap.el) {
+      ap.el = document.createElement('div'); ap.el.className = 'bm-pk'; ap.el.id = 'bmAp'; ap.el.setAttribute('role', 'dialog'); ap.el.setAttribute('popover', 'manual'); document.body.appendChild(ap.el);
+      ap.el.addEventListener('input', function (e) { if (e.target.id === 'bmApQ') { ap.q = e.target.value; var l = ap.el.querySelector('.bm-pk-l'); l.innerHTML = apRows(); l.scrollTop = 0; apPlace(); } });
+      ap.el.addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (b) apPick(b.getAttribute('data-pick')); });
+      ap.el.addEventListener('keydown', function (e) {
+        var R = [].slice.call(ap.el.querySelectorAll('[data-pick]:not(:disabled)')), at = R.indexOf(document.activeElement), inQ = e.target.id === 'bmApQ';
+        if (e.key === 'Escape') { e.preventDefault(); apClose(true); }
+        else if (e.key === 'ArrowDown' && R.length) { e.preventDefault(); R[Math.min(at + 1, R.length - 1)].focus(); }
+        else if (e.key === 'ArrowUp' && !inQ) { e.preventDefault(); (at > 0 ? R[at - 1] : document.getElementById('bmApQ')).focus(); }
+        else if (e.key === 'Enter' && inQ) { e.preventDefault(); if (ap.q.trim() && R.length === 1) apPick(R[0].getAttribute('data-pick')); }
+        else if (e.key === 'Tab') { var F = [document.getElementById('bmApQ')].concat(R), n = F.indexOf(document.activeElement); if (e.shiftKey ? n <= 0 : n === F.length - 1) { e.preventDefault(); apClose(true); } }
+      });
+    }
+    ap.code = code; ap.k = k; ap.q = ''; var me = S.PM[code] || {};
+    ap.el.setAttribute('aria-label', 'Substitute for ' + (me.name || code));
+    ap.el.innerHTML = '<div class="bm-pk-h"><p>Substitute for <b>' + esc(me.name || code) + '</b></p><div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="bmApQ" type="search" autocomplete="off" aria-label="Search part name or number" placeholder="Part name or number"></div></div><div class="bm-pk-l">' + apRows() + '</div>';
+    try { ap.el.showPopover(); } catch (x) {} apPlace(); requestAnimationFrame(apPlace);
+    setTimeout(function () { var f = document.getElementById('bmApQ'); if (f) f.focus(); }, 0);
+  };
+  document.addEventListener('mousedown', function (e) { if (apIsOpen() && !ap.el.contains(e.target) && !(e.target.closest && e.target.closest('[data-act="picksub"]'))) apClose(); }, true);
+  window.addEventListener('scroll', function (e) { if (apIsOpen() && !ap.el.contains(e.target)) apPlace(); }, true);
+  window.addEventListener('resize', apPlace);
+  /* ===== end substitute picker ===== */
   /* ===== 2026-12-17 Status filter in the tree header (BRD BOM 05 "Filter by revision, status, and effective date"; Candace 「照建議做」).
      Same look as the Documents header filters (slider icon, blue when on, ✕ clears), one choice at a time with a count for each.
      The menu opens on top of the page (popover). Rollback: scratchpad/bak-1208f/bom.html.before-1217b ===== */
@@ -2029,6 +2131,12 @@ td.num .bm-was{white-space:nowrap}
     if (!dirty()) { cur.edit = null; then(); return; }
     S.dialog({ title: 'Discard changes to Revision ' + cur.edit.r + '?', ok: 'Discard changes', danger: true, body: '<p style="margin:0">' + (cur.edit.isNew ? 'This revision has not been saved yet.' : 'Your changes since the last save are lost.') + ' This can\'t be undone.</p>', onOk: function () { cur.edit = null; then(); } });
   }
+  function sgBegin(cm0, id) {
+      var srcM = bomOf(id); sgStop();
+      MODELS.push({ id: cm0.id, name: cm0.name, group: cm0.group, img: cm0.img || '', owner: 'Dániel Horváth', revs: [] });
+      var srcR = srcM && released(srcM);
+      cur.r = null; startEdit(srcR || { lines: [], subs: {} }, true, srcR ? { id: srcM.id, n: srcM.name, r: srcR.r, codes: srcR.lines.map(function (l) { return l[1]; }), done: [], flag: toCheck(srcR.lines, srcR.subs, cm0).length } : null); return;
+  }
   function startEdit(base, isNew, from) {
     var m = model();
     if (isNew) {
@@ -2059,20 +2167,15 @@ td.num .bm-was{white-space:nowrap}
     if (act === 'ckdone' && cur.edit) { cur.edit.from.done.push(a.getAttribute('data-code')); render(); ckFocus(); return; }
     if (act === 'cknext') { ckFocus(true); return; }
     var sbl = function (c) { cur.edit.subs = cur.edit.subs || {}; return cur.edit.subs[c] = cur.edit.subs[c] || []; };
-    if (act === 'addsub' && cur.edit) { var ac = a.getAttribute('data-code'), al = sbl(ac); if (al.length < SUBMAX) al.push(['', '', 'Alternative']); render(); var sf = document.querySelector('[data-sub="' + ac + '|' + (al.length - 1) + '"]'); if (sf) sf.focus(); return; }
-    if (act === 'rmsub' && cur.edit) { var rc = a.getAttribute('data-code'), rl = sbl(rc); rl.splice(+a.getAttribute('data-k'), 1); if (!rl.length) delete cur.edit.subs[rc]; render(); var ab = document.querySelector('[data-act="addsub"][data-code="' + rc + '"]'); if (ab) ab.focus(); return; }
-    if ((act === 'subup' || act === 'subdn') && cur.edit) { var mc = a.getAttribute('data-code'), ml = sbl(mc), mk = +a.getAttribute('data-k'), to = act === 'subup' ? mk - 1 : mk + 1, mx = ml[mk]; ml[mk] = ml[to]; ml[to] = mx; render(); var mb2 = document.querySelector('[data-act="' + act + '"][data-code="' + mc + '"][data-k="' + to + '"]') || document.querySelector('[data-sub="' + mc + '|' + to + '"]'); if (mb2) mb2.focus(); return; }
-    if (act === 'usesub' && cur.edit) { var uc = a.getAttribute('data-code'), up = S.PM[uc]; sbl(uc).push([up.sub[0], '', 'Alternative']); render(); var cf = document.querySelector('[data-cond="' + uc + '|0"]'); if (cf) cf.focus(); return; }
+    if (act === 'picksub' && cur.edit) { apOpen(a.getAttribute('data-code'), +a.getAttribute('data-k')); return; }
+    if (act === 'rmsub' && cur.edit) { var rc = a.getAttribute('data-code'), rl = sbl(rc); rl.splice(+a.getAttribute('data-k'), 1); if (!rl.length) delete cur.edit.subs[rc]; render(); var ab = document.querySelector('.bm-alt-m [data-act="picksub"][data-code="' + rc + '"]'); if (ab) ab.focus(); return; }
+    if (act === 'subfirst' && cur.edit) { var mc = a.getAttribute('data-code'), ml = sbl(mc); ml.unshift(ml.splice(+a.getAttribute('data-k'), 1)[0]); render(); var mb2 = document.querySelector('[data-act="picksub"][data-code="' + mc + '"][data-k="0"]'); if (mb2) mb2.focus({ focusVisible: false }); return; }
+    if (act === 'optopen' && cur.edit) { var ot = a.getAttribute('data-t'), ok2 = a.getAttribute('data-key'), oc = a.getAttribute('data-code'); optOpen = ot + ':' + ok2; a.outerHTML = optF(ot, ok2, '', oc, ot === 'cond' ? +ok2.split('|')[1] : 0); var of = document.querySelector('[data-' + ot + '="' + ok2 + '"]'); if (of) of.focus(); return; }
+    if (act === 'usesub' && cur.edit) { var uc = a.getAttribute('data-code'), up = S.PM[uc]; sbl(uc).push([up.sub[0], '', 'Alternative']); render(); var cf = document.querySelector('[data-act="picksub"][data-code="' + uc + '"][data-k="0"]'); if (cf) cf.focus({ focusVisible: false }); return; }
     if (act === 'addat' && cur.edit) { pkOpen(a.getAttribute('data-at')); return; }
-    if (act === 'note') { var nk = a.getAttribute('data-note-k'); cur.note = cur.note === nk ? null : nk; render(); var nb2 = document.querySelector('[data-note-k="' + nk + '"]'); if (nb2) nb2.focus(); return; }
     if (act === 'allsz') { cur.size = ''; cur.sizeFrom = ''; render(); var zs = document.getElementById('bmSz'); if (zs) zs.focus(); return; }
     if (act === 'pclear') { cur.pq = ''; cur.chgOnly = false; cur.size = ''; cur.sizeFrom = ''; render(); return; }
-    if (act === 'copybom') {
-      var cm0 = catOf(cur.m), srcM = bomOf(a.getAttribute('data-id')); sgStop();
-      MODELS.push({ id: cm0.id, name: cm0.name, group: cm0.group, img: cm0.img || '', owner: 'Dániel Horváth', revs: [] });
-      var srcR = srcM && released(srcM);
-      cur.r = null; startEdit(srcR || { lines: [], subs: {} }, true, srcR ? { id: srcM.id, n: srcM.name, r: srcR.r, codes: srcR.lines.map(function (l) { return l[1]; }), done: [], flag: toCheck(srcR.lines, srcR.subs, cm0).length } : null); return;
-    }
+    if (act === 'copybom') { if (a.getAttribute('aria-disabled') === 'true') return; var cid = a.getAttribute('data-id'); if (cid) sgCopy(cid); else sgBegin(catOf(cur.m), ''); return; }
     if (act === 'open') { cur.r = a.getAttribute('data-r'); render(); }
     if (act === 'new') startEdit(released(m), true);
     if (act === 'edit') startEdit(v, false);
@@ -2106,7 +2209,6 @@ td.num .bm-was{white-space:nowrap}
     /* 2026-12-15 the revision select became the Revisions list */
     if (e.target.id === 'bmSt') { cur.st = e.target.value; render(); var nb = document.getElementById('bmSt-btn'); if (nb) nb.focus(); }
     /* substitute: checked when the field is left; only the hint under it changes, so focus stays where the user went */
-    if (e.target.dataset && e.target.dataset.sub != null && cur.edit) { var sk = e.target.dataset.sub.split('|'), sc = sk[0], sx = +sk[1], sl0 = (cur.edit.subs || {})[sc] || [], hv = document.querySelector('[data-hint="' + e.target.dataset.sub + '"]'); e.target.value = e.target.value.trim().toUpperCase(); if (sl0[sx]) sl0[sx][0] = e.target.value; var er = subErr(sc, e.target.value, sl0, sx); e.target.classList.toggle('bad', !!er); if (hv) { hv.innerHTML = subHint(sc, sx); hv.classList.toggle('err', !!er); } var ob = document.getElementById('bmObs'); if (ob) ob.hidden = !noRepl(cur.edit); }
     if (e.target.dataset && e.target.dataset.subty != null && cur.edit) { var tk2 = e.target.dataset.subty.split('|'), ts = ((cur.edit.subs || {})[tk2[0]] || [])[+tk2[1]]; if (ts) ts[2] = e.target.value; }
     if (e.target.id === 'bmSz') { cur.size = e.target.value; cur.sizeFrom = ''; render(); var zb = document.getElementById('bmSz-btn') || document.getElementById('bmSz'); if (zb) zb.focus(); }
     if (e.target.id === 'bmChg') { cur.chgOnly = e.target.checked; render(); var cb = document.getElementById('bmChg'); if (cb) cb.focus(); }

@@ -2,6 +2,29 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-21 Service BOM 拿掉 Exploded view 連結
+
+- 拿掉花鼓那一列的 `Exploded view`，因為還沒有圖，按了只有一行說明。BRD 沒有要求。等 Giant 確認有沒有爆炸圖、圖上的編號有沒有對到料號，再決定怎麼放。
+- `Shared · used in 12 BOMs` 改成不能按的標籤。12 是編的。
+
+## 2026-12-21 Service BOM 替代件用選的，不用打料號
+
+- 按 `Add alternative` 直接打開零件選單，樣子和 Add part 一樣，用名稱或料號搜尋。一次選一個，選好就關閉並加進列表。
+- Parts 有建議替代件時排在第一個，標 `Suggested by Parts`；每列有縮圖、名稱、料號和庫存。`Use it` 保留，按一下就套用建議。
+- 不能選的零件排在最後，灰色並寫原因：`This part`、`Obsolete`、`Added`、`Current`。
+- 選好後顯示縮圖、名稱、料號和 `Change`。類型、使用時機、最多三個都不變。
+- 順序改用文字：第一個標 `Suggest first`，其他的有 `Make first`，按了移到最上面。拿掉上下箭頭和數字，因為看不出是在改順序。只有一個時兩者都不顯示。
+- 類型下拉自己一行，`Interchangeable` 不再被截斷。`Add alternative` 旁邊寫 `1 of 3`，滿了寫 `3 of 3 alternatives`。
+- `When to use it` 改叫條件，收成 `Add condition`，按了才在原地出現輸入框（提示字 `e.g. Disc frames only`）；沒寫就離開會收回。`Note` 同樣收成 `Add note`。已經有內容的直接顯示。
+- 送審中的版本，沒寫條件的替代件顯示 `No condition given`，讓審核的人看得出來是沒寫。
+- 選單只有一筆符合時，按 Enter 就選；Esc 或點外面關閉，不會留下空白的替代件。
+
+## 2026-12-21 Service BOM 左邊列表
+
+- 選中的車款左邊藍線從 3px 改成 2px。
+- Add part、Add component 選單的零件名稱從 16px 改成 14px，和表格一樣（原本沒有設字級）。
+- `No Service BOM yet` 改成灰框標籤，和 `Rev C · Released` 這類文字分開。不用警示色，因為多數車款都是這個狀態。
+
 ## 2026-12-21 Service BOM 上方固定，左右兩塊同高
 
 （Candace：「往下滑的時候希望紅框可以固定位置」「下方 padding 都一樣，不會有的高有的低」）
@@ -16,6 +39,7 @@
 - 卡片 `Suggested BOMs to copy`：同車系最多 3 台，順序不變。每台分兩組：灰色小字寫有多接近（`1 year earlier · Different level`），隔 8px 再寫零件數和問題，問題前面有黃色警示圖示（`8 parts ⚠ 1 obsolete with no alternative, 1 not for all sizes`）。已經有替代件的停產零件不算；沒有問題就只寫零件數。
 - `Start from this` 按一次就開 Revision A 草稿。按鈕都是白色；有兩台以上時，最接近的一台車名後面加 `Recommended`。草稿裡的 Copied from、檢查標記、What changed 預填都不變。
 - `Other models with a Service BOM`：其他有已發布 BOM 的車款，收合在同一張卡片，點了原地展開，內容和按鈕跟上面一樣，不同車系寫 `Different series`，不同大類寫 `Different category`。超過 10 台先列最相近的 10 台，並出現搜尋框。
+- 按下 `Start from this`：按鈕原地變成轉圈加 `Copying…`（約 0.8 秒），其他按鈕先不能按；進草稿後內容淡入，上方的 Copied from 提示亮一下。複製途中換車款就取消。失敗時在那一列寫 `Couldn't copy the parts. Try again`，示範網址加 `?as=bom&copy=fail`。`Start empty` 沒有東西要複製，直接進草稿。
 - `Start empty`：開空白草稿。固定在卡片最後一列，前面寫「No BOM to copy from?」，寬度和 `Start from this` 一樣（126px）。
 - 同車系沒有 BOM：保留 AI 標題，標題改成 `No BOM to suggest`，寫「No Propel has a released Service BOM yet, so there is nothing close to suggest.」和 `Start empty`，不列其他車款。
 - 新的 revision 還沒改過任何東西時，按 Cancel 不再問要不要放棄；改過才問。
