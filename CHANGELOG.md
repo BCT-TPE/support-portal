@@ -2,6 +2,61 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-21 新的 Service BOM 有 AI 建議；標題列加 No Service BOM yet
+
+**AI 建議複製哪一台**（Candace：「AI 放進實際工作裡」）
+- 位置：還沒有 BOM 的車款頁，BOM owner 才看得到。沿用單據頁 Suggested fix 的卡片樣式。
+- 內容：同品牌、同車系、有已發布 BOM 的車款，年份差一年以內的同等級優先，其他先看年份，年份差距一樣再選同等級（「一年」是原型先抓的，多久改款要問 Giant）；等級不同會寫「Different level, so parts may differ.」，寫原因、零件數、要檢查的零件和來源。同車系沒有就不顯示卡片。
+- 要檢查的零件有兩種：已停產而且沒有替代件；只適用部分尺寸，這台車還有別的尺寸。
+- `Use this` 只填好 Copy parts from，還是要自己按 `Start the Service BOM`。預設 `Don't copy`，不自動選。
+- Copy parts from 的選項照相近程度排：同車系、同類型、同大類；同車系裡的順序和建議一樣，其他再看年份。`Don't copy` 現在可以選回來。
+- 草稿上方寫「Copied from … · Rev B. 2 parts to check.」，零件列有 AI 標記；都處理完寫「All flagged parts checked.」，一個都沒標到寫「No parts flagged.」。加上替代件、刪掉零件，或按 `Mark as checked`，標記就消失。沒檢查完也能送審，審核的人看得到還有幾個沒檢查。
+- What changed 先填好「First service release. Copied from …」，可以改。
+- 這是我們的延伸提案，BRD 的 AI 範圍沒有寫。原型是照範例資料算的，沒有接真的 AI。
+- 待問 Giant：AI 拿不拿得到新車的規格表。拿得到才能逐項比對零件。
+
+**標題列加 `No Service BOM yet`**（Candace：「希望可以引導 user」）
+- 在 Returned to you 左邊，灰色數字。按了只留這些車款並全部展開，再按一次恢復。和表頭 Status 的同名選項是同一個篩選。
+- 只有 BOM owner 看得到，編輯時收起來。送審後數字減一，篩選留著，可以接著做下一台。
+- 剛從產品主檔進來、還沒打開過的車款有藍點（範例：Defy Advanced Pro 1 2026、TCR Advanced 2 2026）。
+- 修好：New BOM 拿掉後 Returned to you 變扁，改回和其他按鈕一樣 40px。
+- 修好：「Shared · used in 12 BOMs」標籤露出瀏覽器預設的深色外框。
+
+**範例資料**：補 Defy Advanced 2 2025（Rev A、B）和 Defy Advanced 2 2024（Rev A）的 Service BOM，都是編的。沒有 BOM 的車款從 24 台變 22 台。
+- 備份：`bom.html`、`pages.js`、`README.md`、`CHANGELOG.md` 的 `.before-1221b`
+
+## 2026-12-21 日曆選單和其他篩選統一；日曆按鈕置中
+
+**單選選單統一**（Candace：「單選形式有兩種，可以統一嗎」→「照建議」）
+- 全站規則：篩選選單單選用圓點、多選用勾選框；欄位下拉（按鈕上直接顯示目前的值）用淺藍底加勾。圓點是原型自己定的，Service Management 沒有寫。
+- Service BOM 搜尋框右邊的日曆原本是欄位下拉的樣子，改成和 Status、Documents 的 Effective 一樣的圓點選單。
+- 選單第一行灰色小標 `Effective date`；選項 `All dates`、`Last 30 days`、`Last 90 days`、`Last year`，數量在右邊。
+- Status 和日曆共用同一段程式（`oneMenu`）。順便修好：選單開著時點頁面其他按鈕，第一下就有作用，不會只關選單。
+- 備份：`bom.html.before-1221`
+
+**日曆按鈕置中**
+- Service BOM 搜尋框右邊的日曆按鈕，圖示原本偏左，滑過出現底色時看得出來（Candace：「hover 底圖設計歪一邊」）。改成置中，選了期間的藍底和選單打開時也一起修正。
+
+## 2026-12-18 選中列改成淡藍底加淡藍框；Service BOM 在車款上開始
+
+**Service BOM 在車款上開始，拿掉 New BOM**（Candace：「那不如直接用圖一的介面去加功能？」→「照建議」）
+- 定案（Candace 12/18）：車款來自 Giant 的產品主檔，網站不建車款。開始 Service BOM 是幫一台已經存在的車加上零件清單。
+- 拿掉標題列的 New BOM 按鈕和彈窗（Model 下拉、Start from）。
+- 點還沒有 BOM 的車款，右邊寫「This model has no Service BOM yet.」，BOM owner 看得到：
+  - `Copy parts from`，預設 `Don't copy (optional)`，選項是已發布的車款和版本，例如 `Defy Advanced 3 2021 · Rev C`。複製是原型推論，BRD 沒寫。
+  - 主要按鈕 `Start the Service BOM`，按了直接進 Revision A 的草稿。取消就不留下。
+- 車款樹表頭的 Status 篩選多一項 `No Service BOM yet`（範例 24 台），BOM owner 一篩就知道還有哪些車要補。
+- 流程演練第一步、Q30、README 跟著改。
+- 備份：`bom.html.before-1218b`
+
+**選中列**（Candace：「被選中項目，他的底色會跟背景的淺藍很接近」→ 示意圖 A／B／C，選 B）
+- 全站規則：打開右側面板或正在看的那一列，用很淡的藍底（`surface-selected`）加一圈 1px 淡藍框（`brand-line-soft`）。和 Revisions 列表選中的版本同一個樣子。
+- Service BOM 車款樹：原本是 `surface-active` 淺藍底，和頁面背景太像。改成上面的樣子，左邊的藍線保留。
+- Documents、Firmware 等有右側面板的表格：原本只有淡藍底，加上淡藍框。
+- 選中列上的藍色標籤（in review）改回原本的淺藍底。12/17 改成白底是因為當時底色太深；現在底色很淡，淺藍標籤看得清楚。
+- 示意圖：`_proposals/selected-row-ABC.png`（不在 git 裡）。
+- 備份：`*.before-1218a`
+
 ## 2026-12-17 流程演練改成 logo 旁的 i；Revisions 預設收合；Service BOM 篩選精簡、狀態改成表頭篩選
 
 **流程演練按鈕**（Candace：「prototype 左下角 button 變成一個 i，放在左上角 logo 右邊，小小的一個就好」）

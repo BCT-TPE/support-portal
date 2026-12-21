@@ -197,6 +197,7 @@ function clampTip() { [].forEach.call(document.querySelectorAll('.sp-pane-tt'), 
 /* Models that have a Service BOM, and the part numbers on it (every revision, alternatives too). Documents search reads them.
    Service BOM keeps its changes in this tab (bm-state-v2); without them these are the sample BOMs in bom.html. */
 var BOM0 = { defy: ['1520-R29R-0001', '152A-11SP12-01', '152C-ACCESO-02', '152A-1971BK-01', '152A-R29R12-01', '1510-RD01F-0001', '1220-FC4700A02', '1250-X10NPB-04', '1529-165DQ2-03', '1520-M629R-0001'],
+  defy25: ['1520-R29R-0001', '152A-11SP12-01', '152C-ACCESO-02', '152A-1971BK-01', '152A-R29R12-01', '1510-RD01F-0001', '1220-FC4700A02', '1250-X10NPB-04'], defy24: ['1520-R29R-0001', '152A-11SP12-01', '152A-1971BK-01', '152A-R29R12-01', '1510-RD01F-0001', '1220-FC4700A02', '1250-X10NPB-04'],
   tcr: ['1220-FC4700A02', '1250-X10NPB-04', '1510-RD01F-0001'], trance: ['1520-M629R-0001', '1529-165DQ2-04', '1529-165DQ2-03', '1250-X10NPB-04'] };
 var bomSaved = function () { try { return JSON.parse(sessionStorage.getItem('bm-state-v2') || 'null'); } catch (e) { return null; } };
 var bomIds = function () { var s = bomSaved(), ids = Object.keys(BOM0); (s || []).forEach(function (m) { if (ids.indexOf(m.id) < 0) ids.push(m.id); }); return ids; };

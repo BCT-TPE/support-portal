@@ -1088,14 +1088,13 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-back:hover{background:var(--surface-icon-hover)}
 @media (max-width:770px){.bm-list .bt-leaf{grid-template-columns:56px minmax(0,1fr)}.bm-list .bt-th{width:56px;height:36px}.bm-list .bt-r{grid-column:2}.bm-tools .search{max-width:none}.bm-tools .bm-stf{flex:1 1 100%}}
 /* ===== 2026-12-17 Effective date is a calendar button inside the search box; Returned to you moved to the title row. */
-.bm-tools .search .ns-btn.bm-efi{position:absolute;right:4px;top:50%;width:30px;height:28px;min-width:0;margin-top:-14px;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;box-shadow:none;color:var(--ink-muted);display:grid;place-items:center}
-.bm-tools .search .ns-btn.bm-efi .ns-tx,.bm-tools .search .ns-btn.bm-efi .ns-chev{display:none}
-.bm-tools .search .ns-btn.bm-efi::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
-.bm-tools .search .ns-btn.bm-efi:hover{background:var(--surface-icon-hover);color:var(--ink)}
-.bm-tools .search .ns-btn.bm-efi.on{background:var(--surface-active);color:var(--brand-text)}
+.bm-tools .search .bm-efi{position:absolute;right:4px;top:50%;width:30px;height:28px;min-width:0;margin-top:-14px;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;box-shadow:none;color:var(--ink-muted);display:grid;place-items:center;place-content:center;cursor:pointer}
+.bm-tools .search .bm-efi::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
+.bm-tools .search .bm-efi:hover{background:var(--surface-icon-hover);color:var(--ink)}
+.bm-tools .search .bm-efi.on{background:var(--surface-active);color:var(--brand-text)}
 .bm-tools .search .field{padding-right:68px!important}
 .bm-tools .search .sx-clr{right:38px}
-#spActs .sp-nb{height:auto;align-self:stretch} /* 12/17 same height as New BOM next to it */
+#spActs .sp-nb{height:40px} /* 2026-12-21 same height as .sp-btn; stretching to the row made it flat once New BOM was gone */
 .bm-rrec{padding:8px 0 12px;margin-bottom:8px;border-bottom:1px solid var(--line-row)} /* 12/17 records inside the open Revisions */
 .bt{padding:0 0 6px}
 .bt-g>summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border-bottom:1px solid var(--line-row);cursor:pointer;font-size:var(--text-sm);color:var(--ink-strong)}
@@ -1109,7 +1108,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bt-p{margin-left:auto;padding-left:8px;font-size:var(--text-xs);color:var(--ink-muted);white-space:nowrap}
 .bt-leaf{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;width:100%;padding:10px 12px 10px calc(12px + var(--l) * 12px);border:0;border-bottom:1px solid var(--line-row);background:var(--surface);text-align:left;font:inherit;color:inherit;cursor:pointer}
 .bt-leaf:hover{background:var(--surface-hover)}
-.bt-leaf[aria-current="true"]{background:var(--surface-active);box-shadow:inset 3px 0 0 var(--brand)}
+.bt-leaf[aria-current="true"]{background:var(--surface-selected);box-shadow:inset 3px 0 0 var(--brand),inset 0 0 0 1px var(--brand-line-soft)} /* 2026-12-18 option B (Candace): pale fill + soft outline, was surface-active and blended into the page background */
 .bt-th{width:56px;height:36px;display:grid;place-items:center;border:1px solid var(--line-card);border-radius:var(--radius-xs);background:var(--surface);color:var(--ink-icon-muted);overflow:hidden}
 .bt-th img{width:100%;height:100%;object-fit:contain}
 .bt-c{display:grid;gap:2px;min-width:0}
@@ -1119,6 +1118,29 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bt-c .bt-st .sp-tag{flex:none}
 .bm-empty{padding:32px 20px;display:grid;justify-items:start;gap:12px}
 .bm-empty p{margin:0;color:var(--ink-body)}
+.bm-start{display:grid;justify-items:start;gap:12px;width:min(100%,420px)} /* 2026-12-18 Copy parts from + Start the Service BOM */
+.bm-start .sp-f{width:100%}
+/* 2026-12-21 AI suggestion card: same card as Suggested fix on the claim page (ticket.html .ai-sug) */
+.bm-empty .ai-sug{width:min(100%,640px);margin:4px 0 8px;border:1px solid var(--brand-line);border-radius:var(--radius-lg);background:var(--surface)}
+.ai-sug-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:12px 16px;border-bottom:1px solid var(--line-row)}
+.ai-sug-h b{font-size:var(--text-md);font-weight:600;color:var(--ink-strong)}
+.ai-sug-h .tg{margin-left:auto;font-size:var(--text-xs);font-weight:600;line-height:20px;padding:0 8px;border-radius:var(--radius-pill);background:var(--surface-muted);color:var(--ink-muted)}
+.ai-sug-b{display:grid;gap:12px;padding:12px 16px;font-size:var(--text-md);line-height:1.5;color:var(--ink-body)}
+.ai-sug-b b{font-weight:600;color:var(--ink-strong)}
+.ai-sug-b ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ai-sug-b li{padding-left:12px;border-left:2px solid var(--brand-line)}
+.ai-sug-b li b,.ai-sug-b li span{display:block}
+.ai-sug-b .ai-sug-s,.ai-sug-s .sp-link{font-size:var(--text-sm)}
+.ai-sug-b .ai-sug-s{color:var(--ink-muted)}
+.ai-sug-f{display:flex;align-items:center;min-height:36px;padding:0 16px 16px}
+.ai-sug-on{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-md);font-weight:600;color:var(--brand-text)}
+@media (max-width:770px){#spActs .bm-nb{padding:0 8px 0 12px}} /* both buttons fit on one row at 390 */
+.bm-nob i{background:var(--surface-muted);color:var(--ink-muted)}
+.bm-nob[aria-pressed="true"] i{background:var(--surface);color:var(--brand-text)}
+.bm-ck{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0 28px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--surface-selected);box-shadow:inset 0 0 0 1px var(--brand-line-soft);font-size:var(--text-sm);line-height:1.4;color:var(--ink-body);white-space:normal}
+.bm-ck b{font-weight:600;color:var(--ink-strong)}
+.bm-ck .sp-aiimg,.bm-ckb .sp-aiimg{width:20px;height:20px;margin-top:-1px}
+.bm-ck .sp-link{font-size:inherit}
 /* 2026-12-15 Revisions list and record, copied from docs.html (.dc-revs, .dc-rv, .sp-dl2) */
 .bm-revs .dc-rh{font-size:var(--text-xs);font-weight:600;color:var(--ink-muted);margin-bottom:6px}
 .bm-revs ul{list-style:none;margin:0 -8px;padding:0;display:grid;gap:2px}
@@ -1161,7 +1183,7 @@ Close</span><b>2</b><span class="sk sk-n" aria-hidden="true"></span></button>
 .bm-node .sp-pt{min-width:0}
 .bm-asm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 0 82px;font-size:var(--text-xs);color:var(--ink-muted)}
 .bm-asm .sp-link{font-size:var(--text-xs);font-weight:600}
-.bm-shr{cursor:pointer;font:inherit;font-size:var(--text-xs)}
+.bm-shr{cursor:pointer;border:0;font:inherit;font-size:var(--text-xs);font-weight:600;line-height:18px} /* 2026-12-21 border:0: the browser's own button border showed */
 .bm-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-left:2px}
 .bm-l3>td{background:var(--surface)}
 .bm-nt{margin:0;padding-left:calc(var(--lv, 1) * 28px);font-size:var(--text-sm);color:var(--ink-body);max-width:720px}
@@ -1307,12 +1329,13 @@ td.num .bm-was{white-space:nowrap}
 .bt-hd .ph-x:hover{background:color-mix(in srgb, var(--brand) 10%, transparent)}
 .bt-hd .ph-x[hidden]{display:none}
 #bmStM{font-weight:400}
-#bmStM .ph-opt{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--radius-sm);color:var(--ink-body);font-size:var(--text-md);cursor:pointer}
-#bmStM .ph-opt:hover{background:var(--surface-muted)}
-#bmStM .ph-opt input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--brand);cursor:pointer}
-#bmStM .ph-opt span{flex:1}
-#bmStM .ph-opt i{font-style:normal;color:var(--ink-faint);font-size:var(--text-sm)}
-#bmStM .ph-sep{height:1px;margin:4px 0;background:var(--line-row)}
+:is(#bmStM,#bmEfM) .ph-opt{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:var(--radius-sm);color:var(--ink-body);font-size:var(--text-md);cursor:pointer}
+:is(#bmStM,#bmEfM) .ph-opt:hover{background:var(--surface-muted)}
+:is(#bmStM,#bmEfM) .ph-opt input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--brand);cursor:pointer}
+:is(#bmStM,#bmEfM) .ph-opt span{flex:1}
+:is(#bmStM,#bmEfM) .ph-opt i{font-style:normal;color:var(--ink-faint);font-size:var(--text-sm)}
+:is(#bmStM,#bmEfM) .ph-sep{height:1px;margin:4px 0;background:var(--line-row)}
+#bmEfM .bm-mh{padding:6px 10px 4px;color:var(--ink-muted);font-size:var(--text-sm);font-weight:600} /* 2026-12-21 names what the calendar menu filters */
 /* ===== 2026-12-17 part picker (Add part / Add component), same panel as Service Management's Add component ===== */
 .bm-pk{position:fixed;inset:auto;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-menu);font-family:var(--font-sans);color:var(--ink-body)}
 .bm-pk:not(:popover-open){display:none}
@@ -1370,6 +1393,14 @@ td.num .bm-was{white-space:nowrap}
     { id: 'trance', name: 'Trance X 29 2 2026', group: 'Mountain · Trail', owner: 'Dániel Horváth', revs: [
       { r: 'F', st: 'Released', lines: [['Rear wheel', '1520-M629R-0001', 1, ''], ['Rear wheel', '1529-165DQ2-04', 1, ''], ['Drivetrain', '1250-X10NPB-04', 1, '']], by: 'Dániel Horváth', at: 'Sep 09, 2026', ok: 'Gábor Tóth', reason: 'Freehub body changed to the M629-R1 version. The M629-R body is approved as interchangeable while the new one is out of stock.', subs: { '1529-165DQ2-04': [['1529-165DQ2-03', 'When the M629-R1 body is out of stock', 'Interchangeable']] } },
       { r: 'E', st: 'Superseded', lines: [['Rear wheel', '1520-M629R-0001', 1, ''], ['Rear wheel', '1529-165DQ2-03', 1, ''], ['Drivetrain', '1250-X10NPB-04', 1, '']], by: 'Dániel Horváth', at: 'Apr 20, 2026', ok: 'Gábor Tóth', reason: 'First service release.' }
+    ] },
+    /* 2026-12-21 two more Defy BOMs (made up) so a new Defy can copy from its own series */
+    { id: 'defy25', name: 'Defy Advanced 2 2025', group: 'Road · Endurance', owner: 'Dániel Horváth', revs: [
+      { r: 'B', st: 'Released', lines: clone(C_LINES), by: 'Dániel Horváth', at: 'May 18, 2026', ok: 'Gábor Tóth', reason: 'Added the KMC chain as a separate service part.' },
+      { r: 'A', st: 'Superseded', lines: clone(C_LINES).filter(function (l) { return l[1] !== '1250-X10NPB-04'; }), by: 'Dániel Horváth', at: 'Mar 10, 2026', ok: 'Gábor Tóth', reason: 'First service release.' }
+    ] },
+    { id: 'defy24', name: 'Defy Advanced 2 2024', group: 'Road · Endurance', owner: 'Dániel Horváth', revs: [
+      { r: 'A', st: 'Released', lines: clone(B_LINES), by: 'Dániel Horváth', at: 'Mar 10, 2026', ok: 'Gábor Tóth', reason: 'First service release.' }
     ] }
   ];
   var TAG = { 'Released': 'ok', 'In review': 'info', 'Draft': '', 'Returned': 'bad', 'Superseded': 'line' };
@@ -1380,13 +1411,53 @@ td.num .bm-was{white-space:nowrap}
   try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.type === 'reload') { sessionStorage.removeItem(STK); sessionStorage.removeItem('tk-bomrev-v1'); } } catch (e) {}
   try { var saved = JSON.parse(sessionStorage.getItem(STK) || 'null'); if (saved) saved.forEach(function (sm) { var m0 = MODELS.filter(function (x) { return x.id === sm.id; })[0]; if (m0) m0.revs = sm.revs; else MODELS.push(sm); }); } catch (e) {}
   var persist = function () { try { sessionStorage.setItem(STK, JSON.stringify(MODELS)); } catch (e) {} };
-  /* Models that have no Service BOM yet (sample data). The BOM owner starts one with New BOM. */
+  /* Models that have no Service BOM yet (sample data). The BOM owner starts one on the model's page. */
   /* 2026-12-15 model catalog for the tree (DCF console frame list). Made up for the proposal: names, years, frame numbers (FR-0xx) and sizes.
-     Only defy, tcr and trance have a Service BOM; the BOM owner starts the others with New BOM. Whether the frame number identifies a BOM is open (ask Dylan). */
+     Only defy, defy25, defy24, tcr and trance have a Service BOM; the BOM owner starts the others on the model's page. Whether the frame number identifies a BOM is open (ask Dylan). */
   var CATALOG = S.CATALOG; /* 2026-12-16 the catalog is shared with Documents (Applies to), see pages.js */
   var catOf = function (id) { return CATALOG.filter(function (c) { return c.id === id; })[0]; };
   var bomOf = function (id) { return MODELS.filter(function (x) { return x.id === id; })[0]; };
-  var freeModels = function () { return CATALOG.filter(function (n) { return !bomOf(n.id); }); };
+  /* a BOM that exists only in the editor (nothing saved yet) still counts as none, so the model stays in the list while you work on it */
+  var noBom = function (id) { var x = bomOf(id); return !x || !x.revs.length; };
+  var freeModels = function () { return CATALOG.filter(function (n) { return noBom(n.id); }); };
+  /* ===== 2026-12-21 AI suggestion for a new Service BOM (Candace 「AI 放進實際工作裡」). Prototype: scripted from the sample data, no real AI.
+     It suggests the closest released BOM of the same series and lists the parts to check; the person decides (BRD AI 08: the AI only reads).
+     In the draft the same parts carry a mark until they are changed, removed or marked as checked.
+     Rollback: scratchpad/bak-1208f/bom.html.before-1221b ===== */
+  var AI_IMG = '<img class="sp-aiimg" src="assets/ai-thought.webp" alt="" aria-hidden="true">';
+  var NEW_IN = ['defy26p', 'tcr26']; /* sample: just arrived from the product master */
+  var newKey = function (id) { return 'BOM-NEW-' + id; };
+  var isNew = function (id) { return role() === 'bom' && NEW_IN.indexOf(id) > -1 && noBom(id) && !!window.SP_WORK && !window.SP_WORK.isRead(newKey(id)); };
+  var series = function (c) { return c.brand + ' ' + c.name.split(' ')[0]; };
+  var level = function (c) { return c.name.split(' ').slice(1, -1).join(' '); }; /* Advanced Pro 1 */
+  /* released BOMs to copy from: same series first, then same type, then same category. Inside the series a bike of the same level at most one model year apart comes first, then the closest year (2026-12-21 Candace) */
+  var copyList = function (c) {
+    var near = function (o) { return series(o) === series(c) ? 0 : o.type === c.type ? 1 : o.cat === c.cat ? 2 : 3; };
+    var far = function (o) { return level(o) === level(c) && Math.abs(o.year - c.year) <= 1 ? 0 : 1; }; /* one year is a prototype assumption: ask Giant how often a model is redesigned */
+    return CATALOG.filter(function (o) { var x = bomOf(o.id); return o.id !== c.id && x && released(x); }).sort(function (a, b) { return near(a) - near(b) || (near(a) ? 0 : far(a) - far(b)) || Math.abs(a.year - c.year) - Math.abs(b.year - c.year) || (level(a) !== level(c)) - (level(b) !== level(c)) || b.year - a.year; });
+  };
+  var suggest = function (c) { var f = copyList(c)[0]; return f && series(f) === series(c) ? f : null; }; /* no match in the series: no card */
+  var whyNear = function (f, c) { var n = Math.abs(f.year - c.year), w = ['', 'one', 'two', 'three', 'four', 'five'][n] || n; return n ? 'Same series, ' + w + ' model year' + (n > 1 ? 's' : '') + (f.year < c.year ? ' earlier.' : ' later.') : 'Same series and model year.'; };
+  /* parts to check when lines are used on bike c: obsolete without a substitute, or not for every size of this bike */
+  var toCheck = function (lines, subs, c) {
+    return lines.map(function (l) {
+      var pp = S.PM[l[1]] || {}, miss = l[5] && l[5].length ? (c.sizes || []).filter(function (z) { return l[5].indexOf(z) < 0; }) : [];
+      if (pp.status === 'Obsolete' && !((subs || {})[l[1]] || []).some(function (x) { return x[0]; })) return { code: l[1], g: l[0], name: pp.name, t: 'Obsolete.' + (pp.sub ? ' Parts suggests ' + pp.sub[0] + '.' : '') };
+      if (miss.length) return { code: l[1], g: l[0], name: pp.name, t: 'Fits sizes ' + l[5].join(', ') + ' only. This bike also comes in ' + miss.join(', ') + '.' };
+      return null;
+    }).filter(Boolean);
+  };
+  /* what is still open in a copied draft */
+  var openChecks = function (v) { return v && v.from ? toCheck(v.lines, v.subs, catOf(cur.m) || {}).filter(function (k) { return v.from.codes.indexOf(k.code) > -1 && v.from.done.indexOf(k.code) < 0; }) : []; };
+  var aiCard = function (c) {
+    var f = suggest(c); if (!f) return '';
+    var rv = released(bomOf(f.id)), ck = toCheck(rv.lines, rv.subs, c), on = cur.from && cur.from.m === c.id && cur.from.id === f.id, n = rv.lines.length;
+    return '<section class="ai-sug" aria-label="Suggested BOM to copy"><div class="ai-sug-h">' + AI_IMG + '<b>Suggested BOM to copy</b><span class="tg">AI · check before deciding</span></div>' +
+      '<div class="ai-sug-b"><p><b>' + esc(f.name) + ' · Rev ' + rv.r + '</b><br>' + whyNear(f, c) + (level(f) !== level(c) ? ' Different level, so parts may differ.' : '') + ' ' + n + ' parts' + (ck.length ? ', ' + ck.length + ' to check:' : '.') + '</p>' +
+      (ck.length ? '<ul>' + ck.map(function (k) { return '<li><b>' + esc(k.name) + '</b><span>' + esc(k.t) + '</span></li>'; }).join('') + '</ul>' : '') +
+      '<p class="ai-sug-s">Sources: <button type="button" class="sp-link" data-m="' + f.id + '">Service BOM Rev ' + rv.r + '</button> · ' + (ck[0] ? '<a class="sp-link" href="parts.html#' + ck[0].code + '">Parts</a>' : 'Parts') + ' · Product master</p></div>' +
+      '<div class="ai-sug-f">' + (on ? '<span class="ai-sug-on"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg>Selected</span>' : '<button type="button" class="sp-btn" data-act="usesug" data-id="' + f.id + '">Use this</button>') + '</div></section>';
+  };
   /* BRD BOM 05 effective date: same ranges as the Documents Effective filter (no custom range here). Counts the released revision's effective date. */
   var EFF_R = [[0, 'All dates'], [30, 'Last 30 days'], [90, 'Last 90 days'], [365, 'Last year']];
   var effMatch = function (x, d) { if (!d) return true; var rl = x.revs.filter(function (v) { return v.st === 'Released'; })[0]; return !!rl && (new Date(TODAY) - new Date(rl.at)) / 864e5 <= d; };
@@ -1398,7 +1469,7 @@ td.num .bm-was{white-space:nowrap}
      URL: bom.html is the list; bom.html#defy (also ?rev=C and ?hl=) is the detail page. */
   var LK = 'bm-list-v1';
   try { history.scrollRestoration = 'manual'; } catch (e) {}
-  try { var ls0 = JSON.parse(sessionStorage.getItem(LK) || 'null'); if (ls0) { cur.q = ls0.q || ''; cur.st = ['all', 'review', 'draft', 'released'].indexOf(ls0.st) > -1 ? ls0.st : 'all' /* 2026-12-17 status filter back, in the tree header */; cur.eff = ls0.eff || 0; cur.open = ls0.open || {}; cur.need = !!ls0.need; } } catch (e) {}
+  try { var ls0 = JSON.parse(sessionStorage.getItem(LK) || 'null'); if (ls0) { cur.q = ls0.q || ''; cur.st = ['all', 'review', 'draft', 'released', 'none'].indexOf(ls0.st) > -1 ? ls0.st : 'all' /* 2026-12-17 status filter back, in the tree header */; cur.eff = ls0.eff || 0; cur.open = ls0.open || {}; cur.need = !!ls0.need; } } catch (e) {}
   var saveList = function () { try { sessionStorage.setItem(LK, JSON.stringify({ q: cur.q, st: cur.st, eff: cur.eff, open: cur.open, need: !!cur.need })); } catch (e) {} };
   var asQ = function () { var a = (location.search.match(/[?&]as=([a-z]+)/) || [])[1]; return a ? '?as=' + a : ''; };
   /* keep the address in step with the page; a model change inside the detail page replaces, opening one from the list pushes */
@@ -1423,7 +1494,7 @@ td.num .bm-was{white-space:nowrap}
   });
   /* 2026-12-08 BRD BOM 05: filter the model list by revision status. 'all' = every model (an empty value would be read as a placeholder by the dropdown). */
   var openRev = function (x) { return x.revs.filter(function (y) { return y.st !== 'Released' && y.st !== 'Superseded'; })[0]; };
-  var ST_F = [['all', 'All statuses'], ['review', 'In review'], ['draft', 'Draft or returned'], ['released', 'Released only']];
+  var ST_F = [['all', 'All statuses'], ['review', 'In review'], ['draft', 'Draft or returned'], ['released', 'Released only'], ['none', 'No Service BOM yet']]; /* 2026-12-18 models still waiting for a Service BOM */
   var stMatch = function (x) { var o = openRev(x); return cur.st === 'all' || (cur.st === 'review' ? o && o.st === 'In review' : cur.st === 'draft' ? o && (o.st === 'Draft' || o.st === 'Returned') : !o); };
   var model = function () { return MODELS.filter(function (m) { return m.id === cur.m; })[0]; };
   var released = function (m) { return m.revs.filter(function (v) { return v.st === 'Released'; })[0]; };
@@ -1503,7 +1574,7 @@ td.num .bm-was{white-space:nowrap}
     var groups = []; rows.forEach(function (o) { if (groups.indexOf(o.l[0]) < 0) groups.push(o.l[0]); });
     if (ed) GROUPS.forEach(function (g) { if (groups.indexOf(g) < 0) groups.push(g); });
     var at = ed ? cur.edit.at : null, forced = !!(pq || chg);
-    var dot = '<i class="bm-dot" role="img" aria-label="Contains changes"></i>';
+    var dot = '<i class="bm-dot" role="img" aria-label="Contains changes"></i>', cks = mode === 'view' ? [] : openChecks(v);
     /* 2026-12-17 the typed part-number row (addRow) is gone: Add part / Add component open the part picker (pk) */
     var tg = function (key, open, label) { return '<button type="button" class="bm-tg" data-tg="' + esc(key) + '" aria-expanded="' + open + '" aria-label="' + (open ? 'Collapse ' : 'Expand ') + esc(label) + '">' + CHEV + '</button>'; };
     function row(o, lv) {
@@ -1516,9 +1587,11 @@ td.num .bm-was{white-space:nowrap}
         (l[1] === HUB ? '<button type="button" class="sp-tag line bm-shr" data-act="note" data-note-k="shared" aria-expanded="' + (cur.note === 'shared') + '">Shared · used in 12 BOMs</button><button type="button" class="sp-link" data-act="note" data-note-k="exp" aria-expanded="' + (cur.note === 'exp') + '">Exploded view</button>' : '') +
         (ed ? '<button type="button" class="sp-link" data-act="addat" data-at="' + esc(key) + '">Add component</button>' : '') + '</div>' : '';
       var chgTag = o.k === 'chg' && o.qty == null ? '<div class="bm-chg"><span class="sp-tag line">' + (o.sub && o.note != null ? 'Substitute and note changed' : o.sub ? 'Substitute changed' : 'Note changed') + '</span></div>' : '';
+      var ck = cks.filter(function (k) { return k.code === l[1]; })[0];
+      var ckH = ck ? '<div class="bm-ck">' + AI_IMG + '<span><b>Check this part.</b> ' + esc(ck.t) + (ed ? ' <button type="button" class="sp-link" data-act="ckdone" data-code="' + esc(l[1]) + '">Mark as checked</button>' : '') + '</span></div>' : '';
       stats.shown++;
       var h = '<tr class="bm-l' + lv + ' ' + (o.k || '') + (err ? ' err' : '') + '">' +
-        '<td><div class="bm-node" style="--lv:' + lv + '">' + (asm ? tg(key, !!open, p ? p.name : l[1]) : '<span class="bm-tgs"></span>') + S.partCell(l[1]) + (cdot ? dot : '') + '</div>' + meta + chgTag + '</td>' +
+        '<td><div class="bm-node" style="--lv:' + lv + '">' + (asm ? tg(key, !!open, p ? p.name : l[1]) : '<span class="bm-tgs"></span>') + S.partCell(l[1]) + (cdot ? dot : '') + '</div>' + meta + chgTag + ckH + '</td>' +
         '<td class="num">' + (ed ? '<input class="sp-in sp-qty' + (err ? ' bad' : '') + '" type="text" inputmode="numeric" value="' + l[2] + '" data-qty="' + i + '" aria-label="Quantity for ' + esc(l[1]) + '"><div class="sp-err">' + esc(err) + '</div>' : l[2] + ' ' + esc(p ? p.unit : 'pcs') + (o.qty != null ? '<div class="bm-was">Was: ' + o.qty + '</div>' : '')) + '</td>' +
         '<td>' + (p && p.status === 'Obsolete' ? '<span class="sp-tag bad">Obsolete</span>' : '<span class="sp-tag line">Active</span>') + '</td>' +
         '<td>' + (ed ? subEdit(l, i, p) : '<div class="bm-sub">' + (subView(l, p, o, subs) || '<span>—</span>') + '</div>') + '</td>' +
@@ -1554,8 +1627,6 @@ td.num .bm-was{white-space:nowrap}
       else if (!draft) h = '<button type="button" class="sp-btn pri" data-act="new">Start a new revision</button>';
       /* 2026-12-17 Open Revision X button removed: the Revisions line links the open revision */
     } else if (r === 'approver' && v.st === 'In review') h = '<button type="button" class="sp-btn" data-act="return">Return</button><button type="button" class="sp-btn pri" data-act="approve">Approve and release</button>';
-    /* BRD BOM 01: the first BOM of a model. Secondary, left of the model's own button. */
-    /* 2026-12-15 New BOM lives on the list page only */
     document.getElementById('spActs').innerHTML = h;
   }
 
@@ -1575,7 +1646,7 @@ td.num .bm-was{white-space:nowrap}
     var leaf = function (c) {
       var x = bomOf(c.id), rl = x && released(x), o = x && openRev(x);
       var st = rl ? 'Rev ' + rl.r + ' · Released' : x ? 'No released revision' : 'No Service BOM yet';
-      var nd = TREE_NEED(c), dot = nd && window.SP_WORK && !window.SP_WORK.isRead('BOM-' + c.id + '-' + nd.r);
+      var nd = TREE_NEED(c), dot = isNew(c.id) || nd && window.SP_WORK && !window.SP_WORK.isRead('BOM-' + c.id + '-' + nd.r);
       return '<button type="button" class="bt-leaf" style="--l:4"' + (split() && c.id === cur.m ? ' aria-current="true"' : '') + ' data-m="' + c.id + '"><span class="bt-th">' + (c.img ? '<img src="' + c.img + '" alt="">' : BIKE) + (dot ? '<i class="dc-dot" role="img" aria-label="New"></i>' : '') + '</span><span class="bt-c"><b>' + esc(c.name) + '</b><span>' + c.frame + ' · ' + c.sizes.join(' / ') + '</span></span><span class="bt-r">' + st + (o ? '<span class="sp-tag ' + TAG[o.st] + '">Rev ' + o.r + ' ' + esc(o.st.toLowerCase()) + '</span>' : '') + '</span></button>';
     };
     return '<div class="bt">' + uniq(list.map(function (c) { return c.year; })).sort(function (a, b) { return b - a; }).map(function (y) {
@@ -1662,42 +1733,49 @@ td.num .bm-was{white-space:nowrap}
      The menu opens on top of the page (popover). Rollback: scratchpad/bak-1208f/bom.html.before-1217b ===== */
   var I_FL = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3.5M11.5 8H21"></path><circle cx="9" cy="8" r="2.5"></circle><path d="M3 16h9.5M17.5 16H21"></path><circle cx="15" cy="16" r="2.5"></circle></svg>';
   var I_X = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
-  var stM = null, stIsOpen = function () { return !!(stM && stM.matches(':popover-open')); };
-  var stCount = function (k) { return CATALOG.filter(function (c) { if (k === 'all') return true; var x = bomOf(c.id); if (!x) return false; var s0 = cur.st; cur.st = k; var ok = stMatch(x); cur.st = s0; return ok; }).length; };
+  /* 2026-12-21 One-choice filter menu with circles, shared by Status and the calendar (Candace 「單選形式有兩種，可以統一嗎」).
+     Site rule: filter menus use circles for one choice and checkboxes for several; field dropdowns keep the light blue row with a check.
+     o: menu (id), btn (id), name, label, head (grey first line), opts, get, set, count, right (line up with the button's right edge). */
+  function oneMenu(o) {
+    var el = null, M = {}, btn = function () { return document.getElementById(o.btn); };
+    M.isOpen = function () { return !!(el && el.matches(':popover-open')); };
+    var draw = function () { el.innerHTML = (o.head ? '<li class="bm-mh" aria-hidden="true">' + o.head + '</li>' : '') + o.opts.map(function (x, i) { return '<li><label class="ph-opt"><input type="radio" name="' + o.name + '" value="' + x[0] + '"' + (o.get() === x[0] ? ' checked' : '') + '><span>' + x[1] + '</span><i>' + o.count(x[0]) + '</i></label></li>' + (i === 0 ? '<li class="ph-sep" role="presentation"></li>' : ''); }).join(''); };
+    var place = function () {
+      if (!M.isOpen()) return; var b = btn(); if (!b) { M.close(); return; }
+      var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, w = Math.min(240, vw - 24);
+      el.style.width = w + 'px'; el.style.left = Math.max(12, Math.min(o.right ? r.right - w : r.left - 10, vw - 12 - w)) + 'px';
+      var h = el.offsetHeight, up = vh - r.bottom - 12 < h && r.top > vh - r.bottom; el.style.top = (up ? r.top - 6 - h : r.bottom + 6) + 'px';
+    };
+    M.close = function (focus) { if (!M.isOpen()) return; try { el.hidePopover(); } catch (x) {} var b = btn(); if (b) { b.setAttribute('aria-expanded', 'false'); if (focus) b.focus(); } }; /* no redraw here: it would swallow the click that closed the menu */
+    M.open = function () {
+      if (!el) {
+        el = document.createElement('ul'); el.className = 'ph-menu hf-menu'; el.id = o.menu; el.setAttribute('role', 'group'); el.setAttribute('aria-label', o.label); el.setAttribute('popover', 'manual'); document.body.appendChild(el);
+        /* arrows move the choice and the list follows; a click or Enter also closes the menu */
+        el.addEventListener('change', function (e) { o.set(e.target.value); render(); place(); }); /* counts do not depend on the choice, so the menu is not redrawn and focus stays put */
+        /* arrow keys also fire a click on radios, so only a real mouse or touch press closes the menu */
+        var ptr = 0; el.addEventListener('pointerdown', function () { ptr = Date.now(); });
+        el.addEventListener('click', function (e) { if (Date.now() - ptr < 1500 && e.target.tagName === 'INPUT') { ptr = 0; setTimeout(function () { M.close(true); }, 0); } });
+        el.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); M.close(true); } if (e.key === 'Tab') M.close(); });
+      }
+      draw(); try { el.showPopover(); } catch (x) {} var b0 = btn(); if (b0) b0.setAttribute('aria-expanded', 'true'); place(); requestAnimationFrame(place); /* place again once the page has settled */
+      setTimeout(function () { var f = el.querySelector('input:checked'); if (f) f.focus(); }, 0);
+    };
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#' + o.btn)) { if (M.isOpen()) M.close(true); else M.open(); } }, true);
+    document.addEventListener('mousedown', function (e) { if (M.isOpen() && !el.contains(e.target) && !(e.target.closest && e.target.closest('#' + o.btn))) M.close(); }, true);
+    window.addEventListener('scroll', function (e) { if (M.isOpen() && !el.contains(e.target)) place(); }, true);
+    window.addEventListener('resize', place);
+    return M;
+  }
+  var stCount = function (k) { return CATALOG.filter(function (c) { if (k === 'all') return true; if (k === 'none') return noBom(c.id); if (noBom(c.id)) return false; var x = bomOf(c.id); var s0 = cur.st; cur.st = k; var ok = stMatch(x); cur.st = s0; return ok; }).length; };
   var stHead = function () {
     var on = cur.st !== 'all', lab = on ? (ST_F.filter(function (o) { return o[0] === cur.st; })[0] || ['', 'Status'])[1] : 'Status';
-    return '<div class="bt-hd"><span>Model</span><div class="ph-dd"><button type="button" class="th-filter' + (on ? ' on' : '') + '" id="bmStF" aria-haspopup="true" aria-expanded="' + stIsOpen() + '" aria-controls="bmStM"><span>' + esc(lab) + '</span>' + I_FL + '</button>' +
+    return '<div class="bt-hd"><span>Model</span><div class="ph-dd"><button type="button" class="th-filter' + (on ? ' on' : '') + '" id="bmStF" aria-haspopup="true" aria-expanded="' + stMenu.isOpen() + '" aria-controls="bmStM"><span>' + esc(lab) + '</span>' + I_FL + '</button>' +
       '<button type="button" class="ph-x" id="bmStX" aria-label="Clear status filter"' + (on ? '' : ' hidden') + '>' + I_X + '</button></div></div>';
   };
-  var stDraw = function () { stM.innerHTML = ST_F.map(function (o, i) { return '<li><label class="ph-opt"><input type="radio" name="bmStR" value="' + o[0] + '"' + (cur.st === o[0] ? ' checked' : '') + '><span>' + o[1] + '</span><i>' + stCount(o[0]) + '</i></label></li>' + (i === 0 ? '<li class="ph-sep" role="presentation"></li>' : ''); }).join(''); };
-  var stPlace = function () {
-    if (!stIsOpen()) return; var b = document.getElementById('bmStF'); if (!b) { stClose(); return; }
-    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, w = Math.min(240, vw - 24);
-    stM.style.width = w + 'px'; stM.style.left = Math.max(12, Math.min(r.left - 10, vw - 12 - w)) + 'px';
-    var h = stM.offsetHeight, up = vh - r.bottom - 12 < h && r.top > vh - r.bottom; stM.style.top = (up ? r.top - 6 - h : r.bottom + 6) + 'px';
-  };
-  var stClose = function (focus) { if (!stIsOpen()) return; try { stM.hidePopover(); } catch (x) {} render(); if (focus) { var b = document.getElementById('bmStF'); if (b) b.focus(); } };
-  var stOpen = function () {
-    if (!stM) {
-      stM = document.createElement('ul'); stM.className = 'ph-menu hf-menu'; stM.id = 'bmStM'; stM.setAttribute('role', 'group'); stM.setAttribute('aria-label', 'Filter by status'); stM.setAttribute('popover', 'manual'); document.body.appendChild(stM);
-      /* arrows move the choice and the list follows; a click or Enter also closes the menu */
-      stM.addEventListener('change', function (e) { cur.st = e.target.value; render(); stPlace(); }); /* counts do not depend on the choice, so the menu is not redrawn and focus stays put */
-      /* arrow keys also fire a click on radios, so only a real mouse or touch press closes the menu */
-      var stPtr = 0; stM.addEventListener('pointerdown', function () { stPtr = Date.now(); });
-      stM.addEventListener('click', function (e) { if (Date.now() - stPtr < 1500 && e.target.tagName === 'INPUT') { stPtr = 0; setTimeout(function () { stClose(true); }, 0); } });
-      stM.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); stClose(true); } if (e.key === 'Tab') stClose(); });
-    }
-    stDraw(); try { stM.showPopover(); } catch (x) {} render(); stPlace(); requestAnimationFrame(stPlace); /* place again once the page has settled */
-    setTimeout(function () { var f = stM.querySelector('input:checked'); if (f) f.focus(); }, 0);
-  };
-  document.addEventListener('click', function (e) {
-    var t = e.target; if (!t.closest) return;
-    if (t.closest('#bmStF')) { if (stIsOpen()) stClose(true); else stOpen(); return; }
-    if (t.closest('#bmStX')) { cur.st = 'all'; render(); var b = document.getElementById('bmStF'); if (b) b.focus(); }
-  }, true);
-  document.addEventListener('mousedown', function (e) { if (stIsOpen() && !stM.contains(e.target) && !(e.target.closest && e.target.closest('#bmStF'))) stClose(); }, true);
-  window.addEventListener('scroll', function (e) { if (stIsOpen() && !stM.contains(e.target)) stPlace(); }, true);
-  window.addEventListener('resize', stPlace);
+  var stMenu = oneMenu({ menu: 'bmStM', btn: 'bmStF', name: 'bmStR', label: 'Filter by status', opts: ST_F, count: stCount, get: function () { return cur.st; }, set: function (v) { cur.st = v; if (v === 'none') cur.need = false; } });
+  var efMenu = oneMenu({ menu: 'bmEfM', btn: 'bmEf', name: 'bmEfR', label: 'Filter by effective date', head: 'Effective date', right: true, opts: EFF_R, get: function () { return cur.eff; }, set: function (v) { cur.eff = +v; },
+    count: function (d) { return CATALOG.filter(function (c) { var x = bomOf(c.id); return !d || (x && effMatch(x, d)); }).length; } });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#bmStX')) { cur.st = 'all'; render(); var b = document.getElementById('bmStF'); if (b) b.focus(); } }, true);
   /* ===== end status filter ===== */
   function render() {
     var root = document.getElementById('bm'), r = role(); if (split()) cur.view = 'detail';
@@ -1708,7 +1786,7 @@ td.num .bm-was{white-space:nowrap}
     var q = cur.q.toLowerCase();
     /* search: model, part number or name, and the component group (Rear wheel) */
     /* 2026-12-15 the list is the whole catalog; status and date filters keep only models whose BOM matches. Search also finds brand, year and frame number. */
-    var fMatch = function (c, st, eff) { var x = bomOf(c.id); return (st === 'all' || (x && (function () { var k = cur.st; cur.st = st; var r = stMatch(x); cur.st = k; return r; })())) && (!eff || (x && effMatch(x, eff))); };
+    var fMatch = function (c, st, eff) { var x = noBom(c.id) ? null : bomOf(c.id); return (st === 'all' || (st === 'none' ? !x : x && (function () { var k = cur.st; cur.st = st; var r = stMatch(x); cur.st = k; return r; })())) && (!eff || (x && effMatch(x, eff))); };
     /* 2026-12-15 work waiting for this role, like Documents (Candace 「要，交給原型」): Approver = In review, BOM owner = Returned.
        Needs your review / Returned to you keeps only those models; a blue dot marks each until it is opened (SP_WORK, shared with the bell). */
     var W = window.SP_WORK, wkey = function (x, o) { return 'BOM-' + x.id + '-' + o.r; };
@@ -1718,20 +1796,22 @@ td.num .bm-was{white-space:nowrap}
     var m = model(), v = m ? cur.edit || rev() : null, base = m ? released(m) : null, cm = catOf(cur.m) || {};
     var filt = !!(q || cur.st !== 'all' || cur.eff || cur.need);
     var needTx = r === 'approver' ? ' need' + (list.length === 1 ? 's' : '') + ' your review' : ' returned to you';
-    var TR = TR_ACT = needN ? '<button type="button" class="sp-nb bm-nb" data-act="need" aria-pressed="' + !!cur.need + '">' + (r === 'approver' ? 'Needs your review' : 'Returned to you') + '<i aria-label="' + needN + '">' + needN + '</i></button>' : '';
+    /* 2026-12-21 Candace: how many models still have no Service BOM, next to Returned to you. Same filter as Status → No Service BOM yet. Grey count: a list to work through, nobody is waiting. */
+    var noN = r === 'bom' && !cur.edit ? freeModels().length : 0;
+    var TR = TR_ACT = (noN ? '<button type="button" class="sp-nb bm-nb bm-nob" data-act="nobom" aria-pressed="' + (cur.st === 'none') + '">No Service BOM yet<i aria-label="' + noN + ' models">' + noN + '</i></button>' : '') + (needN ? '<button type="button" class="sp-nb bm-nb" data-act="need" aria-pressed="' + !!cur.need + '">' + (r === 'approver' ? 'Needs your review' : 'Returned to you') + '<i aria-label="' + needN + '">' + needN + '</i></button>' : '');
     var side = '<section class="sp-card bm-list" aria-label="Models"><div class="bm-tools"><div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input class="field" id="bmQ" type="search" aria-label="Search models, parts or components" placeholder="Model, part or component" value="' + esc(cur.q) + '">' +
       /* 2026-12-17 Candace: 「All models 拿掉，Effective date 放進 search bar，右邊一個日曆 button」. Same dropdown menu, the button is a calendar icon; blue when a date range is on. */
-      '<select class="sp-in bm-efi' + (cur.eff ? ' on' : '') + '" id="bmEf" aria-label="Effective date">' + EFF_R.map(function (o) { var n = CATALOG.filter(function (c) { return fMatch(c, 'all', o[0]); }).length; return '<option value="' + o[0] + '"' + (o[0] === cur.eff ? ' selected' : '') + '>' + (o[0] ? 'Effective in the ' + o[1].toLowerCase() : 'Effective on any date') + ' (' + n + ')</option>'; }).join('') + '</select></div></div>' +
+      '<button type="button" class="bm-efi' + (cur.eff ? ' on' : '') + '" id="bmEf" aria-haspopup="true" aria-expanded="' + efMenu.isOpen() + '" aria-controls="bmEfM" aria-label="Effective date: ' + EFF_R.filter(function (o) { return o[0] === cur.eff; })[0][1].toLowerCase() + '"></button></div></div>' +
       (filt && list.length ? '<p class="bm-res" aria-live="polite">' + list.length + (cur.need && !q && cur.st === 'all' && !cur.eff ? needTx : ' model' + (list.length > 1 ? 's' : '') + ' match' + (list.length > 1 ? '' : 'es') + (q ? ' “' + esc(cur.q) + '”' : '')) + ' · <button type="button" class="sp-link" data-act="clearf">Clear</button></p>' : '') +
       stHead() + /* 2026-12-17 tree header with the Status filter */
       (list.length ? (TREE_NEED = needOf, tree(list, filt)) : '<div class="sp-none">No model matches. <button type="button" class="sp-link" data-act="clearf">Clear search and filters</button></div>') + '</section>';
-    var NEWB = '<button type="button" class="sp-btn" data-act="newbom"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New BOM</button>';
+    /* 2026-12-18 New BOM button removed: a model without a Service BOM starts it from its own page */
     var h1 = document.querySelector('.sp-ptitle h1');
     saveList(); syncUrl();
     if (cur.view !== 'detail') {
       root.innerHTML = side;
       h1.className = ''; h1.innerHTML = 'Service BOM<span class="sp-tn" aria-label="' + CATALOG.length + ' models">' + CATALOG.length + '</span>';
-      document.getElementById('spActs').innerHTML = r === 'bom' && freeModels().length ? NEWB : '';
+      document.getElementById('spActs').innerHTML = '';
       if (cur.listY != null) { var ly = cur.listY; cur.listY = null; window.scrollTo(0, ly); requestAnimationFrame(function () { window.scrollTo(0, ly); }); }
       return;
     }
@@ -1741,10 +1821,11 @@ td.num .bm-was{white-space:nowrap}
     /* phone detail page: back arrow and the model name, like the claim page */
     else h1.className = 'bm-dt', h1.innerHTML = '<a class="bm-back" href="bom.html" data-act="back" aria-label="Back to Service BOM"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg></a><span>' + esc(cm.name || '') + '</span>';
     if (!m) {
+      if (r === 'bom' && isNew(cm.id)) { W.read(newKey(cm.id)); var nd0 = root.querySelector('[data-m="' + cm.id + '"] .dc-dot'); if (nd0) nd0.remove(); side = side.replace(/(data-m="([^"]+)"(?:(?!<\/button>).)*?)<i class="dc-dot"[^>]*><\/i>/g, function (x, a, id) { return id === cm.id ? a : x; }); }
       var mainE = '<section class="sp-card" aria-label="' + esc(cm.name || '') + '"><div class="sp-head"><div class="sp-hm">' + NM + '<div class="sp-meta"><span>' + esc(cm.brand + ' · ' + cm.group) + '</span><span>' + esc(cm.frame) + ' · ' + esc((cm.sizes || []).join(' / ')) + '</span></div></div></div>' +
-        '<div class="bm-empty"><p>This model has no Service BOM yet.' + (r === 'bom' ? '' : ' The BOM owner starts it.') + '</p>' + (r === 'bom' ? '<button type="button" class="sp-btn pri" data-act="newbom">Start the Service BOM</button>' : '') + '</div></section>';
+        '<div class="bm-empty"><p>This model has no Service BOM yet.' + (r === 'bom' ? '' : ' The BOM owner starts it.') + '</p>' + (r === 'bom' ? /* 2026-12-18 Candace 「照建議」: the BOM starts on the model itself (New BOM button and dialog removed). Copying is optional. */ aiCard(cm) + '<div class="bm-start"><div class="sp-f"><label for="bmFrom">Copy parts from</label><select class="sp-in" id="bmFrom"><option value="none">Don\'t copy</option>' + copyList(cm).map(function (c) { return '<option value="' + c.id + '"' + (cur.from && cur.from.m === cm.id && cur.from.id === c.id ? ' selected' : '') + '>' + esc(c.name) + ' · Rev ' + released(bomOf(c.id)).r + '</option>'; }).join('') + '</select></div><button type="button" class="sp-btn pri" data-act="startbom">Start the Service BOM</button></div>' : '') + '</div></section>';
       root.innerHTML = wrap(mainE);
-      document.getElementById('spActs').innerHTML = SPL && r === 'bom' && freeModels().length ? NEWB : '';
+      document.getElementById('spActs').innerHTML = '';
       return;
     }
     var mode = cur.edit ? 'edit' : (v.st === 'In review' || v.st === 'Draft' || v.st === 'Returned') ? 'diff' : 'view';
@@ -1759,8 +1840,11 @@ td.num .bm-was{white-space:nowrap}
     if (v.st === 'Superseded' && base) bars += '<div class="sp-bar">' + ICON.info + '<span>Revision ' + v.r + ' was replaced by Revision ' + base.r + '. Claims that locked Revision ' + v.r + ' still show it.</span></div>';
     if (v.st === 'Returned' && !cur.edit) bars += '<div class="sp-bar bad">' + ICON.info + '<span>Returned by ' + esc(v.rv || 'Gábor Tóth') + ': ' + esc(v.returned) + '</span></div>';
     if (v.st === 'In review') bars += '<div class="sp-bar info">' + ICON.info + '<span>' + (!base ? (role() === 'approver' ? 'Waiting for your review. This is the first revision of this BOM.' : 'Waiting for the reviewer. This is the first revision of this BOM.') : role() === 'approver' ? 'Waiting for your review. Check the highlighted lines against Revision ' + base.r + '.' : 'Waiting for the reviewer. The released Revision ' + base.r + ' stays in use until this one is approved.') + '</span></div>';
+    /* 2026-12-21 a copied first revision says where it came from and what is still to check; the approver sees it too */
+    var ckN = mode === 'view' ? [] : openChecks(v), ckB = mode !== 'view' && v.from ? '<div class="sp-bar bm-ckb">' + AI_IMG + '<span>Copied from ' + esc(v.from.n) + ' · Rev ' + v.from.r + '. ' + (ckN.length ? ckN.length + ' part' + (ckN.length > 1 ? 's' : '') + (cur.edit ? ' to check. <button type="button" class="sp-link" data-act="cknext">Go to the first one</button>' : ' not checked yet.') : v.from.flag ? 'All flagged parts checked.' : 'No parts flagged.') + '</span></div>' : '';
     var noR = 'Revision ' + v.r + ' has an obsolete part with no alternative.';
-    if (mode === 'diff' && noRepl(v)) bars += '<div class="sp-bar warn">' + ICON.info + '<span>' + noR + '</span></div>';
+    bars += ckB;
+    if (mode === 'diff' && noRepl(v) && !ckN.length) bars += '<div class="sp-bar warn">' + ICON.info + '<span>' + noR + '</span></div>';
     if (mode === 'view' && v.lines.some(function (l) { return (S.PM[l[1]] || {}).status === 'Obsolete'; })) bars += '<div class="sp-bar warn">' + ICON.info + '<span>One part in this revision is obsolete. Send its alternative only if the note fits the bike.</span></div>';
     var diffKey = mode !== 'view' && base ? '<div class="bm-diffkey"><span><i style="background:var(--ok-bg-soft);box-shadow:inset 0 0 0 1px var(--ok-line)"></i>Added</span><span><i style="background:var(--warn-bg);box-shadow:inset 0 0 0 1px var(--warn-line)"></i>Changed</span><span><i style="background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-line)"></i>Removed</span>' + (mode === 'diff' ? '<span>Grey text shows what Revision ' + base.r + ' had.</span>' : '') + '</div>' : '';
     /* S2: the size of the change, under the reason */
@@ -1795,7 +1879,7 @@ td.num .bm-was{white-space:nowrap}
       '<div class="sp-head">' + (m.img ? '<img src="' + m.img + '" alt="">' : '') + '<div class="sp-hm">' + NM + '<div class="sp-meta"><span>' + esc(m.group) + '</span><span>Owner <b>' + esc(m.owner) + '</b></span></div></div></div>' +
       revBox + /* 2026-12-17 Candace: 「這一區也想收起來，放在 Revisions」 Changed / Reviewed / Effective from open with the list */
       (bars ? '<div class="sp-sec">' + bars + '</div>' : '') +
-      (cur.edit ? '<div class="sp-sec" id="bmObs"' + (noRepl(v) ? '' : ' hidden') + '><div class="sp-bar warn">' + ICON.info + '<span>' + noR + ' You can still send it for review.</span></div></div>' : '') +
+      (cur.edit ? '<div class="sp-sec" id="bmObs"' + (noRepl(v) && !ckN.length ? '' : ' hidden') + '><div class="sp-bar warn">' + ICON.info + '<span>' + noR + ' You can still send it for review.</span></div></div>' : '') +
       (wcIn ? '' : '<div class="sp-sec"><h3>What changed' + (cur.edit ? ' <i class="bm-req" aria-hidden="true">*</i>' : '') + '</h3>' + (cur.edit ? '<div class="sp-f"><textarea class="sp-in" id="bmReason" aria-required="true" aria-label="What changed" placeholder="What changed and why">' + esc(v.reason || '') + '</textarea><div class="sp-err" id="bmReasonE"></div></div>' : '<p style="margin:0">' + esc(v.reason) + '</p>') + '</div>') +
       (mode !== 'view' && base ? '<div class="sp-sec"><h3>Compared with Revision ' + base.r + '</h3>' + sum + diffKey + '</div>' : '') +
       ptb +
@@ -1805,22 +1889,29 @@ td.num .bm-was{white-space:nowrap}
       '</section>';
     root.innerHTML = wrap(main);
     acts(v);
-    if (SPL && r === 'bom' && freeModels().length) document.getElementById('spActs').insertAdjacentHTML('afterbegin', NEWB); /* New BOM stays first in the title row, as before the two pages */
   }
 
-  var snapOf = function (ed) { return JSON.stringify([ed.lines, ed.reason || '', ed.subs || {}]); };
+  /* next part to check: open its group, bring it into view and focus its button; when none is left, the line at the top says so */
+  function ckFocus(scroll) {
+    var k = openChecks(cur.edit)[0]; if (!k) return;
+    if (cur.ex['g:' + k.g] === false) { cur.ex['g:' + k.g] = true; render(); }
+    var b = document.querySelector('[data-act="ckdone"][data-code="' + k.code + '"]'); if (!b) return;
+    b.focus({ preventScroll: true }); var r = b.getBoundingClientRect(); if (scroll || r.top < 80 || r.bottom > innerHeight - 20) b.closest('tr').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  var snapOf = function (ed) { return JSON.stringify([ed.lines, ed.reason || '', ed.subs || {}, (ed.from || {}).done || []]); };
   /* A new revision counts as changed as soon as it exists only in the editor: leaving it would lose it. */
   var dirty = function () { return !!cur.edit && (cur.edit.isNew || snapOf(cur.edit) !== cur.edit.snap); };
   function leaveEdit(then) {
     if (!dirty()) { cur.edit = null; then(); return; }
     S.dialog({ title: 'Discard changes to Revision ' + cur.edit.r + '?', ok: 'Discard changes', danger: true, body: '<p style="margin:0">' + (cur.edit.isNew ? 'This revision has not been saved yet.' : 'Your changes since the last save are lost.') + ' This can\'t be undone.</p>', onOk: function () { cur.edit = null; then(); } });
   }
-  function startEdit(base, isNew) {
+  function startEdit(base, isNew, from) {
     var m = model();
     if (isNew) {
       var next = m.revs.length ? String.fromCharCode(Math.max.apply(null, m.revs.map(function (x) { return x.r.charCodeAt(0); })) + 1) : 'A';
       cur.edit = { r: next, st: 'Draft', lines: clone(base.lines), by: m.owner, at: TODAY, reason: '', subs: JSON.parse(JSON.stringify(base.subs || {})), isNew: true };
-    } else cur.edit = { r: base.r, st: 'Draft', lines: clone(base.lines), by: base.by, at: TODAY, reason: base.reason, subs: JSON.parse(JSON.stringify(base.subs || {})), src: base };
+      if (from) { cur.edit.from = from; cur.edit.reason = 'First service release. Copied from ' + from.n + ' · Rev ' + from.r + '.'; }
+    } else cur.edit = { r: base.r, st: 'Draft', lines: clone(base.lines), by: base.by, at: TODAY, reason: base.reason, subs: JSON.parse(JSON.stringify(base.subs || {})), src: base, from: base.from ? JSON.parse(JSON.stringify(base.from)) : null };
     cur.edit.snap = snapOf(cur.edit);
     render();
   }
@@ -1837,7 +1928,11 @@ td.num .bm-was{white-space:nowrap}
     var act = a.getAttribute('data-act'), m = model(), v = m ? rev() : null;
     if (act === 'clearf') { cur.q = ''; cur.st = 'all'; cur.eff = 0; cur.need = false; render(); return; }
     if (act === 'revall') { cur.revAll = cur.m; render(); return; }
-    if (act === 'need') { cur.need = !cur.need; render(); var nb3 = document.querySelector('[data-act="need"]'); if (nb3) nb3.focus({ focusVisible: false }); return; }
+    if (act === 'need') { cur.need = !cur.need; if (cur.need && cur.st === 'none') cur.st = 'all'; render(); var nb3 = document.querySelector('[data-act="need"]'); if (nb3) nb3.focus({ focusVisible: false }); return; }
+    if (act === 'nobom') { var nb0 = cur.st === 'none'; cur.st = nb0 ? 'all' : 'none'; if (!nb0) { cur.need = false; cur.q = ''; cur.eff = 0; } render(); var nb4 = document.querySelector('[data-act="nobom"]'); if (nb4) nb4.focus({ focusVisible: false }); return; }
+    if (act === 'usesug') { cur.from = { m: cur.m, id: a.getAttribute('data-id') }; render(); var go0 = document.querySelector('[data-act="startbom"]'); if (go0) go0.focus({ focusVisible: false }); return; }
+    if (act === 'ckdone' && cur.edit) { cur.edit.from.done.push(a.getAttribute('data-code')); render(); ckFocus(); return; }
+    if (act === 'cknext') { ckFocus(true); return; }
     var sbl = function (c) { cur.edit.subs = cur.edit.subs || {}; return cur.edit.subs[c] = cur.edit.subs[c] || []; };
     if (act === 'addsub' && cur.edit) { var ac = a.getAttribute('data-code'), al = sbl(ac); if (al.length < SUBMAX) al.push(['', '', 'Alternative']); render(); var sf = document.querySelector('[data-sub="' + ac + '|' + (al.length - 1) + '"]'); if (sf) sf.focus(); return; }
     if (act === 'rmsub' && cur.edit) { var rc = a.getAttribute('data-code'), rl = sbl(rc); rl.splice(+a.getAttribute('data-k'), 1); if (!rl.length) delete cur.edit.subs[rc]; render(); var ab = document.querySelector('[data-act="addsub"][data-code="' + rc + '"]'); if (ab) ab.focus(); return; }
@@ -1847,23 +1942,11 @@ td.num .bm-was{white-space:nowrap}
     if (act === 'note') { var nk = a.getAttribute('data-note-k'); cur.note = cur.note === nk ? null : nk; render(); var nb2 = document.querySelector('[data-note-k="' + nk + '"]'); if (nb2) nb2.focus(); return; }
     if (act === 'allsz') { cur.size = ''; cur.sizeFrom = ''; render(); var zs = document.getElementById('bmSz'); if (zs) zs.focus(); return; }
     if (act === 'pclear') { cur.pq = ''; cur.chgOnly = false; cur.size = ''; cur.sizeFrom = ''; render(); return; }
-    if (act === 'newbom') {
-      var fm0 = freeModels();
-      S.dialog({ title: 'New BOM', ok: 'Create draft', body:
-        '<div class="sp-f"><label for="bmNm">Model <i>*</i></label><select class="sp-in" id="bmNm"><option value="">Select a model</option>' + fm0.map(function (n) { return '<option value="' + n.id + '"' + (n.id === cur.m ? ' selected' : '') + '>' + esc(n.name) + '</option>'; }).join('') + '</select><div class="sp-err"></div></div>' +
-        '<div class="sp-f"><label for="bmFrom">Start from</label><select class="sp-in" id="bmFrom"><option value="">An empty BOM</option>' + MODELS.filter(function (x) { return released(x); }).map(function (x) { return '<option value="' + x.id + '">Parts of ' + esc(x.name) + ' · Revision ' + released(x).r + '</option>'; }).join('') + '</select></div>',
-        onOk: function (d) {
-          if (!S.need(d, '#bmNm', 'Select a model.')) return false;
-          var nid = d.querySelector('#bmNm').value, src = d.querySelector('#bmFrom').value, nm = fm0.filter(function (n) { return n.id === nid; })[0];
-          var srcM = MODELS.filter(function (x) { return x.id === src; })[0];
-          leaveEdit(function () {
-            MODELS.push({ id: nm.id, name: nm.name, group: nm.group, img: nm.img || '', owner: 'Dániel Horváth', revs: [] });
-            if (cur.view !== 'detail') { cur.listY = window.scrollY; try { history.pushState({ bm: 1, fromList: 1 }, '', location.pathname + asQ() + '#' + nm.id); } catch (e) {} }
-            cur.view = 'detail'; cur.m = nm.id; cur.r = null;
-            startEdit(srcM ? released(srcM) : { lines: [], subs: {} }, true);
-          });
-        } });
-      return;
+    if (act === 'startbom') {
+      var cm0 = catOf(cur.m), sel0 = document.getElementById('bmFrom'), srcM = MODELS.filter(function (x) { return sel0 && x.id === sel0.value; })[0];
+      MODELS.push({ id: cm0.id, name: cm0.name, group: cm0.group, img: cm0.img || '', owner: 'Dániel Horváth', revs: [] });
+      var srcR = srcM && released(srcM);
+      cur.r = null; startEdit(srcR || { lines: [], subs: {} }, true, srcR ? { id: srcM.id, n: srcM.name, r: srcR.r, codes: srcR.lines.map(function (l) { return l[1]; }), done: [], flag: toCheck(srcR.lines, srcR.subs, cm0).length } : null); return;
     }
     if (act === 'open') { cur.r = a.getAttribute('data-r'); render(); }
     if (act === 'new') startEdit(released(m), true);
@@ -1871,8 +1954,8 @@ td.num .bm-was{white-space:nowrap}
     if (act === 'cancel') leaveEdit(render);
     if (act === 'save') {
       var ed0 = cur.edit; ed0.reason = document.getElementById('bmReason').value.trim(); cur.edit = null;
-      if (ed0.src) { ed0.src.lines = ed0.lines; ed0.src.reason = ed0.reason; ed0.src.subs = ed0.subs; ed0.src.at = TODAY; cur.r = ed0.src.r; }
-      else { m.revs.unshift({ r: ed0.r, st: 'Draft', lines: ed0.lines, by: ed0.by, at: TODAY, reason: ed0.reason, subs: ed0.subs }); cur.r = ed0.r; }
+      if (ed0.src) { ed0.src.lines = ed0.lines; ed0.src.reason = ed0.reason; ed0.src.subs = ed0.subs; if (ed0.from) ed0.src.from = ed0.from; ed0.src.at = TODAY; cur.r = ed0.src.r; }
+      else { m.revs.unshift({ r: ed0.r, st: 'Draft', lines: ed0.lines, by: ed0.by, at: TODAY, reason: ed0.reason, subs: ed0.subs, from: ed0.from }); cur.r = ed0.r; }
       render(); S.toast('Revision ' + cur.r + ' saved as a draft.', 'ok');
     }
     if (act === 'discard') S.dialog({ title: 'Discard Revision ' + v.r, ok: 'Discard draft', danger: true, body: '<p style="margin:0">' + esc(m.name) + '. This can\'t be undone.</p>', onOk: function () { m.revs.splice(m.revs.indexOf(v), 1); cur.r = null; render(); S.toast('Revision ' + v.r + ' discarded.', 'ok'); } });
@@ -1886,8 +1969,8 @@ td.num .bm-was{white-space:nowrap}
       if (bad) { S.toast('Fix the highlighted lines before sending.'); return; }
       if (!reason) return;
       var ed = cur.edit; cur.edit = null;
-      if (ed.src) { ed.src.lines = ed.lines; ed.src.reason = ed.reason; ed.src.subs = ed.subs; ed.src.st = 'In review'; ed.src.at = TODAY; delete ed.src.returned; cur.r = ed.src.r; }
-      else { m.revs.unshift({ r: ed.r, st: 'In review', lines: ed.lines, by: ed.by, at: TODAY, reason: ed.reason, subs: ed.subs }); cur.r = ed.r; }
+      if (ed.src) { ed.src.lines = ed.lines; ed.src.reason = ed.reason; ed.src.subs = ed.subs; if (ed.from) ed.src.from = ed.from; ed.src.st = 'In review'; ed.src.at = TODAY; delete ed.src.returned; cur.r = ed.src.r; }
+      else { m.revs.unshift({ r: ed.r, st: 'In review', lines: ed.lines, by: ed.by, at: TODAY, reason: ed.reason, subs: ed.subs, from: ed.from }); cur.r = ed.r; }
       render(); S.toast('Revision ' + cur.r + ' sent for review.', 'ok');
     }
     if (act === 'withdraw') { v.st = 'Draft'; render(); S.toast('Revision ' + v.r + ' is a draft again.', 'ok'); }
@@ -1897,10 +1980,10 @@ td.num .bm-was{white-space:nowrap}
   document.addEventListener('change', function (e) {
     /* 2026-12-15 the revision select became the Revisions list */
     if (e.target.id === 'bmSt') { cur.st = e.target.value; render(); var nb = document.getElementById('bmSt-btn'); if (nb) nb.focus(); }
-    if (e.target.id === 'bmEf') { cur.eff = +e.target.value; render(); var eb = document.getElementById('bmEf-btn'); if (eb) eb.focus(); }
     /* substitute: checked when the field is left; only the hint under it changes, so focus stays where the user went */
     if (e.target.dataset && e.target.dataset.sub != null && cur.edit) { var sk = e.target.dataset.sub.split('|'), sc = sk[0], sx = +sk[1], sl0 = (cur.edit.subs || {})[sc] || [], hv = document.querySelector('[data-hint="' + e.target.dataset.sub + '"]'); e.target.value = e.target.value.trim().toUpperCase(); if (sl0[sx]) sl0[sx][0] = e.target.value; var er = subErr(sc, e.target.value, sl0, sx); e.target.classList.toggle('bad', !!er); if (hv) { hv.innerHTML = subHint(sc, sx); hv.classList.toggle('err', !!er); } var ob = document.getElementById('bmObs'); if (ob) ob.hidden = !noRepl(cur.edit); }
     if (e.target.dataset && e.target.dataset.subty != null && cur.edit) { var tk2 = e.target.dataset.subty.split('|'), ts = ((cur.edit.subs || {})[tk2[0]] || [])[+tk2[1]]; if (ts) ts[2] = e.target.value; }
+    if (e.target.id === 'bmFrom') { cur.from = { m: cur.m, id: e.target.value }; render(); var fb = document.getElementById('bmFrom-btn') || document.getElementById('bmFrom'); if (fb) fb.focus(); }
     if (e.target.id === 'bmSz') { cur.size = e.target.value; cur.sizeFrom = ''; render(); var zb = document.getElementById('bmSz-btn') || document.getElementById('bmSz'); if (zb) zb.focus(); }
     if (e.target.id === 'bmChg') { cur.chgOnly = e.target.checked; render(); var cb = document.getElementById('bmChg'); if (cb) cb.focus(); }
     if (e.target.dataset && e.target.dataset.qty != null && cur.edit) { var v = e.target.value.trim(); cur.edit.lines[+e.target.dataset.qty][2] = /^\d+$/.test(v) ? +v : 0; render(); }
@@ -1922,27 +2005,27 @@ td.num .bm-was{white-space:nowrap}
   var qr = (location.search.match(/[?&]rev=([A-Z])/) || [])[1]; if (qr && model() && model().revs.some(function (x) { return x.r === qr; })) cur.r = qr;
   /* 2026-12-17 Candace: 「Returned to you … 跟 doc 那邊差不多，搬到 New BOM 旁邊」. First in the title row on the list and side by side; not on the phone detail page. */
   var TR_ACT = '', render1 = render;
-  render = function () { render1(); var a = document.getElementById('spActs'); if (a && TR_ACT && (cur.view !== 'detail' || split()) && !a.querySelector('[data-act="need"]')) a.insertAdjacentHTML('afterbegin', TR_ACT); };
+  render = function () { render1(); var a = document.getElementById('spActs'); if (a && TR_ACT && (cur.view !== 'detail' || split()) && !a.querySelector('.bm-nb')) a.insertAdjacentHTML('afterbegin', TR_ACT); };
   render();
   /* ===== 2026-12-15 Prototype guide (Candace: 「像 doc 一樣寫 demo tip」). Same pill, card and rules as the Documents guide, for reviewers only.
      Steps: Draft (BOM owner) → In review (Approver: release or return) → Released → after a newer release: Superseded, or a claim moves to it.
      Each step switches View as to that step's role and opens a revision in that status. To roll back: delete this block and the .gd-* CSS. ===== */
   (function () {
     var N = window.SP_NAV, r = S.role();
-    var VIS = [[['bom'], 'BOM owner', '全部版本；New BOM、編輯草稿、送審'], [['approver'], 'Approver', '全部版本；審核 In review'],
+    var VIS = [[['bom'], 'BOM owner', '全部版本；開始 Service BOM、編輯草稿、送審'], [['approver'], 'Approver', '全部版本；審核 In review'],
       [['ops', 'quality', 'finance', 'logistics', 'content', 'admin'], '其他內部角色', '全部版本，只能看'], [['dealer'], 'Dealer', '看不到 Service BOM（Q8）']];
     var QS = [['Q8', '經銷商看得到 Service BOM 嗎？', '目前假設：看不到'],
       ['Q9', 'BOM 由平台自己編，還是從 PLM 同步？審核人是誰？', '目前假設：平台自己編，BOM owner 改、Approver 審。如果由 PLM 同步，編輯和審核都不用做'],
       ['Q28', '誰擁有正式的 BOM？', '目前假設：每個車款一位 BOM owner（範例 Dániel Horváth）'],
       ['Q29', '替代件要另外核准嗎？', '目前：跟著整個 revision 一起審；替代件沒有自己的生效日期和核准參考'],
-      ['Q30', '新車款的第一份 BOM 從哪裡來？', '目前：BOM owner 按 New BOM 選車款，可以複製別的車款的已發布版。車款清單之後應該來自產品主檔', 1],
+      ['Q30', '新車款的第一份 BOM 從哪裡來？', '已定（Candace 12/18）：車款來自產品主檔，網站不建車款。BOM owner 在還沒有 BOM 的車款頁按 Start the Service BOM，可以選擇複製別的車款的已發布版（複製是原型推論）', 1],
       ['Q31', '單據改用新版 BOM，誰可以改？要再審嗎？', '目前假設：處理單據的人選原因就改，不用再審，Activity 有紀錄', 1],
       ['Q32', '需要多層 BOM、匯入、匯出嗎？', '目前：三層（分組 → 零件或總成 → 總成的零件），沒有匯入匯出；BRD 寫是選用'],
       ['Q33', '適用範圍會重疊嗎？例如同一車款不同年份或地區', '目前：一個車款一份已發布 BOM，條件寫在備註']];
     var STEPS = [['Draft', 'BOM owner', 'bom'], ['In review', 'Approver', 'approver'], ['Released', '所有內部角色閱讀']];
     /* what each role does at a step: 0 Draft, 1 In review, 2 Released, 4 Superseded, 5 Returned, 6 claim moves. A line with 1 is a 延伸功能 (not in the BRD). */
     var DO = {
-      0: [['bom', ['New BOM：選還沒有 BOM 的車款，可以複製別的車款的零件', '已發布的車款按 Start a new revision', '改數量、刪列；分組列按 Add part、總成列按 Add component，用名稱或料號搜尋、勾選加入，最多三層', 'Add alternative 加替代件，最多 3 個、可排順序：Alternative 停供改用，Interchangeable 兩個都能用', '寫 Reason for this revision，按 Send for review', ['Save draft 先存，Discard draft 不要了', 1]]]],
+      0: [['bom', ['按標題列的 No Service BOM yet，點車款，看 AI 建議複製哪一台，按 Use this 或自己選，再按 Start the Service BOM', 'AI 標出要檢查的零件：改掉、刪掉，或按 Mark as checked', '已發布的車款按 Start a new revision', '改數量、刪列；分組列按 Add part、總成列按 Add component，用名稱或料號搜尋、勾選加入，最多三層', 'Add alternative 加替代件，最多 3 個、可排順序：Alternative 停供改用，Interchangeable 兩個都能用', '寫 Reason for this revision，按 Send for review', ['Save draft 先存，Discard draft 不要了', 1]]]],
       1: [['approver', ['Home 的 BOM revisions to review，或按標題列的 Needs your review', '看 Added、Changed、Removed 色塊', 'Approve and release，填 Effective from', 'Return 寫原因退回 → Returned']], ['bom', [['Withdraw from review 拉回草稿', 1]]]],
       2: [['all', ['列表搜尋車款或零件；詳細頁可以找零件、選尺寸、展開總成', '停產零件看 Alternative 和使用條件', '點 Stock 打開 Parts 看庫存', 'Claims that locked 看哪些單據鎖住這一版']], ['bom', ['Start a new revision 改版，回到第 1 步']]],
       4: [['auto', ['新版核准時，舊版自動變成 Superseded']], ['all', ['Revisions 清單仍可打開舊版', '鎖住舊版的單據不受影響，那一列寫 Locked on N claims']]],
@@ -1996,7 +2079,7 @@ td.num .bm-was{white-space:nowrap}
       var chip = function (i) { return at === i ? '<em class="gd-doc">' + esc(fd.m.name.replace(/ \d{4}$/, '').split(' ')[0] + ' Rev ' + fd.v.r) + '</em>' : ''; };
       var END = [[4, 'Superseded', '舊版自動'], [6, '單據改用新版', av('ops', 1) + 'Service Ops']];
       document.getElementById('gdFlow').innerHTML = STEPS.map(function (st, i) {
-        return '<li class="gd-s' + (on.indexOf(i) > -1 ? ' me' : '') + '"><button type="button" class="gd-step" data-step="' + i + '" aria-label="' + st[0] + '：' + (i === 2 ? '不切換角色' : '切換成 ' + st[1]) + (i === 0 ? '，打開 New BOM' : '，打開這個狀態的版本') + '"><i>' + (i + 1) + '</i><span>' + st[0] + chip(i) + '</span><small>' + (st[2] ? av(st[2]) : '') + st[1] + '</small></button></li>' + (i === 1 ? '<li class="gd-sub"><div class="gd-ends">' + [[2, '核准', '→ 3 Released'], [5, 'Returned', '退回 · Edit 或 Discard']].map(function (e) {
+        return '<li class="gd-s' + (on.indexOf(i) > -1 ? ' me' : '') + '"><button type="button" class="gd-step" data-step="' + i + '" aria-label="' + st[0] + '：' + (i === 2 ? '不切換角色' : '切換成 ' + st[1]) + (i === 0 ? '，打開還沒有 BOM 的車款' : '，打開這個狀態的版本') + '"><i>' + (i + 1) + '</i><span>' + st[0] + chip(i) + '</span><small>' + (st[2] ? av(st[2]) : '') + st[1] + '</small></button></li>' + (i === 1 ? '<li class="gd-sub"><div class="gd-ends">' + [[2, '核准', '→ 3 Released'], [5, 'Returned', '退回 · Edit 或 Discard']].map(function (e) {
           return '<button type="button" class="gd-eb' + (sel === 5 && e[0] === 5 ? ' on' : '') + '" data-step="' + e[0] + '" aria-label="' + e[1] + '：' + (e[0] === 5 ? '切換成 BOM owner，打開被退回的版本' : '不切換角色，打開已發布的版本') + '"><span>' + e[1] + (e[0] === 5 ? chip(5) : '') + '</span><small>' + e[2] + '</small></button>';
         }).join('') + '</div></li>' : '');
       }).join('') +
@@ -2024,7 +2107,7 @@ td.num .bm-was{white-space:nowrap}
       if (t.claim) { N.setRole('ops'); location.href = 'ticket.html?id=TK-26-11-7C2A&as=ops'; return; }
       if (t.role !== S.role()) { sessionStorage.setItem('sp-bm-guide-go', JSON.stringify({ i: i })); N.setRole(t.role); location.href = location.pathname + '?as=' + t.role; return; }
       sel = i; if (t.k) openRev(t.k); else draw();
-      if (t.newbom) { var nb = document.querySelector('[data-act="newbom"]'); if (nb) nb.click(); }
+      if (t.newbom && freeModels().length) openModel(freeModels()[0].id); /* 2026-12-18 no Draft to show: open a model that has no Service BOM yet */
     }
     function openRev(k) {
       var fd = findK(k); if (!fd) { draw(); return; }
