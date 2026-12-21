@@ -2,6 +2,18 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-21 AI 建議改成一張卡片，按一次就開始
+
+（Candace：「照建議定，交給原型」。取代下面同一天那批的 `Use this`、Copy parts from 下拉和 `Start the Service BOM`。）
+- 卡片 `Suggested BOMs to copy`：同車系最多 3 台，順序不變。每台寫原因、零件數和要檢查幾個，點 `2 to check` 展開看是哪些零件。
+- `Copy and start` 按一次就開 Revision A 草稿，第一台藍色，其他白色。草稿裡的 Copied from、檢查標記、What changed 預填都不變。
+- `Choose another BOM`：可搜尋的清單，列出其他有已發布 BOM 的車款。選了只在卡片多一列，標 `Your choice`，不會馬上開始；再選一次就換掉。不同車系寫「Different series, so parts may differ.」。
+- `Start empty`：開空白草稿。
+- 同車系沒有 BOM：沒有 AI 標題，只留最下面兩顆按鈕。
+- Loading：藍色漸層邊框慢慢繞，加灰色骨架列，標題依序寫 `Looking for similar bikes…`、`Checking parts…`。原型約 1.5 秒，每台車每個工作階段只出現一次；正式版照實際時間，不要故意拖慢。loading 時下面兩顆按鈕都能按。系統設定減少動態時都不動。
+- 失敗：`Couldn't load suggestions. Try again`。示範網址加 `?as=bom&sug=fail`。
+- 漸層邊框只用在這張卡片，其他 AI 區塊還沒決定。
+
 ## 2026-12-21 新的 Service BOM 有 AI 建議；標題列加 No Service BOM yet
 
 **AI 建議複製哪一台**（Candace：「AI 放進實際工作裡」）
