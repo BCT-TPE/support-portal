@@ -36,7 +36,7 @@ Giant 售後 Support Portal 的提案原型，依據 BRD Draft v0.1（`../Suppor
 
 ## Service BOM 要看的狀態
 
-- **BOM owner**：按標題列的 `No Service BOM yet`，點 Defy Advanced Pro 1 2026，AI 找完後列出三台，按第一台的 `Copy and start` 直接進草稿；草稿裡 AI 標出兩個要檢查的零件，處理完按 `Send for review`；Defy 點 Revisions 那一行的 `Rev D in review` → `Withdraw from review` → `Edit Revision D`，在 Substitute and notes 欄改替代件和備註。
+- **BOM owner**：按標題列的 `No Service BOM yet`，點 Defy Advanced Pro 1 2026，AI 找完後列出三台，按第一台的 `Start from this` 直接進草稿；草稿裡 AI 標出兩個要檢查的零件，處理完按 `Send for review`；Defy 點 Revisions 那一行的 `Rev D in review` → `Withdraw from review` → `Edit Revision D`，在 Substitute and notes 欄改替代件和備註。
 - **Approver**：Home 的「BOM revisions to review」→ `Approve and release` Revision D。之後打開單據 TK-26-11-7C2A，Triage 的 Service BOM 有 `Use Revision D`。
 - 左邊搜尋可以打組件（Rear wheel）；第二個下拉是生效日期。
 - **左下角流程演練**：Service BOM 改版的每一步誰做什麼，還有待決事項 Q8、Q9、Q28–Q33。按 × 可以藏起來，重新整理或按 G 叫回來。
