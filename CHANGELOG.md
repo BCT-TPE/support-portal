@@ -2,6 +2,12 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-21 Service BOM 版本比對只在有顏色時出現
+
+- 編輯中不顯示 `Compared with Revision X`，因為編輯時零件列不上色。存草稿或送審後才顯示。
+- 顏色說明只列這一版有出現的（Added、Changed、Removed）；有修改的列才寫「Grey text shows what Revision X had.」。
+- 範例：TCR Advanced Pro 1 2026 的 Rev B 多一筆刪除（F.Hub RD01F），可以看到 Removed。資料是編的。
+
 ## 2026-12-21 Service BOM 拿掉 Exploded view 連結
 
 - 拿掉花鼓那一列的 `Exploded view`，因為還沒有圖，按了只有一行說明。BRD 沒有要求。等 Giant 確認有沒有爆炸圖、圖上的編號有沒有對到料號，再決定怎麼放。

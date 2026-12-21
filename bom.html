@@ -1448,7 +1448,7 @@ button.bm-pk-r .bm-pk-s{display:flex;flex-wrap:wrap;justify-content:flex-end;gap
       { r: 'B', st: 'Superseded', lines: B_LINES, by: 'Dániel Horváth', at: 'Feb 12, 2026', ok: 'Gábor Tóth', reason: 'First service release on the portal.', claims: ['TK-26-03-8488'] }
     ] },
     { id: 'tcr', name: 'TCR Advanced Pro 1 2026', group: 'Road · Race', owner: 'Dániel Horváth', revs: [
-      { r: 'B', st: 'Returned', lines: [['Drivetrain', '1220-FC4700A02', 0, '', '', ['M']], ['Drivetrain', '1250-X10NPB-04', 1, ''], ['Front wheel', '1510-RD01F-0001', 1, '']], by: 'Dániel Horváth', at: 'Nov 15, 2026', reason: 'Add the 170mm chainwheel for size M.', rv: 'Gábor Tóth', rvAt: 'Nov 16, 2026', returned: 'Quantity on the chainwheel line is 0.' },
+      { r: 'B', st: 'Returned', lines: [['Drivetrain', '1220-FC4700A02', 0, '', '', ['M']], ['Drivetrain', '1250-X10NPB-04', 1, '']], by: 'Dániel Horváth', at: 'Nov 15, 2026', reason: 'Add the 170mm chainwheel for size M. Remove F.Hub RD01F, which does not fit this fork.' /* made up; shows a removed line */, rv: 'Gábor Tóth', rvAt: 'Nov 16, 2026', returned: 'Quantity on the chainwheel line is 0.' },
       { r: 'A', st: 'Released', lines: [['Drivetrain', '1250-X10NPB-04', 1, ''], ['Front wheel', '1510-RD01F-0001', 1, '']], by: 'Dániel Horváth', at: 'Mar 02, 2026', ok: 'Gábor Tóth', reason: 'First service release.' }
     ] },
     { id: 'trance', name: 'Trance X 29 2 2026', group: 'Mountain · Trail', owner: 'Dániel Horváth', revs: [
@@ -2072,12 +2072,14 @@ button.bm-pk-r .bm-pk-s{display:flex;flex-wrap:wrap;justify-content:flex-end;gap
     bars += ckB;
     if (mode === 'diff' && noRepl(v) && !ckN.length) bars += '<div class="sp-bar warn">' + ICON.info + '<span>' + noR + '</span></div>';
     if (mode === 'view' && v.lines.some(function (l) { return (S.PM[l[1]] || {}).status === 'Obsolete'; })) bars += '<div class="sp-bar warn">' + ICON.info + '<span>One part in this revision is obsolete. Send its alternative only if the note fits the bike.</span></div>';
-    var diffKey = mode !== 'view' && base ? '<div class="bm-diffkey"><span><i style="background:var(--ok-bg-soft);box-shadow:inset 0 0 0 1px var(--ok-line)"></i>Added</span><span><i style="background:var(--warn-bg);box-shadow:inset 0 0 0 1px var(--warn-line)"></i>Changed</span><span><i style="background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-line)"></i>Removed</span>' + (mode === 'diff' ? '<span>Grey text shows what Revision ' + base.r + ' had.</span>' : '') + '</div>' : '';
     /* S2: the size of the change, under the reason */
-    var sum = '';
+    var sum = '', diffKey = '';
     if (mode === 'diff' && base) { var dr = diff(v) || [], cnt = function (k) { return dr.filter(function (o) { return o.k === k; }).length; }, ns = dr.filter(function (o) { return o.sub; }).length;
       sum = [[cnt('add'), 'added'], [cnt('del'), 'removed'], [cnt('chg'), 'changed' + (ns ? ' (' + ns + ' substitute' + (ns > 1 ? 's' : '') + ')' : '')]].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1]; }).join(' · ') || 'No changes from Revision ' + base.r;
-      sum = '<p class="bm-sum">' + sum + '</p>'; }
+      sum = '<p class="bm-sum">' + sum + '</p>';
+      /* 2026-12-21 Candace: only the colours that are in the table, and no key while editing, when no row is coloured */
+      var kc = [['add', 'ok-bg-soft', 'ok-line', 'Added'], ['chg', 'warn-bg', 'warn-line', 'Changed'], ['del', 'danger-bg', 'danger-line', 'Removed']].filter(function (x) { return cnt(x[0]); }).map(function (x) { return '<span><i style="background:var(--' + x[1] + ');box-shadow:inset 0 0 0 1px var(--' + x[2] + ')"></i>' + x[3] + '</span>'; }).join('');
+      if (kc) diffKey = '<div class="bm-diffkey">' + kc + (cnt('chg') ? '<span>Grey text shows what Revision ' + base.r + ' had.</span>' : '') + '</div>'; }
     /* claims moved to a newer revision on the claim page (tk-bomrev-v1) are listed under that revision */
     var mv = {}; try { mv = JSON.parse(sessionStorage.getItem('tk-bomrev-v1') || '{}'); } catch (e) {}
     var allCl = []; m.revs.forEach(function (x) { (x.claims || []).forEach(function (c) { allCl.push([c, x.r]); }); });
@@ -2107,7 +2109,7 @@ button.bm-pk-r .bm-pk-s{display:flex;flex-wrap:wrap;justify-content:flex-end;gap
       (bars ? '<div class="sp-sec">' + bars + '</div>' : '') +
       (cur.edit ? '<div class="sp-sec" id="bmObs"' + (noRepl(v) && !ckN.length ? '' : ' hidden') + '><div class="sp-bar warn">' + ICON.info + '<span>' + noR + ' You can still send it for review.</span></div></div>' : '') +
       (wcIn ? '' : '<div class="sp-sec"><h3>What changed' + (cur.edit ? ' <i class="bm-req" aria-hidden="true">*</i>' : '') + '</h3>' + (cur.edit ? '<div class="sp-f"><textarea class="sp-in" id="bmReason" aria-required="true" aria-label="What changed" placeholder="What changed and why">' + esc(v.reason || '') + '</textarea><div class="sp-err" id="bmReasonE"></div></div>' : '<p style="margin:0">' + esc(v.reason) + '</p>') + '</div>') +
-      (mode !== 'view' && base ? '<div class="sp-sec"><h3>Compared with Revision ' + base.r + '</h3>' + sum + diffKey + '</div>' : '') +
+      (mode === 'diff' && base ? '<div class="sp-sec"><h3>Compared with Revision ' + base.r + '</h3>' + sum + diffKey + '</div>' : '') +
       ptb +
       '<div class="sp-tw"><table class="sp-t bm-tree"><thead><tr><th>Service part</th><th class="num">Qty</th><th>Status</th><th>Substitute and notes</th><th>' + (role() === 'dealer' ? '' : 'Stock') + '</th>' + (cur.edit ? '<th><span style="position:absolute;left:-9999px">Remove</span></th>' : '') + '</tr></thead><tbody>' + tr.html + '</tbody></table></div>' +
       /* 2026-12-15 Add part / Add component sit on the group and assembly rows now (parts tree) */
