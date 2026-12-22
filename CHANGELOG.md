@@ -2,6 +2,14 @@
 
 新的寫在最上面。每一批寫：改了哪個畫面、行為規則、文案、還沒決定的事。
 
+## 2026-12-22 每個分頁進頁都有骨架
+
+（Candace：「這些 tab，進去會需要骨架 loading」）
+- Home、Service BOM、Parts、Documents、Firmware 進頁時約 0.9 秒顯示骨架，和 Claims 一樣；時間是代替 API 的示意。
+- 有資料的區塊（清單、表格內容、詳細頁、標題旁的數量）變成灰色條，位置和真的內容一樣，線條、表頭、搜尋和篩選維持原樣，載完淡入。
+- Home 的 Ask the assistant 和 Go to 是固定內容，不加骨架。Claims 維持原本的骨架列；Service BOM 的 AI 卡片用自己的 loading。
+- 共用一段程式（nav.js），以後新增的頁面只要有 `is-loading`，就會套用。
+
 ## 2026-12-21 Service BOM 版本比對只在有顏色時出現
 
 - 編輯中不顯示 `Compared with Revision X`，因為編輯時零件列不上色。存草稿或送審後才顯示。

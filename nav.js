@@ -1059,3 +1059,52 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* ===== 2026-12-22 Page skeleton (Candace: every tab shows a skeleton while it loads, like Claims).
+   While the page's own is-loading class is on (about 0.9 s, it stands in for the API), the data areas keep their lines and headers,
+   their text turns into grey bars at the same place, then the content fades in. Toolbars, page titles and table headers stay real.
+   Claims has its own skeleton rows; the AI card on Service BOM has its own loading. Rollback: scratchpad/bak-1208f/nav.js.before-1222a ===== */
+(function () {
+  var root = document.documentElement; if (!root.classList.contains('is-loading')) return;
+  var AREAS = ['.hp-q .hp-list', '.sp-pick', '.sp-pw table.sp-t > tbody', '.bm-list .bt', ':is(.sp-split, main) > section.sp-card:not(.bm-list) > .sp-head', ':is(.sp-split, main) > section.sp-card:not(.bm-list) > :not(.sp-head):not(.bm-sc)', '.bm-sc > :not(.bm-empty)', '.bm-empty > :not(.bm-sug)', '.sp-ptitle .sp-tn'];
+  var BOX = 'img,.sp-tag,.sp-btn,.sp-in,.ph,.sp-tn,.bt-th,.dc-dot,.sp-pick li > span:last-child';
+  var css = document.createElement('style');
+  css.textContent = '.pg-sk,.pg-sk *{color:transparent!important;text-decoration-color:transparent!important;pointer-events:none}.pg-sk img,.pg-sk svg,.pg-sk input::placeholder{visibility:hidden}' +
+    '.pg-skb{background:transparent!important;box-shadow:none!important;border-color:transparent!important}' +
+    '.pg-skl{position:absolute;inset:0;pointer-events:none;z-index:1}.pg-skl i{position:absolute;display:block;border-radius:var(--radius-sm);background:linear-gradient(90deg,var(--line-row) 25%,var(--surface-soft) 50%,var(--line-row) 75%);background-size:200% 100%;animation:pgSk 1.2s linear infinite}' +
+    '@keyframes pgSk{from{background-position:200% 0}to{background-position:-200% 0}}.pg-in{animation:pgIn .25s ease-out}@keyframes pgIn{from{opacity:0}}' +
+    '@media (prefers-reduced-motion:reduce){.pg-skl i,.pg-in{animation:none}}';
+  document.head.appendChild(css);
+  var made = [];
+  /* closed groups (details) still report boxes, so anything not drawn is skipped */
+  var seen = function (e) { return e.checkVisibility ? e.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true }) : !!e.offsetWidth; };
+  var hold = function (el) { var c = el; while (c && /^(TBODY|THEAD|TR|TD|TH|TABLE|UL|OL|LI|SPAN|I|B)$/.test(c.tagName)) c = c.parentElement; return c; };
+  var clear = function () { made.forEach(function (m) { if (m.l.parentNode) m.l.remove(); if (m.pos != null) m.c.style.position = m.pos; }); made = []; [].forEach.call(document.querySelectorAll('.pg-sk,.pg-skb'), function (x) { x.classList.remove('pg-sk', 'pg-skb'); }); };
+  var build = function () {
+    if (!root.classList.contains('is-loading')) return; clear();
+    var els = []; AREAS.forEach(function (s) { [].forEach.call(document.querySelectorAll(s), function (x) { if (x.offsetWidth && els.indexOf(x) < 0 && !x.closest('[aria-busy="true"]')) els.push(x); }); });
+    els.forEach(function (el) {
+      var c = hold(el); if (!c) return; var m = { c: c, l: null, pos: null };
+      if (getComputedStyle(c).position === 'static') { m.pos = c.style.position; c.style.position = 'relative'; }
+      var cr = c.getBoundingClientRect(), ox = cr.left + c.clientLeft - c.scrollLeft, oy = cr.top + c.clientTop - c.scrollTop, bars = [];
+      var add = function (r, h, box) { if (r.width < 2 || r.height < 2 || bars.length > 500) return; var hh = box ? r.height : Math.min(14, Math.max(8, Math.round(r.height * .6))); bars.push([r.left - ox, r.top - oy + (r.height - hh) / 2, r.width, hh, box]); };
+      var boxes = [].slice.call(el.querySelectorAll(BOX)).filter(function (b) { return b.offsetWidth && seen(b) && !b.closest('[aria-busy="true"]'); }); if (el.matches(BOX)) boxes.push(el);
+      boxes.forEach(function (b) { b.classList.add('pg-skb'); add(b.getBoundingClientRect(), 0, getComputedStyle(b).borderRadius); });
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+      while ((n = w.nextNode())) {
+        if (!n.nodeValue.trim()) continue; var p = n.parentElement; if (!p || !seen(p) || p.closest('[aria-busy="true"]') || boxes.some(function (b) { return b.contains(p); })) continue;
+        rg.selectNodeContents(n); [].forEach.call(rg.getClientRects(), function (r) { add(r); });
+      }
+      el.classList.add('pg-sk');
+      m.l = document.createElement('div'); m.l.className = 'pg-skl'; m.l.setAttribute('aria-hidden', 'true');
+      m.l.innerHTML = bars.map(function (b) { return '<i style="left:' + b[0].toFixed(1) + 'px;top:' + b[1].toFixed(1) + 'px;width:' + b[2].toFixed(1) + 'px;height:' + b[3].toFixed(1) + 'px' + (b[4] ? ';border-radius:' + b[4] : '') + '"></i>'; }).join('');
+      c.appendChild(m.l); m.el = el; made.push(m);
+    });
+  };
+  var done = function () { var els = made.map(function (m) { return m.el; }); clear(); els.forEach(function (x) { if (x.isConnected) { x.classList.add('pg-in'); setTimeout(function () { x.classList.remove('pg-in'); }, 300); } }); };
+  new MutationObserver(function () { if (!root.classList.contains('is-loading') && made.length) done(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  var go = function () { requestAnimationFrame(build); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (root.classList.contains('is-loading')) build(); });
+  window.addEventListener('resize', function () { if (root.classList.contains('is-loading')) build(); });
+})();
